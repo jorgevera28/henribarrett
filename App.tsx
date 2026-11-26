@@ -4099,6 +4099,19 @@ export const App: React.FC = () => {
   const inspiredDockingRef = useRef<HTMLDivElement>(null);
   const [inspiredRevealed, setInspiredRevealed] = useState(false);
   const [hero1920Margin, setHero1920Margin] = useState<number | null>(null);
+  const [isTablet744, setIsTablet744] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 700 && window.innerWidth <= 767 : false
+  );
+
+  useEffect(() => {
+    const check744 = () => {
+      const w = window.innerWidth;
+      setIsTablet744(w >= 700 && w <= 767);
+    };
+    check744();
+    window.addEventListener('resize', check744);
+    return () => window.removeEventListener('resize', check744);
+  }, []);
 
   // Alineación exclusiva para resolución 1920: alinea el bloque ALWAYS + personaje + WATCHING
   useEffect(() => {
@@ -4142,7 +4155,9 @@ export const App: React.FC = () => {
   // Alineación en mobile: alinea el bloque Our approach exactamente con la palabra "WATCHING"
   useEffect(() => {
     const updateMobileWatchingAlignment = () => {
-      if (window.innerWidth < 1024 && mobileWatchingRef.current && mobileApproachContainerRef.current) {
+      const w = window.innerWidth;
+      const is744 = w >= 700 && w <= 767;
+      if (w < 1024 && !is744 && mobileWatchingRef.current && mobileApproachContainerRef.current) {
         const watchingRect = mobileWatchingRef.current.getBoundingClientRect();
         const containerRect = mobileApproachContainerRef.current.getBoundingClientRect();
         const shift = Math.round(watchingRect.left - containerRect.left);
@@ -4344,7 +4359,9 @@ export const App: React.FC = () => {
     if (currentView !== 'home') return;
 
     const calculateHeight = () => {
-      const isMobile = window.innerWidth < 1024;
+      const w = window.innerWidth;
+      const is744 = w >= 700 && w <= 767;
+      const isMobile = w < 1024 && !is744;
       if (isMobile) {
         let mHeight = 0;
         if (mobileTopRef.current) {
@@ -4398,7 +4415,7 @@ export const App: React.FC = () => {
         resizeObserver.disconnect();
       }
     };
-  }, [currentView]);
+  }, [currentView, isTablet744]);
 
   useEffect(() => {
     let animationFrameId: number;
@@ -4430,10 +4447,11 @@ export const App: React.FC = () => {
       const scrollProgress = Math.max(0, Math.min(currentScrollY.current / animationRange, 1));
 
       if (videoContainerRef.current) {
-        const isTablet = windowWidth <= 1024;
+        const is744 = windowWidth >= 700 && windowWidth <= 767;
+        const isTablet = windowWidth <= 1024 && !is744;
 
         if (isTablet) {
-          // Solo en mobile/tablet el video se mantiene en su recuadro y no hace ninguna animación
+          // Solo en mobile/tablet (<700 o 768-1024) el video se mantiene en su recuadro y no hace ninguna animación
           if (mainContainerRef.current) mainContainerRef.current.style.backgroundColor = '#ffffff';
           if (navRef.current) navRef.current.style.color = '#000000';
           if (infoBarRef.current) infoBarRef.current.style.opacity = '0';
@@ -4455,8 +4473,14 @@ export const App: React.FC = () => {
             topEnd = rect.top; leftEnd = rect.left; widthEnd = rect.width; heightEnd = rect.height;
           }
 
-          let widthStart = 500, heightStart = 300, topStart = windowHeight * 0.95, leftStart = (windowWidth - 500) / 2;
-          let widthMid = windowWidth, leftMid = 0, heightMid = 600, topMid = (windowHeight - 600) / 2 - 80;
+          let widthStart = is744 ? 460 : 500;
+          let heightStart = is744 ? 260 : 300;
+          let topStart = is744 ? windowHeight * 0.93 : windowHeight * 0.95;
+          let leftStart = (windowWidth - widthStart) / 2;
+          let widthMid = windowWidth;
+          let leftMid = 0;
+          let heightMid = is744 ? Math.round(windowWidth * 0.62) : 600;
+          let topMid = is744 ? Math.round((windowHeight - heightMid) / 2 - 40) : (windowHeight - 600) / 2 - 80;
 
           let currentTop, currentLeft, currentWidth, currentHeight;
           if (scrollProgress <= 0.5) {
@@ -5326,10 +5350,10 @@ export const App: React.FC = () => {
       {/* NAVEGACIÓN */}
       <MainNav currentView={currentView} setCurrentView={setCurrentView} isHome navRef={navRef} />
 
-      {/* VIDEO CLIP LAYER (MÁSCARA ANIMADA QUE REVELA EL VIDEO - SOLO DESKTOP) */}
+      {/* VIDEO CLIP LAYER (MÁSCARA ANIMADA QUE REVELA EL VIDEO - DESKTOP Y 744x1133) */}
       <div 
         ref={videoContainerRef} 
-        className="hidden lg:block fixed inset-0 w-full h-full bg-black z-10 shadow-2xl pointer-events-none overflow-hidden will-change-[clip-path]" 
+        className={`${isTablet744 ? 'block' : 'hidden lg:block'} home-744-video-layer fixed inset-0 w-full h-full bg-black z-10 shadow-2xl pointer-events-none overflow-hidden will-change-[clip-path]`} 
         style={{ 
           clipPath: 'inset(100vh 50% 0 50%)',
           WebkitClipPath: 'inset(100vh 50% 0 50%)',
@@ -5380,9 +5404,10 @@ export const App: React.FC = () => {
       <div ref={contentRef} className="fixed inset-0 w-full h-full pointer-events-none z-20 overflow-visible">
             
             {/* TABLET / MOBILE HERO, PURPOSE & ABOUT FLOW (SIN RECORRIDO INNECESARIO, FLUJO CONTINUO) */}
+            {!isTablet744 && (
             <div 
               ref={mobileTopRef}
-              className="flex lg:hidden flex-col items-center w-full px-5 sm:px-8 md:px-12 pt-[90px] sm:pt-[105px] text-black text-center select-none absolute top-0 left-0 pb-16 sm:pb-24 pointer-events-auto"
+              className="flex lg:hidden home-744-hide-mobile-top flex-col items-center w-full px-5 sm:px-8 md:px-12 pt-[90px] sm:pt-[105px] text-black text-center select-none absolute top-0 left-0 pb-16 sm:pb-24 pointer-events-auto"
             >
                 {/* PERSONAJE CENTRADO CON MANOS EN FORMA DE CÁMARA */}
                 <div className="w-[200px] h-[160px] sm:w-[225px] sm:h-[180px] md:w-[240px] md:h-[195px] flex items-center justify-center opacity-100 pointer-events-auto mb-1 sm:mb-1.5 relative z-10 overflow-visible">
@@ -5523,37 +5548,38 @@ export const App: React.FC = () => {
                     </div>
                 </div>
             </div>
+            )}
 
-            {/* HERO - ALINEACIÓN IZQUIERDA (DESKTOP) */}
-            <div ref={heroWrapperRef} className="hidden lg:flex absolute top-[10vh] sm:top-[11vh] md:top-[12vh] hero-fhd-top hero-1366-wrapper w-screen px-6 sm:px-10 md:px-20 justify-start text-black">
+            {/* HERO - ALINEACIÓN IZQUIERDA (DESKTOP Y 744x1133) */}
+            <div ref={heroWrapperRef} className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} absolute top-[10vh] sm:top-[11vh] md:top-[12vh] hero-fhd-top hero-1366-wrapper hero-744-wrapper w-screen px-6 sm:px-10 md:px-20 justify-start text-black`}>
                 <div 
-                  className="flex flex-col items-start leading-[0.82] max-w-max md:ml-[calc(120px+2rem)] hero-fhd-align hero-1366-block"
+                  className="flex flex-col items-start leading-[0.82] max-w-max md:ml-[calc(120px+2rem)] hero-fhd-align hero-1366-block hero-744-block"
                   style={{
                     marginLeft: hero1920Margin !== null ? `${hero1920Margin}px` : undefined,
                   }}
                 >
                     <div className="flex items-center gap-1 sm:gap-2 md:gap-3 relative">
                         <div className="hero-mask-wrap hero-mask-wrap-always">
-                          <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase hero-1366-title hero-word-animated hero-word-always">
+                          <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase hero-1366-title hero-744-title hero-word-animated hero-word-always">
                             ALWAYS
                           </h1>
                         </div>
-                        <div className="w-[28vw] h-[28vw] min-w-[120px] min-h-[120px] sm:min-w-[160px] sm:min-h-[160px] md:min-w-[220px] md:min-h-[220px] max-w-[540px] max-h-[540px] -ml-[1.5vw] sm:-ml-[2vw] translate-y-[-1vw] flex items-center justify-center opacity-100 pointer-events-auto hero-1366-character">
+                        <div className="w-[28vw] h-[28vw] min-w-[120px] min-h-[120px] sm:min-w-[160px] sm:min-h-[160px] md:min-w-[220px] md:min-h-[220px] max-w-[540px] max-h-[540px] -ml-[1.5vw] sm:-ml-[2vw] translate-y-[-1vw] flex items-center justify-center opacity-100 pointer-events-auto hero-1366-character hero-744-character">
                             <HomeCharacterLottie className="w-full h-full" />
                         </div>
                     </div>
-                    <div className="hero-mask-wrap hero-1366-watching-wrap -mt-[4vw] sm:-mt-[5vw] md:-mt-[5.5vw]">
-                      <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase leading-[0.78] hero-1366-watching hero-word-animated hero-word-watching">
+                    <div className="hero-mask-wrap hero-1366-watching-wrap hero-744-watching-wrap -mt-[4vw] sm:-mt-[5vw] md:-mt-[5.5vw]">
+                      <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase leading-[0.78] hero-1366-watching hero-744-watching hero-word-animated hero-word-watching">
                         WATCHING
                       </h1>
                     </div>
                 </div>
             </div>
 
-            {/* 3 COLUMNS - PROPÓSITO (DESKTOP) */}
-            <div className="hidden lg:flex absolute top-[78vh] sm:top-[80vh] md:top-[82vh] hero-1366-purpose w-screen px-10 md:px-20 justify-center text-black">
-                <div className="flex flex-col md:flex-row justify-between items-center w-full gap-8">
-                    <div className="flex justify-center md:justify-start min-w-[200px] pointer-events-auto">
+            {/* 3 COLUMNS - PROPÓSITO (DESKTOP Y 744x1133) */}
+            <div className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} absolute top-[78vh] sm:top-[80vh] md:top-[82vh] hero-1366-purpose hero-744-purpose w-screen px-10 md:px-20 justify-center text-black`}>
+                <div className="hero-744-purpose-inner flex flex-col md:flex-row justify-between items-center w-full gap-8">
+                    <div className="hero-744-purpose-col-left flex justify-center md:justify-start min-w-[200px] pointer-events-auto">
                         <button
                           type="button"
                           onClick={() => setCurrentView('services')}
@@ -5564,19 +5590,19 @@ export const App: React.FC = () => {
                             alt="Arrow Down"
                             className="w-[36px] h-[56px] md:w-[42px] md:h-[65px] object-contain select-none pointer-events-none group-hover:translate-y-1.5 transition-transform duration-300 ease-out"
                           />
-                          <span className="animated-underline group-hover-animated-underline text-[15px] md:text-[16px] font-normal tracking-[0.02em] text-black pb-0.5">
+                          <span className="animated-underline group-hover-animated-underline text-[15px] md:text-[16px] font-normal tracking-[0.02em] text-black pb-0.5 whitespace-nowrap">
                             Here's how we can help
                           </span>
                         </button>
                     </div>
-                    <p className="approach-statement-text text-2xl md:text-[2vw] [@media(min-width:1750px)]:text-[1.8vw] min-[1750px]:text-[1.8vw] min-[1920px]:text-[1.8vw] text-center max-w-[none] font-light leading-[1.18] tracking-[0.025em] flex-1 px-4">
+                    <p className="approach-statement-text hero-744-purpose-text text-2xl md:text-[2vw] [@media(min-width:1750px)]:text-[1.8vw] min-[1750px]:text-[1.8vw] min-[1920px]:text-[1.8vw] text-center max-w-[none] font-light leading-[1.18] tracking-[0.025em] flex-1 px-4">
                         <span ref={approachFirstLineRef} className="inline">
                           Our approach isn't just about producing eye-catching designs, it's about crafting
                         </span>{' '}
                         <br className="hidden md:block" />
                         <span>resonant brand messages that echo across audiences.</span>
                     </p>
-                    <div className="flex justify-center md:justify-end min-w-[200px]">
+                    <div className="hero-744-purpose-col-right flex justify-center md:justify-end min-w-[200px]">
                         <img
                           ref={approachIsologoRef}
                           src="https://henribarrett.com/assets/site/svg/home/isologo_henribarrett.svg"
@@ -5588,24 +5614,24 @@ export const App: React.FC = () => {
                 </div>
             </div>
 
-            {/* DOCKING (SOLO DESKTOP) */}
-            <div ref={inspiredDockingRef} className="hidden lg:flex absolute top-[265vh] w-full justify-center px-4 text-black">
+            {/* DOCKING (DESKTOP Y 744x1133) */}
+            <div ref={inspiredDockingRef} className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} home-744-docking absolute top-[265vh] w-full justify-center px-4 text-black`}>
                 <div className="flex flex-col items-center justify-center w-full max-w-[2200px] text-center overflow-visible">
-                    <div className="flex items-center justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-8 lg:gap-x-12 leading-none mb-1 sm:mb-2 md:mb-6 lg:mb-14 whitespace-nowrap">
+                    <div className="home-744-docking-row flex items-center justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-8 lg:gap-x-12 leading-none mb-1 sm:mb-2 md:mb-6 lg:mb-14 whitespace-nowrap">
                         <div className="reveal-mask-container">
                             <span 
                                 style={{ 
                                     fontSize: 'clamp(44px, 10.5vw, 18vh)',
                                     transitionDelay: '0.05s' 
                                 }} 
-                                className={`reveal-text-item font-normal tracking-tight uppercase leading-[0.95] ${inspiredRevealed ? 'is-revealed' : ''}`}
+                                className={`home-744-inspired-text reveal-text-item font-normal tracking-tight uppercase leading-[0.95] ${inspiredRevealed ? 'is-revealed' : ''}`}
                             >
                                 Inspired
                             </span>
                         </div>
                         <div 
                           ref={finalPlaceholderRef} 
-                          className="w-[25vw] max-w-[215px] min-w-[130px] aspect-[2.85/1] sm:aspect-[3.1/1] max-h-[62px] sm:max-h-[70px] lg:max-h-none lg:w-[30vw] lg:max-w-none lg:aspect-auto lg:h-[18vh] bg-transparent mx-1.5 sm:mx-2.5 md:mx-4 shrink-0 self-center"
+                          className="home-744-placeholder w-[25vw] max-w-[215px] min-w-[130px] aspect-[2.85/1] sm:aspect-[3.1/1] max-h-[62px] sm:max-h-[70px] lg:max-h-none lg:w-[30vw] lg:max-w-none lg:aspect-auto lg:h-[18vh] bg-transparent mx-1.5 sm:mx-2.5 md:mx-4 shrink-0 self-center"
                         />
                         <div className="reveal-mask-container">
                             <span 
@@ -5613,19 +5639,19 @@ export const App: React.FC = () => {
                                     fontSize: 'clamp(44px, 10.5vw, 18vh)',
                                     transitionDelay: '0.15s' 
                                 }} 
-                                className={`reveal-text-item font-normal tracking-tight uppercase leading-[0.95] ${inspiredRevealed ? 'is-revealed' : ''}`}
+                                className={`home-744-inspired-text reveal-text-item font-normal tracking-tight uppercase leading-[0.95] ${inspiredRevealed ? 'is-revealed' : ''}`}
                             >
                                 By
                             </span>
                         </div>
                     </div>
-                    <div className="reveal-mask-container -mt-2.5 sm:-mt-4 md:-mt-6 lg:mt-0">
+                    <div className="home-744-docking-line2 reveal-mask-container -mt-2.5 sm:-mt-4 md:-mt-6 lg:mt-0">
                         <span 
                             style={{ 
                                 fontSize: 'clamp(44px, 10.5vw, 18vh)',
                                 transitionDelay: '0.28s' 
                             }} 
-                            className={`reveal-text-item font-normal tracking-tight uppercase leading-[0.92] whitespace-nowrap ${inspiredRevealed ? 'is-revealed' : ''}`}
+                            className={`home-744-inspired-text reveal-text-item font-normal tracking-tight uppercase leading-[0.92] whitespace-nowrap ${inspiredRevealed ? 'is-revealed' : ''}`}
                         >
                             The Unexpected
                         </span>
@@ -5633,8 +5659,8 @@ export const App: React.FC = () => {
                 </div>
             </div>
 
-            {/* ABOUT / ARCHITECTS (SOLO DESKTOP) */}
-            <div className="hidden lg:flex absolute lg:top-[320vh] w-full px-6 sm:px-10 md:px-16 pb-28 sm:pb-36 pointer-events-auto justify-center bg-white z-0 text-black shadow-[0_-50px_100px_rgba(255,255,255,1)]">
+            {/* ABOUT / ARCHITECTS (DESKTOP Y 744x1133) */}
+            <div className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} home-744-about absolute lg:top-[320vh] w-full px-6 sm:px-10 md:px-16 pb-28 sm:pb-36 pointer-events-auto justify-center bg-white z-0 text-black shadow-[0_-50px_100px_rgba(255,255,255,1)]`}>
                 <div className="w-full max-w-[1200px] flex flex-row gap-6 sm:gap-10 md:gap-16 pt-6 sm:pt-8 md:pt-14">
                     {/* COLUMNA IZQUIERDA: Think big with us. */}
                     <div className="w-[28%] sm:w-[30%] shrink-0 pt-8 sm:pt-10 md:pt-12 select-none">
@@ -5705,9 +5731,9 @@ export const App: React.FC = () => {
             {/* CONTENIDO DINÁMICO (PORTFOLIO) */}
             <div 
               ref={lastSectionRef} 
-              className="absolute w-full pointer-events-auto flex flex-col items-center bg-white text-black z-10 lg:top-[420vh]"
+              className="home-744-last-section absolute w-full pointer-events-auto flex flex-col items-center bg-white text-black z-10 lg:top-[420vh]"
               style={{
-                top: typeof window !== 'undefined' && window.innerWidth < 1024 
+                top: !isTablet744 && typeof window !== 'undefined' && window.innerWidth < 1024
                   ? `${mobileTopHeight > 0 ? mobileTopHeight : 1550}px` 
                   : undefined,
               }}
