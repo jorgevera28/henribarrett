@@ -5,10 +5,10 @@ import { BarrettSessionsVisualView } from './BarrettSessionsVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface BarrettSessionsCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const BarrettSessionsCaseStudy: React.FC<BarrettSessionsCaseStudyProps> = ({ onNavigate }) => {
@@ -101,10 +101,7 @@ export const BarrettSessionsCaseStudy: React.FC<BarrettSessionsCaseStudyProps> =
         marqueeWords={["RAPPI"]}
         nextProjectTitle="Rappi"
         nextProjectHeroImage="/images/rappi_outro_routine.jpg"
-        onNextProjectClick={() => {
-          onNavigate('case-study-rappi');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onNextProjectClick={(continuity) => onNavigate('case-study-rappi', { skipLoader: true, continuity })}
       />
     </div>
   );

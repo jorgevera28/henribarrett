@@ -5,10 +5,10 @@ import { TeclabReadingView } from './TeclabReadingView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface TeclabCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const TeclabCaseStudy: React.FC<TeclabCaseStudyProps> = ({ onNavigate }) => {
@@ -101,10 +101,7 @@ export const TeclabCaseStudy: React.FC<TeclabCaseStudyProps> = ({ onNavigate }) 
         marqueeWords={["HEINEKEN", "FEST"]}
         nextProjectTitle="Heineken Fest"
         nextProjectHeroImage="/images/heineken_fest_hero.jpg"
-        onNextProjectClick={() => {
-          onNavigate('case-study-heineken-fest');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onNextProjectClick={(continuity) => onNavigate('case-study-heineken-fest', { skipLoader: true, continuity })}
       />
     </div>
   );

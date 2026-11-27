@@ -15,12 +15,11 @@ export interface CaseStudyProject {
 
 const CASE_STUDIES: CaseStudyProject[] = [
   {
-    id: 'umana',
-    title: 'Umana',
-    description: 'Architecture & Design',
-    image: '/images/umanabyhenribarrett.png',
-    video: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
-    categories: ['BRANDING', 'TRADE', 'CONTENT'],
+    id: 'chicha-su-mare',
+    title: 'Chicha Su Mare',
+    description: 'Peruvian Chicha Culture',
+    image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png',
+    categories: ['BRANDING', 'EVENT', 'CONTENT'],
   },
   {
     id: 'rappi',
@@ -38,11 +37,12 @@ const CASE_STUDIES: CaseStudyProject[] = [
     categories: ['BRANDING', 'CAMPAINGS', 'DIGITAL'],
   },
   {
-    id: 'chicha-su-mare',
-    title: 'Chicha Su Mare',
-    description: 'Peruvian Chicha Culture',
-    image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png',
-    categories: ['BRANDING', 'EVENT', 'CONTENT'],
+    id: 'umana',
+    title: 'Umana',
+    description: 'Architecture & Design',
+    image: '/images/umanabyhenribarrett.png',
+    video: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    categories: ['BRANDING', 'TRADE', 'CONTENT'],
   },
   {
     id: 'teclab',

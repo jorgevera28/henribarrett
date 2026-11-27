@@ -5,10 +5,10 @@ import { PetcoVisualView } from './PetcoVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface PetcoCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const PetcoCaseStudy: React.FC<PetcoCaseStudyProps> = ({ onNavigate }) => {
@@ -96,15 +96,12 @@ export const PetcoCaseStudy: React.FC<PetcoCaseStudyProps> = ({ onNavigate }) =>
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/petco_header.jpg"
+        currentProjectImage="/images/petco_header.png"
         currentProjectImageAlt="Petco"
         marqueeWords={["UMANA"]}
         nextProjectTitle="Umana"
-        nextProjectHeroImage="/images/umana_hero.jpg"
-        onNextProjectClick={() => {
-          onNavigate('case-study-umana');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        nextProjectHeroImage="/images/umana_powder_cube.jpg"
+        onNextProjectClick={(continuity) => onNavigate('case-study-umana', { skipLoader: true, continuity })}
       />
     </div>
   );

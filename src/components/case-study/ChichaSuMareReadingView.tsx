@@ -6,6 +6,84 @@ interface ChichaSuMareReadingViewProps {
   onNavigate?: (view: AppView) => void;
 }
 
+const READING_GALLERY_IMAGES = [
+  {
+    src: "/images/chicha_mod_01_logo_banner.webp",
+    alt: "Chicha Su Mare - Official Logotype over Gradient",
+    aspect: "aspect-[1864/854]"
+  },
+  {
+    src: "/images/chicha_mod_02_posters_trio.webp",
+    alt: "Chicha Su Mare - Music Festival Posters Lineup",
+    aspect: "aspect-[1864/854]"
+  },
+  {
+    src: "/images/chicha_mod_03a_grid_logo.webp",
+    alt: "Chicha Su Mare Logotype Grid Construction",
+    aspect: "aspect-[922/1288]"
+  },
+  {
+    src: "/images/chicha_mod_03b_instagram_phone.webp",
+    alt: "Festival Chicha Su Mare Official Instagram Mockup",
+    aspect: "aspect-[922/1288]"
+  },
+  {
+    src: "/images/chicha_mod_04_social_grid.webp",
+    alt: "Chicha Su Mare Social Media Campaign Posts",
+    aspect: "aspect-[1864/1066]"
+  },
+  {
+    src: "/images/chicha_mod_05_stories_showcase.webp",
+    alt: "Chicha Su Mare Vertical Instagram Stories Lineup",
+    aspect: "aspect-[1864/1066]"
+  },
+  {
+    src: "/images/chicha_mod_06_color_typography.webp",
+    alt: "Chicha Su Mare Color System & Typography Spec",
+    aspect: "aspect-[1864/1041]"
+  },
+  {
+    src: "/images/chicha_mod_07a_can_mockup.webp",
+    alt: "Chicha Su Mare Beverage Can Packaging",
+    aspect: "aspect-[922/1287]"
+  },
+  {
+    src: "/images/chicha_mod_07b_tote_bag.webp",
+    alt: "Chicha Su Mare Tote Bag Merch",
+    aspect: "aspect-[922/1287]"
+  },
+  {
+    src: "/images/chicha_mod_08_pattern.webp",
+    alt: "Andean & Shipibo Inspired Geometric Pattern",
+    aspect: "aspect-[1864/644]"
+  },
+  {
+    src: "/images/chicha_mod_09_phrase_ring.webp",
+    alt: "Chicha Su Mare Lyric Typography Artwork",
+    aspect: "aspect-[1864/1065]"
+  },
+  {
+    src: "/images/chicha_mod_10_festival_stage.webp",
+    alt: "Chicha Su Mare Festival Stage Scenography",
+    aspect: "aspect-[1864/1041]"
+  },
+  {
+    src: "/images/chicha_mod_11_wristbands.webp",
+    alt: "Chicha Su Mare Festival Wristbands",
+    aspect: "aspect-[1864/665]"
+  },
+  {
+    src: "/images/chicha_mod_12a_flags.webp",
+    alt: "Chicha Su Mare Outdoor Vertical Flags",
+    aspect: "aspect-[922/1008]"
+  },
+  {
+    src: "/images/chicha_mod_12b_wall_banners.webp",
+    alt: "Chicha Su Mare Outdoor Wall Banners",
+    aspect: "aspect-[922/1008]"
+  }
+];
+
 export const ChichaSuMareReadingView: React.FC<ChichaSuMareReadingViewProps> = ({ 
   theme = "light"
 }) => {
@@ -24,51 +102,16 @@ export const ChichaSuMareReadingView: React.FC<ChichaSuMareReadingViewProps> = (
               COLUMNA IZQUIERDA: Galería de imágenes completa del caso
               ========================================================================= */}
           <div className="w-full md:w-[46%] lg:w-[44%] xl:w-[42%] flex flex-col gap-5 sm:gap-6 shrink-0">
-            
-            {/* 1. Master Illustration & Identity */}
-            <div className="w-full overflow-hidden shadow-sm aspect-[16/9] bg-gradient-to-br from-[#FB6AE6] via-[#909FF4] to-[#FEF609] rounded-[2px]">
-              <img
-                src="/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png"
-                alt="Chicha Su Mare - Master Artwork"
-                className="w-full h-full object-cover object-center pointer-events-none"
-                loading="lazy"
-              />
-            </div>
-
-            {/* 2. Color Bar Strip */}
-            <div className={`p-6 sm:p-8 rounded-[2px] ${
-              isDark ? 'bg-[#151517] border border-white/5' : 'bg-[#fafafa] border border-black/5'
-            }`}>
-              <span className="text-xs uppercase tracking-widest text-black/50 dark:text-white/50 font-medium block mb-4">
-                (02) Chromatic Energy
-              </span>
-              <div className="flex h-12 w-full rounded-[2px] overflow-hidden mb-3">
-                <div className="flex-1 bg-[#FB6AE6]" />
-                <div className="flex-1 bg-[#909FF4]" />
-                <div className="flex-1 bg-[#38D9A9]" />
-                <div className="flex-1 bg-[#FEF609]" />
-                <div className="flex-1 bg-[#FF6B35]" />
+            {READING_GALLERY_IMAGES.map((item, idx) => (
+              <div key={idx} className={`w-full overflow-hidden rounded-[6px] shadow-sm ${item.aspect} bg-neutral-100`}>
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="w-full h-full object-cover pointer-events-none"
+                  loading="lazy"
+                />
               </div>
-              <p className="text-xs text-black/60 dark:text-white/60 font-light">
-                Screen-printed Lima poster fluorescent ink system.
-              </p>
-            </div>
-
-            {/* 3. Vernacular Type Specimen */}
-            <div className={`p-8 sm:p-10 rounded-[2px] ${
-              isDark ? 'bg-[#151517] border border-white/5' : 'bg-[#fafafa] border border-black/5'
-            }`}>
-              <span className="text-xs uppercase tracking-widest text-black/50 dark:text-white/50 font-medium block mb-3">
-                (03) Sign-Painting Typography
-              </span>
-              <span className="text-4xl font-extrabold uppercase bg-gradient-to-r from-[#FB6AE6] via-[#FF6B35] to-[#FEF609] bg-clip-text text-transparent block">
-                CHICHA SU MARE
-              </span>
-              <p className="text-xs text-black/60 dark:text-white/60 font-light mt-2">
-                Handcrafted letterforms celebrating popular Peruvian street culture.
-              </p>
-            </div>
-
+            ))}
           </div>
 
           {/* =========================================================================
@@ -84,14 +127,14 @@ export const ChichaSuMareReadingView: React.FC<ChichaSuMareReadingViewProps> = (
                 <span>(01) Project Overview</span>
               </div>
               
-              {/* Titular Principal Exacto a la Imagen */}
+              {/* Titular Principal Exacto */}
               <h1 className={`text-[2rem] sm:text-[2.6rem] lg:text-[3.25rem] font-[350] tracking-[-0.025em] leading-[1.1] ${
                 isDark ? 'text-white' : 'text-black'
               }`}>
                 Bringing Chicha culture into a new generation
               </h1>
               
-              {/* Párrafos Editoriales Exactos a la Imagen */}
+              {/* Párrafos Editoriales Exactos */}
               <div className={`flex flex-col gap-5 sm:gap-6 text-[1rem] sm:text-[1.08rem] ${
                 isDark ? 'text-gray-300' : 'text-[#2a2a2a]'
               } font-light leading-[1.65] mt-8 sm:mt-10 max-w-[760px]`}>
@@ -100,6 +143,12 @@ export const ChichaSuMareReadingView: React.FC<ChichaSuMareReadingViewProps> = (
                 </p>
                 <p>
                   The visual identity reinterprets traditional Chicha graphics through bold typography, vibrant color contrasts, expressive illustrations, and a dynamic modular system. Inspired by the cultural fusion behind the genre, the graphic language incorporates Andean and Shipibo-inspired patterns, symbolic characters, and playful motion. At its core, the Chicha Gene represents the rhythm that connects individuals through music and shared experiences, creating a flexible identity that celebrates Chicha's past while projecting its energy into the future.
+                </p>
+                <p>
+                  Inspired by the vibrant spirit of Chicha, the visual identity combines bold typography, expressive illustrations, and cultural influences to create a dynamic graphic language. It&apos;s more than music; it&apos;s celebrating culture through visual expression.
+                </p>
+                <p>
+                  The identity brings together vibrant colors, symbolic elements, and playful compositions inspired by Peru&apos;s rich cultural heritage. Through a flexible graphic system, Chicha Su Mare transforms the energy of music into a visual experience that connects tradition, creativity, and new generations.
                 </p>
               </div>
               

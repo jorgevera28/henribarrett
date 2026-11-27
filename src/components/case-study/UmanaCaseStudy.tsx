@@ -5,10 +5,10 @@ import { UmanaVisualView } from './UmanaVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface UmanaCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const UmanaCaseStudy: React.FC<UmanaCaseStudyProps> = ({ onNavigate }) => {
@@ -91,7 +91,14 @@ export const UmanaCaseStudy: React.FC<UmanaCaseStudyProps> = ({ onNavigate }) =>
       {/* SECCIÓN 3: FOOTER CALL TO ACTION */}
       <CaseStudyFooter 
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
+        onNavigate={onNavigate}
         theme={theme}
+        currentProjectImage="/images/umana_powder_cube.jpg"
+        currentProjectImageAlt="Umana"
+        marqueeWords={["BARRETT", "SESSIONS"]}
+        nextProjectTitle="Barrett Sessions"
+        nextProjectHeroImage="/images/barrett_sessions_hero.jpg"
+        onNextProjectClick={(continuity) => onNavigate('case-study-barrett-sessions', { skipLoader: true, continuity })}
       />
     </div>
   );

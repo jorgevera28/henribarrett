@@ -5,10 +5,10 @@ import { YummyVisualView } from './YummyVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface YummyCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const YummyCaseStudy: React.FC<YummyCaseStudyProps> = ({ onNavigate }) => {
@@ -101,10 +101,7 @@ export const YummyCaseStudy: React.FC<YummyCaseStudyProps> = ({ onNavigate }) =>
         marqueeWords={["PETCO"]}
         nextProjectTitle="Petco"
         nextProjectHeroImage="/images/petco_header.png"
-        onNextProjectClick={() => {
-          onNavigate('case-study-petco');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onNextProjectClick={(continuity) => onNavigate('case-study-petco', { skipLoader: true, continuity })}
       />
     </div>
   );

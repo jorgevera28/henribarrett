@@ -5,10 +5,10 @@ import { RappiVisualView } from './RappiVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface RappiCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) => {
@@ -18,7 +18,7 @@ export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) =>
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [activeViewMode]);
 
   return (
     <div className={`w-full min-h-screen relative transition-colors duration-500 ${
@@ -101,7 +101,7 @@ export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) =>
         marqueeWords={["BARRETT", "SESSIONS"]}
         nextProjectTitle="Barrett Sessions"
         nextProjectHeroImage="/images/barrett_sessions_pedestal_sign.jpg"
-        onNextProjectClick={() => onNavigate('case-study-barrett-sessions')}
+        onNextProjectClick={(continuity) => onNavigate('case-study-barrett-sessions', { skipLoader: true, continuity })}
       />
     </div>
   );

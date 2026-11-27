@@ -5,10 +5,10 @@ import { ChichaSuMareVisualView } from './ChichaSuMareVisualView';
 import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
-import { AppView } from '../../types';
+import { AppView, NavigateOptions } from '../../types';
 
 export interface ChichaSuMareCaseStudyProps {
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, options?: NavigateOptions) => void;
 }
 
 export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ onNavigate }) => {
@@ -23,7 +23,7 @@ export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ on
     <div className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#0f0f10] text-white selection:bg-white selection:text-black' 
-        : 'bg-white text-black selection:bg-black selection:text-white'
+        : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#f2f2f2] text-black selection:bg-black selection:text-white')
     }`}>
       
       {/* NAVEGACIÓN GLOBAL (REPLICA EXACTA DEL MENÚ CON TEXTO BLANCO SOBRE LA PORTADA) */}
@@ -101,10 +101,7 @@ export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ on
         marqueeWords={["YUMMY"]}
         nextProjectTitle="Yummy"
         nextProjectHeroImage="https://henribarrett.com/assets/site/images/showcases/yummy/henribarrett_yummy_header.webp"
-        onNextProjectClick={() => {
-          onNavigate('case-study-yummy');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onNextProjectClick={(continuity) => onNavigate('case-study-yummy', { skipLoader: true, continuity })}
       />
     </div>
   );
