@@ -31,6 +31,41 @@ const ARC_EQUALIZED_ANGLES = [
   (315.9 * Math.PI) / 180,
 ];
 
+interface IpadOrbitItem {
+  id: string;
+  projectTitle: string;
+  category: string;
+  image: string;
+  ring: 'outer' | 'inner';
+  aspect: number; // h / w
+  sizeScale: number;
+  objectPosition?: string;
+}
+
+const IPAD_VERTICAL_ORBIT_ITEMS: IpadOrbitItem[] = [
+  // Anillo exterior (10 piezas)
+  { id: 'ipad-umana', projectTitle: 'Umana', category: 'Brand', image: '/images/umanabyhenribarrett.png', ring: 'outer', aspect: 0.92, sizeScale: 1.0 },
+  { id: 'ipad-teclab-box', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.png', ring: 'outer', aspect: 1.15, sizeScale: 1.02 },
+  { id: 'ipad-yummy-jacket', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_hero.jpg', ring: 'outer', aspect: 0.78, sizeScale: 1.04 },
+  { id: 'ipad-heineken-sketch', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_sketch_drafting.jpg', ring: 'outer', aspect: 1.0, sizeScale: 0.92 },
+  { id: 'ipad-heineken-ucl', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_ucl_ball.jpg', ring: 'outer', aspect: 0.96, sizeScale: 0.94 },
+  { id: 'ipad-yummy-burger', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_guy_burger.jpg', ring: 'outer', aspect: 0.84, sizeScale: 1.0 },
+  { id: 'ipad-rappi-flyer', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_holding_flyer.jpg', ring: 'outer', aspect: 1.22, sizeScale: 0.88 },
+  { id: 'ipad-barrett-pedestal', projectTitle: 'Barrett Session', category: 'Brand, Event', image: '/images/barrett_sessions_pedestal_sign.jpg', ring: 'outer', aspect: 1.1, sizeScale: 1.04, objectPosition: '72% center' },
+  { id: 'ipad-heineken-bottle', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_floating_bottle.jpg', ring: 'outer', aspect: 1.0, sizeScale: 0.96 },
+  { id: 'ipad-tacama-table', projectTitle: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.jpg', ring: 'outer', aspect: 0.86, sizeScale: 0.98 },
+  // Anillo interior (6 piezas para llenar el centro sin hueco y mantener el cluster compacto)
+  { id: 'ipad-petco-cbd', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
+  { id: 'ipad-petco-mobility', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_mobility_jar.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.98 },
+  { id: 'ipad-teclab-cards', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclab_business_cards.jpg', ring: 'inner', aspect: 0.92, sizeScale: 0.94 },
+  { id: 'ipad-chicha-tiger', projectTitle: 'Chicha Su Mare', category: 'Brand, Event', image: '/images/chicha_su_mare_tiger_clean.png', ring: 'inner', aspect: 1.06, sizeScale: 1.04, objectPosition: '88% 55%' },
+  { id: 'ipad-heineken-star', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_red_star_wall.jpg', ring: 'inner', aspect: 1.18, sizeScale: 0.88 },
+  { id: 'ipad-rappi-studio', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_3d_studio.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
+];
+
+const IPAD_OUTER_ITEMS = IPAD_VERTICAL_ORBIT_ITEMS.filter((it) => it.ring === 'outer');
+const IPAD_INNER_ITEMS = IPAD_VERTICAL_ORBIT_ITEMS.filter((it) => it.ring === 'inner');
+
 export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
   selectedCategory,
   onOpenCaseStudy,
@@ -39,12 +74,31 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [hoveredProject, setHoveredProject] = useState<ProjectData | null>(null);
+  const [hoveredIpadId, setHoveredIpadId] = useState<string | null>(null);
   const [selectedModalProject, setSelectedModalProject] = useState<ProjectData | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [isIpadVertical, setIsIpadVertical] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return (w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w);
+  });
+
+  useEffect(() => {
+    const checkIpadVertical = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      setIsIpadVertical((w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w));
+    };
+    checkIpadVertical();
+    window.addEventListener('resize', checkIpadVertical);
+    return () => window.removeEventListener('resize', checkIpadVertical);
+  }, []);
 
   const angleOffsetRef = useRef(0);
   const mousePosRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
   const cardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const ipadCardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
   const lastCardClickTimeRef = useRef(0);
 
   const dragInfoRef = useRef<{
@@ -57,7 +111,7 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
   } | null>(null);
 
   // Filtro coherente con la vista Grid
-  const isMatch = (card: ProjectData) => {
+  const isMatch = (card: { category: string }) => {
     if (!selectedCategory || selectedCategory.startsWith('All Projects')) return true;
     if (selectedCategory.startsWith('Branding')) return card.category.toLowerCase().includes('brand');
     if (selectedCategory.startsWith('Event')) return card.category.toLowerCase().includes('event');
@@ -72,13 +126,15 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
     if (now - lastCardClickTimeRef.current < 400) return;
     lastCardClickTimeRef.current = now;
 
-    const isUmana = project.title.toLowerCase().includes('umana');
-    const isRappi = project.title.toLowerCase().includes('rappi');
-    const isPetco = project.title.toLowerCase().includes('petco');
-    const isYummy = project.title.toLowerCase().includes('yummy');
-    const isBarrett = project.title.toLowerCase().includes('barrett') || project.title.toLowerCase().includes('session');
-    const isHeineken = project.title.toLowerCase().includes('heineken');
-    const isTeclab = project.title.toLowerCase().includes('teclab');
+    const titleLower = project.title.toLowerCase();
+    const isUmana = titleLower.includes('umana');
+    const isRappi = titleLower.includes('rappi');
+    const isPetco = titleLower.includes('petco');
+    const isYummy = titleLower.includes('yummy');
+    const isBarrett = titleLower.includes('barrett') || titleLower.includes('session');
+    const isHeineken = titleLower.includes('heineken');
+    const isTeclab = titleLower.includes('teclab');
+    const isChicha = titleLower.includes('chicha');
 
     if (isUmana && onOpenCaseStudy) {
       onOpenCaseStudy('case-study-umana');
@@ -94,6 +150,8 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
       onOpenCaseStudy('case-study-heineken-fest');
     } else if (isTeclab && onOpenCaseStudy) {
       onOpenCaseStudy('case-study-teclab');
+    } else if (isChicha && onOpenCaseStudy) {
+      onOpenCaseStudy('case-study-chicha-su-mare');
     } else {
       setSelectedModalProject(project);
     }
@@ -113,7 +171,7 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
 
       // Avance orbital continuo si no está en pausa ni arrastrando
       if (!isPaused && !dragInfoRef.current?.hasMoved) {
-        angleOffsetRef.current += 0.075 * dt;
+        angleOffsetRef.current += (isIpadVertical ? 0.06 : 0.075) * dt;
       }
 
       const container = containerRef.current;
@@ -122,47 +180,89 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
         const cx = rect.width / 2;
         const cy = rect.height / 2;
 
-        // Factor de escala responsivo para mantener la órbita amplia y separada
-        const scaleFactor = Math.min(Math.max((rect.width - 60) / 1400, 0.48), 0.95);
+        if (isIpadVertical) {
+          // ÓRBITA COMPACTA Y CENTRADA PARA IPAD VERTICAL (sin tocar bordes / nunca a sangre)
+          const baseCardW = Math.min(Math.max(rect.width * 0.132, 92), 116);
+          const safeHalfW = Math.min(rect.width / 2 - 82, 275);
+          const rxOuter = Math.max(safeHalfW - baseCardW * 0.56, 130);
+          const ryOuter = Math.min(rect.height * 0.285, 148);
+          const rxInner = rxOuter * 0.47;
+          const ryInner = ryOuter * 0.45;
 
-        // Radios de órbita ampliados: separación generosa y holgada
-        const rx = 660 * scaleFactor;
-        const ry = 340 * scaleFactor;
+          let outerIdx = 0;
+          let innerIdx = 0;
 
-        const isMobile = rect.width < 768;
-        const baseW = isMobile ? 140 : 190;
-        const w = baseW * Math.min(Math.max(rect.width / 1300, 0.82), 1.05);
-        const h = w * 1.25; // Proporción 4:5 igual al Grid
+          IPAD_VERTICAL_ORBIT_ITEMS.forEach((item, i) => {
+            const el = ipadCardElementsRef.current[i];
+            const isOuter = item.ring === 'outer';
+            const ringCount = isOuter ? IPAD_OUTER_ITEMS.length : IPAD_INNER_ITEMS.length;
+            const ringPosIdx = isOuter ? outerIdx++ : innerIdx++;
+            if (!el) return;
 
-        projects.forEach((card, i) => {
-          const el = cardElementsRef.current[i];
-          if (!el) return;
+            const w = baseCardW * item.sizeScale;
+            const h = w * item.aspect;
 
-          // Ángulo base equidistante + rotación constante sincronizada (nunca se enciman)
-          const baseAngle = ARC_EQUALIZED_ANGLES[i % ARC_EQUALIZED_ANGLES.length];
-          const cardAngle = baseAngle + angleOffsetRef.current;
+            const baseAngle =
+              (ringPosIdx / ringCount) * Math.PI * 2 + (isOuter ? -0.35 : 0.35);
+            const speedMult = isOuter ? 1 : -0.75;
+            const cardAngle = baseAngle + angleOffsetRef.current * speedMult;
 
-          const depthOffset = 0.9 + (i % 2) * 0.15;
-          const x = cx + Math.cos(cardAngle) * rx + mousePosRef.current.x * (depthOffset * 22);
-          const y = cy + Math.sin(cardAngle) * ry + mousePosRef.current.y * (depthOffset * 15);
+            const rx = isOuter ? rxOuter : rxInner;
+            const ry = isOuter ? ryOuter : ryInner;
 
-          const tilt = i % 2 === 0 ? 1.5 : -1.5;
-          const currentTilt = tilt + Math.sin(time * 0.0012 + i) * 1.2;
-          const depthScale = (1 + Math.sin(cardAngle) * 0.06) * (isMobile ? 0.85 : 1);
+            const parallaxAmp = isOuter ? 8 : 5;
+            const x = cx + Math.cos(cardAngle) * rx + mousePosRef.current.x * parallaxAmp;
+            const y = cy + Math.sin(cardAngle) * ry + mousePosRef.current.y * (parallaxAmp * 0.75);
 
-          if (hoveredProject?.id === card.id) {
+            const isHovered = hoveredIpadId === item.id;
+            const scale = isHovered ? 1.08 : 1;
+
             el.style.width = `${w}px`;
             el.style.height = `${h}px`;
-            el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(0deg) scale(${depthScale * 1.08})`;
-            el.style.zIndex = '90';
-          } else {
-            el.style.width = `${w}px`;
-            el.style.height = `${h}px`;
-            el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(${currentTilt}deg) scale(${depthScale})`;
-            // Tarjetas frontales (abajo) tienen mayor zIndex
-            el.style.zIndex = `${Math.round(30 + Math.sin(cardAngle) * 20)}`;
-          }
-        });
+            el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) scale(${scale})`;
+            el.style.zIndex = isHovered
+              ? '90'
+              : `${isOuter ? Math.round(20 + Math.sin(cardAngle) * 10) : Math.round(35 + Math.sin(cardAngle) * 10)}`;
+          });
+        } else {
+          // ÓRBITA ORIGINAL (DESKTOP Y MOBILE — INTACTA)
+          const scaleFactor = Math.min(Math.max((rect.width - 60) / 1400, 0.48), 0.95);
+          const rx = 660 * scaleFactor;
+          const ry = 340 * scaleFactor;
+
+          const isMobile = rect.width < 768;
+          const baseW = isMobile ? 140 : 190;
+          const w = baseW * Math.min(Math.max(rect.width / 1300, 0.82), 1.05);
+          const h = w * 1.25;
+
+          projects.forEach((card, i) => {
+            const el = cardElementsRef.current[i];
+            if (!el) return;
+
+            const baseAngle = ARC_EQUALIZED_ANGLES[i % ARC_EQUALIZED_ANGLES.length];
+            const cardAngle = baseAngle + angleOffsetRef.current;
+
+            const depthOffset = 0.9 + (i % 2) * 0.15;
+            const x = cx + Math.cos(cardAngle) * rx + mousePosRef.current.x * (depthOffset * 22);
+            const y = cy + Math.sin(cardAngle) * ry + mousePosRef.current.y * (depthOffset * 15);
+
+            const tilt = i % 2 === 0 ? 1.5 : -1.5;
+            const currentTilt = tilt + Math.sin(time * 0.0012 + i) * 1.2;
+            const depthScale = (1 + Math.sin(cardAngle) * 0.06) * (isMobile ? 0.85 : 1);
+
+            if (hoveredProject?.id === card.id) {
+              el.style.width = `${w}px`;
+              el.style.height = `${h}px`;
+              el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(0deg) scale(${depthScale * 1.08})`;
+              el.style.zIndex = '90';
+            } else {
+              el.style.width = `${w}px`;
+              el.style.height = `${h}px`;
+              el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(${currentTilt}deg) scale(${depthScale})`;
+              el.style.zIndex = `${Math.round(30 + Math.sin(cardAngle) * 20)}`;
+            }
+          });
+        }
       }
 
       animId = requestAnimationFrame(loop);
@@ -170,17 +270,20 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
 
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [isPaused, hoveredProject, projects]);
+  }, [isPaused, hoveredProject, hoveredIpadId, projects, isIpadVertical]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest('button')) return;
 
-    // Detectar si el usuario presionó sobre una tarjeta de proyecto
     const cardEl = (e.target as HTMLElement).closest('[data-project-id]');
     let clickedProj: ProjectData | null = null;
     if (cardEl) {
       const projId = Number(cardEl.getAttribute('data-project-id'));
-      clickedProj = projects.find((p) => p.id === projId) || null;
+      const projTitle = cardEl.getAttribute('data-project-title');
+      clickedProj =
+        projects.find((p) => p.id === projId) ||
+        (projTitle ? projects.find((p) => p.title.toLowerCase() === projTitle.toLowerCase()) : null) ||
+        null;
     }
 
     dragInfoRef.current = {
@@ -209,7 +312,6 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
     const deltaY = e.clientY - drag.startY;
     const dist = Math.hypot(deltaX, deltaY);
 
-    // Solo activar arrastre orbital si el usuario se desplazó más de 6 píxeles
     if (dist > 6) {
       if (!drag.hasMoved) {
         drag.hasMoved = true;
@@ -222,7 +324,7 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
     }
   };
 
-  const handlePointerUp = (e: React.PointerEvent) => {
+  const handlePointerUp = () => {
     const drag = dragInfoRef.current;
     if (drag) {
       if (drag.hasMoved) {
@@ -230,7 +332,6 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
           containerRef.current?.releasePointerCapture(drag.pointerId);
         } catch {}
       } else if (drag.clickedProject) {
-        // Clic / tap directo sobre tarjeta
         handleCardClick(drag.clickedProject);
       }
       dragInfoRef.current = null;
@@ -240,17 +341,77 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
 
   return (
     <div className="w-full relative bg-white overflow-hidden py-4 select-none">
-      {/* CANVAS PRINCIPAL ORBITAL */}
-      <div
-        ref={containerRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-        className={`w-full relative h-[780px] sm:h-[880px] md:h-[960px] lg:h-[1020px] overflow-hidden ${
-          isDragging ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
-      >
+      {isIpadVertical ? (
+        /* ÓRBITA CENTRADA Y CONTENIDA EXCLUSIVA PARA VISTA IPAD VERTICAL */
+        <div
+          ref={containerRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          className={`w-full relative h-[520px] mt-4 mb-6 overflow-hidden ${
+            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
+        >
+          {IPAD_VERTICAL_ORBIT_ITEMS.map((item, idx) => {
+            const matched = isMatch(item);
+            const linkedProject =
+              projects.find((p) => p.title.toLowerCase() === item.projectTitle.toLowerCase()) || {
+                id: 900 + idx,
+                title: item.projectTitle,
+                category: item.category,
+                image: item.image,
+              };
+
+            return (
+              <div
+                key={item.id}
+                data-project-id={linkedProject.id}
+                data-project-title={linkedProject.title}
+                ref={(el) => {
+                  ipadCardElementsRef.current[idx] = el;
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCardClick(linkedProject);
+                }}
+                onMouseEnter={() => setHoveredIpadId(item.id)}
+                onMouseLeave={() => setHoveredIpadId(null)}
+                className={`absolute top-0 left-0 will-change-transform cursor-pointer transition-opacity duration-500 ${
+                  matched ? 'opacity-100' : 'opacity-20 grayscale'
+                }`}
+                style={{
+                  width: '98px',
+                  height: '98px',
+                }}
+              >
+                <div className="w-full h-full relative overflow-hidden bg-[#ececec] shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+                  <img
+                    src={item.image}
+                    alt={item.projectTitle}
+                    draggable={false}
+                    style={{
+                      objectPosition: item.objectPosition || 'center center',
+                    }}
+                    className="w-full h-full object-cover pointer-events-none select-none"
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* CANVAS PRINCIPAL ORBITAL (DESKTOP Y MOBILE) */
+        <div
+          ref={containerRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          className={`w-full relative h-[780px] sm:h-[880px] md:h-[960px] lg:h-[1020px] overflow-hidden ${
+            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
+        >
         {/* CONTROLES SUPERIORES FLOTANTES */}
         <div className="absolute top-4 right-6 sm:right-10 flex items-center gap-3.5 z-40 pointer-events-auto">
           <span className="hidden sm:inline-block text-[11px] font-semibold tracking-wider uppercase text-black/40">
@@ -362,7 +523,8 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
 
       {/* MODAL DETALLE AL HACER CLIC EN PROYECTO */}
       {selectedModalProject && (

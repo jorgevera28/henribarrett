@@ -22,6 +22,7 @@ import { MaskTextReveal } from './src/components/MaskTextReveal';
 import { CookieBanner } from './src/components/CookieBanner';
 import { FooterLogotype } from './src/components/FooterLogotype';
 import { WorkThumbnailVideo } from './src/components/WorkThumbnailVideo';
+import { UmanaBurstIcon } from './src/components/case-study/UmanaBurstIcon';
 import type { AppView } from './src/types';
 
 // --- MAIN CODE ---
@@ -648,7 +649,7 @@ const ReelCard: React.FC<{ reel: ReelItem; uniqueKey?: string; onSelect: () => v
   );
 };
 
-const QuicklysMasonryReels: React.FC = () => {
+const QuicklysMasonryReels: React.FC<{ isIpadVertical?: boolean }> = ({ isIpadVertical = false }) => {
   const [cols, setCols] = useState<{ col1: ReelItem[]; col2: ReelItem[]; col3: ReelItem[]; col4: ReelItem[] }>(() => {
     try {
       localStorage.removeItem('hb_studio_reels_data');
@@ -772,14 +773,20 @@ const QuicklysMasonryReels: React.FC = () => {
         </div>
       </div>
 
-      {/* 4 COLUMNAS DE REELS MASONRY IRREGULAR (RELACIÓN 9:16) */}
-      <div className="relative w-full h-[680px] sm:h-[820px] md:h-[940px] lg:h-[1040px] overflow-hidden">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5 px-3 sm:px-6 md:px-8 h-full w-full">
+      {/* 4 COLUMNAS EN DESKTOP / 3 COLUMNAS EXCLUSIVAMENTE EN IPAD VERTICAL */}
+      <div className={`relative w-full ${isIpadVertical ? 'h-[860px]' : 'h-[680px] sm:h-[820px] md:h-[940px] lg:h-[1040px]'} overflow-hidden`}>
+        <div
+          className={
+            isIpadVertical
+              ? 'grid grid-cols-3 gap-8 px-6 h-full w-full'
+              : 'grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5 px-3 sm:px-6 md:px-8 h-full w-full'
+          }
+        >
           
           {/* COLUMNA 1: De arriba para abajo (downward) */}
           <div className="relative h-full overflow-hidden">
             <div 
-              className="flex flex-col gap-3 sm:gap-4 md:gap-5 animate-marquee-down will-change-transform"
+              className={`flex flex-col ${isIpadVertical ? 'gap-6' : 'gap-3 sm:gap-4 md:gap-5'} animate-marquee-down will-change-transform`}
               style={{ animationDuration: '34s' }}
             >
               {[...cols.col1, ...cols.col1].map((reel, idx) => (
@@ -791,7 +798,7 @@ const QuicklysMasonryReels: React.FC = () => {
           {/* COLUMNA 2: De abajo para arriba (upward) con offset inicial */}
           <div className="relative h-full overflow-hidden">
             <div 
-              className="flex flex-col gap-3 sm:gap-4 md:gap-5 animate-marquee-up will-change-transform -mt-20 sm:-mt-32 md:-mt-40"
+              className={`flex flex-col ${isIpadVertical ? 'gap-6 -mt-28' : 'gap-3 sm:gap-4 md:gap-5 -mt-20 sm:-mt-32 md:-mt-40'} animate-marquee-up will-change-transform`}
               style={{ animationDuration: '30s' }}
             >
               {[...cols.col2, ...cols.col2].map((reel, idx) => (
@@ -803,7 +810,7 @@ const QuicklysMasonryReels: React.FC = () => {
           {/* COLUMNA 3: De arriba para abajo (downward) con offset inicial */}
           <div className="relative h-full overflow-hidden">
             <div 
-              className="flex flex-col gap-3 sm:gap-4 md:gap-5 animate-marquee-down-alt will-change-transform -mt-10 sm:-mt-16"
+              className={`flex flex-col ${isIpadVertical ? 'gap-6 -mt-12' : 'gap-3 sm:gap-4 md:gap-5 -mt-10 sm:-mt-16'} animate-marquee-down-alt will-change-transform`}
               style={{ animationDuration: '38s' }}
             >
               {[...cols.col3, ...cols.col3].map((reel, idx) => (
@@ -812,17 +819,19 @@ const QuicklysMasonryReels: React.FC = () => {
             </div>
           </div>
 
-          {/* COLUMNA 4: De abajo para arriba (upward) con offset inicial */}
-          <div className="relative h-full overflow-hidden">
-            <div 
-              className="flex flex-col gap-3 sm:gap-4 md:gap-5 animate-marquee-up-alt will-change-transform -mt-28 sm:-mt-40 md:-mt-52"
-              style={{ animationDuration: '33s' }}
-            >
-              {[...cols.col4, ...cols.col4].map((reel, idx) => (
-                <ReelCard key={`c4-${reel.id}-${idx}`} uniqueKey={`c4-${reel.id}-${idx}`} reel={reel} onSelect={() => setSelectedReel(reel)} />
-              ))}
+          {/* COLUMNA 4: Solo fuera de iPad vertical */}
+          {!isIpadVertical && (
+            <div className="relative h-full overflow-hidden">
+              <div 
+                className="flex flex-col gap-3 sm:gap-4 md:gap-5 animate-marquee-up-alt will-change-transform -mt-28 sm:-mt-40 md:-mt-52"
+                style={{ animationDuration: '33s' }}
+              >
+                {[...cols.col4, ...cols.col4].map((reel, idx) => (
+                  <ReelCard key={`c4-${reel.id}-${idx}`} uniqueKey={`c4-${reel.id}-${idx}`} reel={reel} onSelect={() => setSelectedReel(reel)} />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
         </div>
       </div>
@@ -1142,7 +1151,7 @@ const QuicklysMasonryReels: React.FC = () => {
   );
 };
 
-const QuicklysDoubleMarquee: React.FC = () => {
+const QuicklysDoubleMarquee: React.FC<{ isIpadVertical?: boolean }> = ({ isIpadVertical = false }) => {
   const marqueeItems = [
     'CREATIVITY',
     'CURIOSITY IS SEXY',
@@ -1150,7 +1159,7 @@ const QuicklysDoubleMarquee: React.FC = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden mt-6 sm:mt-10 md:mt-14 mb-4 sm:mb-6 flex flex-col gap-2 sm:gap-4 select-none bg-white">
+    <div className={`w-full overflow-hidden ${isIpadVertical ? 'my-24 gap-3' : 'mt-6 sm:mt-10 md:mt-14 mb-4 sm:mb-6 gap-2 sm:gap-4'} flex flex-col select-none bg-white`}>
       {/* TIRA 1: HACIA LA DERECHA */}
       <div className="w-full overflow-hidden">
         <div className="flex w-max whitespace-nowrap animate-marquee-right will-change-transform" style={{ animationDuration: '36s' }}>
@@ -1422,7 +1431,7 @@ const TrustedByVisionariesSection = () => {
   );
 };
 
-const ServicesPillarsSection = () => {
+const ServicesPillarsSection: React.FC<{ isIpadVertical?: boolean }> = ({ isIpadVertical = false }) => {
   const pillars = [
     {
       num: '01',
@@ -1461,6 +1470,75 @@ const ServicesPillarsSection = () => {
       posterSrc: '/videos/service_04_thumb.jpg',
     },
   ];
+
+  if (isIpadVertical) {
+    return (
+      <section className="w-full px-[24px]">
+        <div className="w-full border-t border-black/25">
+          {pillars.map((item) => {
+            const titleLines = item.title.split(' ');
+            return (
+              <div
+                key={item.num}
+                className="py-14 px-[24px] border-b border-black/25"
+              >
+                {/* CABECERA: TÍTULO EN 2 LÍNEAS A LA IZQUIERDA Y NÚMERO A LA DERECHA */}
+                <div className="flex items-start justify-between gap-4 select-none">
+                  <MaskTextReveal
+                    as="h2"
+                    splitBy="lines"
+                    className="text-[clamp(56px,9vw,74px)] font-normal uppercase tracking-[-0.03em] text-black leading-[0.94]"
+                    lines={titleLines}
+                    lineClassName="block mb-0 last:mb-0"
+                  />
+                  <span className="text-[clamp(56px,9vw,74px)] font-normal tracking-[-0.03em] text-black leading-[0.94] shrink-0">
+                    {item.num}
+                  </span>
+                </div>
+
+                {/* FILA CENTRAL: SUBHEAD A LA IZQUIERDA + CAJA MEDIA A LA DERECHA */}
+                <div className="mt-11 grid grid-cols-12 items-center gap-6">
+                  <div className="col-span-7">
+                    <MaskTextReveal
+                      as="h3"
+                      delay={0.15}
+                      className="text-[clamp(22px,3.35vw,27px)] leading-[1.18] tracking-[-0.025em] font-normal text-black max-w-[21ch]"
+                      text={item.subhead}
+                    />
+                  </div>
+                  <div className="col-span-5 flex justify-end">
+                    <div className="w-[205px] sm:w-[215px] aspect-[10/11] bg-[#D8D8D8] overflow-hidden shrink-0">
+                      <LoopedReelVideo
+                        src={item.videoSrc}
+                        poster={item.posterSrc}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* FILA INFERIOR: 2 COLUMNAS DE TEXTO AL ANCHO COMPLETO */}
+                <div className="mt-12 grid grid-cols-2 gap-10">
+                  <MaskTextReveal
+                    as="p"
+                    delay={0.25}
+                    className="text-[12.5px] leading-[1.45] tracking-[-0.015em] text-black/85 font-normal max-w-[34ch]"
+                    text={item.text1}
+                  />
+                  <MaskTextReveal
+                    as="p"
+                    delay={0.3}
+                    className="text-[12.5px] leading-[1.45] tracking-[-0.015em] text-black/85 font-normal max-w-[34ch]"
+                    text={item.text2}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full border-t border-black/15">
@@ -1527,7 +1605,7 @@ const ServicesPillarsSection = () => {
   );
 };
 
-const SpacesWeWorkInSection = () => {
+const SpacesWeWorkInSection: React.FC<{ isIpadVertical?: boolean }> = ({ isIpadVertical = false }) => {
   const spaces = [
     'Branding',
     'Event',
@@ -1537,6 +1615,63 @@ const SpacesWeWorkInSection = () => {
     '3D',
     'Web Design',
   ];
+
+  if (isIpadVertical) {
+    return (
+      <section className="w-full pt-16 pb-20 px-[48px]">
+        {/* TÍTULO GRANDE DISPLAY */}
+        <MaskTextReveal
+          as="h2"
+          className="text-[clamp(56px,9.4vw,76px)] font-normal uppercase tracking-[-0.03em] text-black leading-[0.94] select-none"
+          lines={['SPACES WE', 'WORK IN']}
+        />
+
+        {/* BLOQUE INFERIOR: ETIQUETA + GRID 2 COLUMNAS (MEDIA IZQ + LISTADO DER) */}
+        <div className="mt-14">
+          <span className="block text-[10.5px] font-bold tracking-[-0.01em] text-black uppercase mb-5 select-none">
+            (TRUSTED BY VISIONARIES)
+          </span>
+
+          <div className="grid grid-cols-12 gap-7 items-stretch">
+            {/* COLUMNA IZQUIERDA: RECUADRO DE MEDIA */}
+            <div className="col-span-6">
+              <div className="w-full aspect-[4/5.05] bg-[#D8D8D8] overflow-hidden">
+                <LoopedReelVideo
+                  src="/videos/spaces_preview.mp4"
+                  poster="/videos/spaces_preview_thumb.jpg"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* COLUMNA DERECHA: LISTADO DE 7 DISCIPLINAS EN 1 LÍNEA CADA UNA + LETS WORK TOGETHER */}
+            <div className="col-span-6 flex flex-col justify-between pt-8 pb-0.5">
+              <ul className="flex flex-col gap-0.5">
+                {spaces.map((space) => (
+                  <li
+                    key={space}
+                    className="text-[clamp(24px,3.65vw,31px)] font-normal tracking-[-0.03em] leading-[1.24] text-black hover:opacity-60 transition-opacity cursor-default select-none whitespace-nowrap"
+                  >
+                    {space}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-8">
+                <a
+                  href="#work-together"
+                  className="inline-flex items-center gap-2 text-[11px] tracking-[-0.01em] text-black border-b border-black pb-[2px] font-normal cursor-pointer hover:opacity-65 transition-opacity no-underline"
+                >
+                  <span>Lets work together</span>
+                  <span className="text-[13px] leading-none">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full pt-16 sm:pt-24 md:pt-32 pb-24 md:pb-36 px-6 sm:px-10 md:px-16 lg:px-20 max-w-[1500px] mx-auto">
@@ -1585,6 +1720,207 @@ const SpacesWeWorkInSection = () => {
               <span>Lets work together</span>
               <span className="text-lg leading-none">↓</span>
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ServicesIpadEditorialCloseSection: React.FC<{
+  onNavigate: (view: AppView) => void;
+}> = ({ onNavigate }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const marqueeRowTop = ['CREATIVITY', 'CURIOSITY IS SEXY'];
+  const marqueeRowBottom = ['CURIOSITY IS SEXY', 'CREATIVITY'];
+
+  const recentWorkItems: {
+    id: string;
+    title: string;
+    category: string;
+    image: string;
+    view: AppView;
+  }[] = [
+    {
+      id: 'heineken-fest',
+      title: 'Heineken Fest',
+      category: 'Event',
+      image: '/images/heineken_fest_box.jpg',
+      view: 'case-study-heineken-fest',
+    },
+    {
+      id: 'rappi',
+      title: 'Rappi',
+      category: 'Event',
+      image: '/images/rappi_spinning_kit.jpg',
+      view: 'case-study-rappi',
+    },
+  ];
+
+  const handleGo = (view: AppView) => {
+    onNavigate(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="w-full bg-white text-black overflow-hidden">
+      <FullScreenMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        currentView="services"
+        setCurrentView={onNavigate}
+      />
+
+      {/* DOBLE MARQUEE OPUESTO: CREATIVITY / CURIOSITY IS SEXY */}
+      <div className="w-full overflow-hidden flex flex-col gap-2 select-none bg-white pt-4 pb-2">
+        {/* FILA 1: HACIA LA DERECHA */}
+        <div className="w-full overflow-hidden">
+          <div className="flex w-max whitespace-nowrap animate-marquee-right will-change-transform" style={{ animationDuration: '34s' }}>
+            {[0, 1].map((setIdx) => (
+              <div key={`svc-m-top-${setIdx}`} className="flex items-center shrink-0">
+                {[...marqueeRowTop, ...marqueeRowTop, ...marqueeRowTop].map((item, idx) => (
+                  <div key={`svc-m-t-${setIdx}-${idx}`} className="flex items-center shrink-0">
+                    <span
+                      className="text-[clamp(44px,7.2vw,60px)] font-light uppercase tracking-[-0.025em] leading-[0.95] text-black"
+                      style={{
+                        fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                        fontWeight: 300,
+                      }}
+                    >
+                      {item}
+                    </span>
+                    <UmanaBurstIcon className="w-[42px] h-[42px] text-black mx-5 shrink-0" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* FILA 2: HACIA LA IZQUIERDA */}
+        <div className="w-full overflow-hidden">
+          <div className="flex w-max whitespace-nowrap animate-marquee-left will-change-transform" style={{ animationDuration: '34s' }}>
+            {[0, 1].map((setIdx) => (
+              <div key={`svc-m-bot-${setIdx}`} className="flex items-center shrink-0">
+                {[...marqueeRowBottom, ...marqueeRowBottom, ...marqueeRowBottom].map((item, idx) => (
+                  <div key={`svc-m-b-${setIdx}-${idx}`} className="flex items-center shrink-0">
+                    <span
+                      className="text-[clamp(44px,7.2vw,60px)] font-light uppercase tracking-[-0.025em] leading-[0.95] text-black"
+                      style={{
+                        fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                        fontWeight: 300,
+                      }}
+                    >
+                      {item}
+                    </span>
+                    <UmanaBurstIcon className="w-[42px] h-[42px] text-black mx-5 shrink-0" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* BLOQUE EDITORIAL INFERIOR */}
+      <div className="w-full px-[48px] pt-20 pb-16">
+        {/* BARRA SUPERIOR INTERNA: ISOLOGO IZQ + MENU / WORK WITH US DER */}
+        <div className="w-full flex items-center justify-between select-none">
+          <button
+            type="button"
+            onClick={() => handleGo('home')}
+            className="cursor-pointer hover:opacity-70 transition-opacity focus:outline-none"
+            aria-label="Henri Barrett Home"
+          >
+            <DynamicIsotype className="w-[26px] h-[26px] text-black" />
+          </button>
+
+          <div className="flex items-center gap-6 text-[13px] tracking-[-0.01em] text-black">
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(true)}
+              className="font-semibold font-[600] text-black cursor-pointer hover:opacity-65 transition-opacity"
+            >
+              Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => handleGo('work-with-us')}
+              className="font-semibold font-[600] text-black border-b border-black pb-[2px] cursor-pointer hover:opacity-65 transition-opacity"
+            >
+              Work with us
+            </button>
+          </div>
+        </div>
+
+        {/* TITULAR DISPLAY: ARE YOU READY TO RALLY AROUND YOUR BIG IDEA? */}
+        <div className="mt-14">
+          <MaskTextReveal
+            as="h2"
+            splitBy="lines"
+            className="text-[clamp(52px,8.7vw,70px)] font-normal uppercase tracking-[-0.03em] text-black leading-[0.98] select-none"
+            lines={['ARE YOU READY', 'TO RALLY AROUND', 'YOUR BIG IDEA?']}
+            lineClassName="block mb-0 last:mb-0"
+          />
+
+          <div className="mt-9">
+            <button
+              type="button"
+              onClick={() => handleGo('work-with-us')}
+              className="inline-flex items-center gap-2 text-[11px] tracking-[-0.01em] text-black border-b border-black pb-[2px] font-normal cursor-pointer hover:opacity-65 transition-opacity"
+            >
+              <span>Lets work together</span>
+              <span className="text-[13px] leading-none">↓</span>
+            </button>
+          </div>
+        </div>
+
+        {/* RECENT WORK: 2 COLUMNAS */}
+        <div className="mt-20">
+          <MaskTextReveal
+            as="h3"
+            className="text-[clamp(52px,8.7vw,70px)] font-normal uppercase tracking-[-0.03em] text-black leading-[0.95] select-none"
+            text="RECENT WORK"
+          />
+
+          <div className="mt-6 grid grid-cols-2 gap-[22px]">
+            {recentWorkItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleGo(item.view)}
+                className="text-left group cursor-pointer focus:outline-none flex flex-col"
+              >
+                <div className="w-full aspect-[1/1.05] bg-[#D8D8D8] overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="mt-2.5 flex flex-col">
+                  <span className="text-[11px] font-normal text-black leading-[1.3] tracking-[-0.01em]">
+                    {item.title}
+                  </span>
+                  <span className="text-[11px] font-normal text-black/75 leading-[1.3] tracking-[-0.01em]">
+                    {item.category}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 flex justify-end">
+            <button
+              type="button"
+              onClick={() => handleGo('work')}
+              className="inline-flex items-center gap-2 text-[11px] tracking-[-0.01em] text-black border-b border-black pb-[2px] font-normal cursor-pointer hover:opacity-65 transition-opacity"
+            >
+              <span>See more projects</span>
+              <span className="text-[13px] leading-none">↓</span>
+            </button>
           </div>
         </div>
       </div>
@@ -2182,36 +2518,80 @@ const ROULETTE_PROJECTS: RouletteProject[] = [
   }
 ];
 
+const IPAD_ROULETTE_PROJECTS: RouletteProject[] = [
+  ROULETTE_PROJECTS[0], // YUMMY
+  ROULETTE_PROJECTS[1], // HEINEKEN
+  ROULETTE_PROJECTS[2], // UMANA
+  ROULETTE_PROJECTS[3], // RAPPI
+  ROULETTE_PROJECTS[5], // PETCO
+  ROULETTE_PROJECTS[4], // BARRETT
+  ROULETTE_PROJECTS[6], // CHICHA SU MARE
+  ROULETTE_PROJECTS[7], // TECLAB
+  ROULETTE_PROJECTS[8], // TACAMA
+  ROULETTE_PROJECTS[9], // NIKE
+  ROULETTE_PROJECTS[10], // SPOTIFY
+];
+
 const ListRouletteView: React.FC<{
   viewMode: 'grid' | 'explore' | 'list';
   setViewMode: (mode: 'grid' | 'explore' | 'list') => void;
   onOpenCaseStudy?: (view: AppView) => void;
-}> = ({ viewMode, setViewMode, onOpenCaseStudy }) => {
-  const NUM_PROJECTS = ROULETTE_PROJECTS.length; // 10 proyectos
+  isIpadVertical?: boolean;
+  selectedCategory?: string;
+}> = ({ viewMode, setViewMode, onOpenCaseStudy, isIpadVertical = false, selectedCategory = 'All Projects (11)' }) => {
+  const baseProjects = React.useMemo(() => {
+    if (!isIpadVertical) return ROULETTE_PROJECTS;
+    if (!selectedCategory || selectedCategory.startsWith('All Projects')) return IPAD_ROULETTE_PROJECTS;
+    const cat = selectedCategory.toLowerCase();
+    const filtered = IPAD_ROULETTE_PROJECTS.filter((p) => {
+      const pc = p.category.toLowerCase();
+      if (cat.startsWith('branding')) return pc.includes('brand');
+      if (cat.startsWith('event')) return pc.includes('event');
+      if (cat.startsWith('rebrand')) return pc.includes('rebrand');
+      if (cat.startsWith('campaign')) return pc.includes('campaign');
+      if (cat.startsWith('digital')) return pc.includes('digital');
+      return true;
+    });
+    return filtered.length > 0 ? filtered : IPAD_ROULETTE_PROJECTS;
+  }, [isIpadVertical, selectedCategory]);
+
+  const NUM_PROJECTS = baseProjects.length;
   const ITEM_HEIGHT = 104; // Altura exacta en px de cada fila de texto tipográfico
-  const CYCLE_HEIGHT = NUM_PROJECTS * ITEM_HEIGHT; // 1040px
-  const REPEATS = 5; // 50 items total para un loop virtual infinito e imperceptible
-  const EXTENDED_LIST = Array.from({ length: REPEATS }, () => ROULETTE_PROJECTS).flat();
+  const CYCLE_HEIGHT = NUM_PROJECTS * ITEM_HEIGHT;
+  const isInfiniteLoop = !isIpadVertical || NUM_PROJECTS >= 3;
+  const REPEATS = isInfiniteLoop ? 5 : 1;
+  const EXTENDED_LIST = Array.from({ length: REPEATS }, () => baseProjects).flat();
 
-  // En el ciclo central (Cycle 2, indices 20..29), UMANA está en el índice 22 (20 + 2).
-  // En la captura de referencia, UMANA está exactamente en la fila focal (y = 170px),
-  // y YUMMY sangra cortado por el borde superior.
-  const FOCAL_Y = 170;
-  const INITIAL_OFFSET = FOCAL_Y - (22 * ITEM_HEIGHT);
+  // En el ciclo central (Cycle 2), para All Projects UMANA está en el índice +2.
+  const defaultFocusIdx = baseProjects.findIndex((p) => p.id === 'umana');
+  const initialProjIdx = defaultFocusIdx >= 0 ? defaultFocusIdx : isInfiniteLoop ? Math.min(2, NUM_PROJECTS - 1) : 0;
+  const FOCAL_Y = isIpadVertical ? 158 : 170;
+  const INITIAL_OFFSET = FOCAL_Y - (((isInfiniteLoop ? 2 * NUM_PROJECTS : 0) + initialProjIdx) * ITEM_HEIGHT);
 
-  const [activeProject, setActiveProject] = useState<RouletteProject>(ROULETTE_PROJECTS[2]);
+  const [activeProject, setActiveProject] = useState<RouletteProject>(baseProjects[initialProjIdx] || baseProjects[0]);
   const [hoveredProject, setHoveredProject] = useState<RouletteProject | null>(null);
   const [selectedModal, setSelectedModal] = useState<RouletteProject | null>(null);
 
   const [scrollOffset, setScrollOffset] = useState(INITIAL_OFFSET);
   const targetOffsetRef = useRef(INITIAL_OFFSET);
   const currentOffsetRef = useRef(INITIAL_OFFSET);
-  const currentActiveIdRef = useRef(ROULETTE_PROJECTS[2].id);
+  const currentActiveIdRef = useRef((baseProjects[initialProjIdx] || baseProjects[0]).id);
   const isDraggingRef = useRef(false);
   const startYRef = useRef(0);
   const startOffsetRef = useRef(INITIAL_OFFSET);
+  const didDragMoveRef = useRef(false);
   const wordsColRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Reiniciar posición si cambia el filtro o el modo iPad vertical
+  useEffect(() => {
+    targetOffsetRef.current = INITIAL_OFFSET;
+    currentOffsetRef.current = INITIAL_OFFSET;
+    const initialProj = baseProjects[initialProjIdx] || baseProjects[0];
+    currentActiveIdRef.current = initialProj.id;
+    setActiveProject(initialProj);
+    setScrollOffset(INITIAL_OFFSET);
+  }, [INITIAL_OFFSET, baseProjects, initialProjIdx]);
 
   // Animación suave de lerp con WRAPPING INFINITO CONTINUO (sin inicio ni fin)
   useEffect(() => {
@@ -2220,24 +2600,26 @@ const ListRouletteView: React.FC<{
       // Lerp físico de inercia
       currentOffsetRef.current += (targetOffsetRef.current - currentOffsetRef.current) * 0.14;
 
-      // WRAPPING INFINITO:
-      // Cuando targetOffset se desplaza más de medio ciclo de distancia del punto central,
-      // sumamos o restamos exactamente CYCLE_HEIGHT (8 * ITEM_HEIGHT).
-      // Como la lista se repite idéntica cada CYCLE_HEIGHT, este salto de variables
-      // es 100% imperceptible para el usuario visualmente: rueda por siempre sin límite.
-      while (targetOffsetRef.current < INITIAL_OFFSET - CYCLE_HEIGHT / 2) {
-        targetOffsetRef.current += CYCLE_HEIGHT;
-        currentOffsetRef.current += CYCLE_HEIGHT;
-        if (isDraggingRef.current) {
-          startOffsetRef.current += CYCLE_HEIGHT;
+      if (isInfiniteLoop) {
+        // WRAPPING INFINITO:
+        while (targetOffsetRef.current < INITIAL_OFFSET - CYCLE_HEIGHT / 2) {
+          targetOffsetRef.current += CYCLE_HEIGHT;
+          currentOffsetRef.current += CYCLE_HEIGHT;
+          if (isDraggingRef.current) {
+            startOffsetRef.current += CYCLE_HEIGHT;
+          }
         }
-      }
-      while (targetOffsetRef.current > INITIAL_OFFSET + CYCLE_HEIGHT / 2) {
-        targetOffsetRef.current -= CYCLE_HEIGHT;
-        currentOffsetRef.current -= CYCLE_HEIGHT;
-        if (isDraggingRef.current) {
-          startOffsetRef.current -= CYCLE_HEIGHT;
+        while (targetOffsetRef.current > INITIAL_OFFSET + CYCLE_HEIGHT / 2) {
+          targetOffsetRef.current -= CYCLE_HEIGHT;
+          currentOffsetRef.current -= CYCLE_HEIGHT;
+          if (isDraggingRef.current) {
+            startOffsetRef.current -= CYCLE_HEIGHT;
+          }
         }
+      } else {
+        const minOff = FOCAL_Y - (NUM_PROJECTS - 1) * ITEM_HEIGHT;
+        const maxOff = FOCAL_Y;
+        targetOffsetRef.current = Math.max(minOff, Math.min(maxOff, targetOffsetRef.current));
       }
 
       setScrollOffset(currentOffsetRef.current);
@@ -2245,8 +2627,10 @@ const ListRouletteView: React.FC<{
       // Determinación automática del proyecto que cruza la línea focal al scrollear
       const relativeDist = FOCAL_Y - currentOffsetRef.current;
       const rawIdx = Math.round(relativeDist / ITEM_HEIGHT);
-      const projIdx = ((rawIdx % NUM_PROJECTS) + NUM_PROJECTS) % NUM_PROJECTS;
-      const focalProj = ROULETTE_PROJECTS[projIdx];
+      const projIdx = isInfiniteLoop
+        ? ((rawIdx % NUM_PROJECTS) + NUM_PROJECTS) % NUM_PROJECTS
+        : Math.max(0, Math.min(NUM_PROJECTS - 1, rawIdx));
+      const focalProj = baseProjects[projIdx];
       if (focalProj && focalProj.id !== currentActiveIdRef.current) {
         currentActiveIdRef.current = focalProj.id;
         setActiveProject(focalProj);
@@ -2257,7 +2641,7 @@ const ListRouletteView: React.FC<{
 
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [CYCLE_HEIGHT, INITIAL_OFFSET, ITEM_HEIGHT, NUM_PROJECTS]);
+  }, [CYCLE_HEIGHT, FOCAL_Y, INITIAL_OFFSET, ITEM_HEIGHT, NUM_PROJECTS, baseProjects, isInfiniteLoop]);
 
   // Manejo de scroll wheel sobre la ruleta para desplazarla suavemente sin bloquear el scroll de la página
   useEffect(() => {
@@ -2265,7 +2649,6 @@ const ListRouletteView: React.FC<{
     if (!wordsCol) return;
 
     const handleWheel = (e: WheelEvent) => {
-      // Scroll hacia arriba o abajo sin capturar exclusivamente el scroll de la ventana
       targetOffsetRef.current -= e.deltaY * 0.95;
     };
 
@@ -2279,6 +2662,7 @@ const ListRouletteView: React.FC<{
   const handlePointerDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest('button')) return;
     isDraggingRef.current = true;
+    didDragMoveRef.current = false;
     startYRef.current = e.clientY;
     startOffsetRef.current = targetOffsetRef.current;
   };
@@ -2286,6 +2670,9 @@ const ListRouletteView: React.FC<{
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
     const deltaY = e.clientY - startYRef.current;
+    if (Math.abs(deltaY) > 6) {
+      didDragMoveRef.current = true;
+    }
     targetOffsetRef.current = startOffsetRef.current + deltaY * 1.1;
   };
 
@@ -2293,9 +2680,82 @@ const ListRouletteView: React.FC<{
     isDraggingRef.current = false;
   };
 
+  const openProjectDestination = (proj: RouletteProject) => {
+    const n = proj.name.toLowerCase();
+    if (n.includes('umana') && onOpenCaseStudy) onOpenCaseStudy('case-study-umana');
+    else if (n.includes('rappi') && onOpenCaseStudy) onOpenCaseStudy('case-study-rappi');
+    else if ((n.includes('barrett') || n.includes('session')) && onOpenCaseStudy) onOpenCaseStudy('case-study-barrett-sessions');
+    else if (n.includes('petco') && onOpenCaseStudy) onOpenCaseStudy('case-study-petco');
+    else if (n.includes('yummy') && onOpenCaseStudy) onOpenCaseStudy('case-study-yummy');
+    else if ((n.includes('heineken') || n.includes('fest')) && onOpenCaseStudy) onOpenCaseStudy('case-study-heineken-fest');
+    else if (n.includes('teclab') && onOpenCaseStudy) onOpenCaseStudy('case-study-teclab');
+    else if (n.includes('chicha') && onOpenCaseStudy) onOpenCaseStudy('case-study-chicha-su-mare');
+    else setSelectedModal(proj);
+  };
+
   const displayedProject = hoveredProject || activeProject;
 
   return (
+    <>
+      {isIpadVertical ? (
+        <div
+          ref={containerRef}
+          className="w-full relative bg-white select-none overflow-hidden mt-5 px-[46px] h-[470px]"
+        >
+        <div
+          ref={wordsColRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          className="w-full h-full relative overflow-hidden z-10 cursor-grab active:cursor-grabbing"
+        >
+          <div
+            className="flex flex-col will-change-transform"
+            style={{
+              transform: `translate3d(0, ${scrollOffset}px, 0)`
+            }}
+          >
+            {EXTENDED_LIST.map((proj, idx) => {
+              const isCurrent = displayedProject.id === proj.id;
+              const isLongName = proj.name.length > 10;
+              return (
+                <div
+                  key={`${proj.id}-ipad-${idx}`}
+                  onClick={() => {
+                    if (didDragMoveRef.current) return;
+                    if (isCurrent) {
+                      openProjectDestination(proj);
+                    } else {
+                      setActiveProject(proj);
+                      targetOffsetRef.current = FOCAL_Y - (idx * ITEM_HEIGHT);
+                    }
+                  }}
+                  className="w-fit h-[104px] flex items-center cursor-pointer transition-colors duration-150 group shrink-0"
+                >
+                  <h2
+                    className={`${
+                      isLongName
+                        ? 'text-[clamp(48px,9.4vw,76px)]'
+                        : 'text-[clamp(86px,15vw,122px)]'
+                    } uppercase tracking-[-0.03em] leading-none whitespace-nowrap transition-colors duration-150 select-none font-normal ${
+                      isCurrent
+                        ? 'text-black'
+                        : 'text-[#d4d4d8] group-hover:text-black/70'
+                    }`}
+                    style={{
+                      fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
+                    }}
+                  >
+                    {proj.name}
+                  </h2>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      ) : (
     <div 
       ref={containerRef}
       className="w-full relative bg-white select-none overflow-hidden -mt-[88px] md:-mt-[112px] pt-2 md:pt-4 h-[800px] md:h-[860px] lg:h-[890px]"
@@ -2509,6 +2969,8 @@ const ListRouletteView: React.FC<{
         </div>
 
       </div>
+    </div>
+      )}
 
       {/* MODAL DETALLE AL HACER CLIC EN LA IMAGEN PREVIEW */}
       {selectedModal && (
@@ -2648,7 +3110,7 @@ const ListRouletteView: React.FC<{
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };
 
@@ -2677,7 +3139,7 @@ const EditorialStatementText: React.FC = () => {
       </div>
 
       {/* Desktop view (>= sm): 3 líneas exactas como en la foto de referencia */}
-      <div className="hidden sm:block w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-10 md:pt-16 pb-10 md:pb-14">
+      <div className="hidden sm:block work-744-editorial w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-10 md:pt-16 pb-10 md:pb-14">
         <MaskTextReveal
           as="p"
           splitBy="lines"
@@ -3279,7 +3741,7 @@ const ALL_QUICKLYS_ARTICLES: QuicklysArticleItem[] = [
   },
 ];
 
-const AllQuicklysSection: React.FC = () => {
+const AllQuicklysSection: React.FC<{ isIpadVertical?: boolean }> = ({ isIpadVertical = false }) => {
   const [cultureIndex, setCultureIndex] = useState(0);
   const [nikeIndex, setNikeIndex] = useState(0);
   const [tottusIndex, setTottusIndex] = useState(0);
@@ -3342,21 +3804,149 @@ const AllQuicklysSection: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  const ipadBlocks: {
+    id: string;
+    title: string;
+    description: string;
+    badges: { label: string; color: string }[];
+    reels: QuicklysReelItem[];
+  }[] = [
+    {
+      id: 'culture-clash',
+      title: 'CULTURE CLASH',
+      description:
+        "In a world increasingly driven by technology, we anchor ourselves in genuine human connection. Here, it's not just about the job, it's about the bond we share as a team of dedicated professionals.",
+      badges: [
+        { label: 'Event', color: '#8C30F5' },
+        { label: 'In Progress', color: '#2463EB' },
+      ],
+      reels: CULTURE_CLASH_REELS,
+    },
+    {
+      id: 'nike-running',
+      title: 'NIKE RUNNING',
+      description:
+        "In a world increasingly driven by technology, we anchor ourselves in genuine human connection. Here, it's not just about the job, it's about the bond we share as a team of dedicated professionals.",
+      badges: [{ label: 'Event', color: '#8C30F5' }],
+      reels: NIKE_RUNNING_REELS,
+    },
+    {
+      id: 'navidad-tottus',
+      title: 'NAVIDAD CON TOTTUS',
+      description:
+        "In a world increasingly driven by technology, we anchor ourselves in genuine human connection. Here, it's not just about the job, it's about the bond we share as a team of dedicated professionals.",
+      badges: [
+        { label: 'Event', color: '#8C30F5' },
+        { label: 'In Progress', color: '#2463EB' },
+      ],
+      reels: NAVIDAD_TOTTUS_REELS,
+    },
+    {
+      id: 'precio-uno',
+      title: 'LAS BODAS DE ORO DE PRECIO UNO',
+      description:
+        "In a world increasingly driven by technology, we anchor ourselves in genuine human connection. Here, it's not just about the job, it's about the bond we share as a team of dedicated professionals.",
+      badges: [
+        { label: 'Event', color: '#8C30F5' },
+        { label: 'In Progress', color: '#2463EB' },
+      ],
+      reels: PRECIO_UNO_REELS,
+    },
+  ];
+
   return (
     <section className="w-full bg-white relative block pb-6 sm:pb-8 md:pb-10 select-none">
-      {/* TÍTULO GRANDE DISPLAY: ALL QUICKLYS */}
-      <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-12 sm:pt-16 md:pt-24 pb-14 sm:pb-20 md:pb-24">
-        <MaskTextReveal 
-          as="h2"
-          className="text-[14vw] sm:text-[12vw] md:text-[10vw] lg:text-[112px] font-normal tracking-[-0.04em] uppercase text-black leading-none"
-          style={{
-            fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
-          }}
-          text="ALL QUICKLYS"
-        />
-      </div>
+      {isIpadVertical ? (
+        <>
+          {/* TÍTULO GRANDE DISPLAY EXCLUSIVO IPAD VERTICAL */}
+          <div className="w-full px-[48px] pt-14 pb-12">
+            <MaskTextReveal
+              as="h2"
+              className="text-[clamp(62px,10vw,82px)] font-normal tracking-[-0.03em] uppercase text-black leading-[0.95]"
+              style={{
+                fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+              }}
+              text="ALL QUICKLYS"
+            />
+          </div>
 
-      <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 flex flex-col gap-24 sm:gap-32 md:gap-40">
+          {/* 4 BLOQUES VERTICALES CON CARRUSEL 9:16 DESBORDADO A LA DERECHA */}
+          <div className="w-full flex flex-col gap-20">
+            {ipadBlocks.map((block) => (
+              <div key={block.id} className="w-full flex flex-col">
+                <div className="w-full px-[48px]">
+                  {/* BADGES + DOBLE ISOLOGO SOL DERECHA */}
+                  <div className="flex items-center justify-end gap-3.5">
+                    <div className={`flex items-center gap-3 ${block.badges.length === 1 ? 'mr-6' : ''}`}>
+                      {block.badges.map((badge) => (
+                        <span
+                          key={badge.label}
+                          className="inline-flex items-center justify-center px-[26px] py-[8px] rounded-full text-[13.5px] font-medium text-white leading-none whitespace-nowrap"
+                          style={{ backgroundColor: badge.color }}
+                        >
+                          {badge.label}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-2.5 ml-2 text-black shrink-0">
+                      <UmanaBurstIcon className="w-[32px] h-[32px] text-black" />
+                      <UmanaBurstIcon className="w-[32px] h-[32px] text-black" />
+                    </div>
+                  </div>
+
+                  {/* TÍTULO */}
+                  <h3
+                    className="text-[44px] sm:text-[48px] font-normal uppercase tracking-[-0.03em] text-black leading-[1.03] mt-5"
+                    style={{
+                      fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                    }}
+                  >
+                    {block.title}
+                  </h3>
+
+                  {/* DESCRIPCIÓN */}
+                  <p className="text-[20px] sm:text-[22px] text-[#555555] leading-[1.35] tracking-[-0.02em] font-normal mt-4">
+                    {block.description}
+                  </p>
+                </div>
+
+                {/* CARRUSEL DE REELS HORIZONTAL: 2 TARJETAS COMPLETAS + 3RA ASOMANDO A SANGRE */}
+                <div className="w-full overflow-x-auto no-scrollbar pl-[48px] pr-[48px] mt-7">
+                  <div className="flex gap-[18px] w-max">
+                    {block.reels.map((reel, idx) => (
+                      <div
+                        key={`ipad-${block.id}-${reel.id}-${idx}`}
+                        className="w-[43vw] shrink-0 aspect-[9/15.2] rounded-[16px] overflow-hidden bg-[#D8D8D8] relative"
+                      >
+                        <LoopedReelVideo
+                          id={`ipad-${block.id}-${reel.id}-${idx}`}
+                          src={reel.videoUrl}
+                          poster={reel.posterUrl}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          {/* TÍTULO GRANDE DISPLAY: ALL QUICKLYS */}
+          <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-12 sm:pt-16 md:pt-24 pb-14 sm:pb-20 md:pb-24">
+            <MaskTextReveal 
+              as="h2"
+              className="text-[14vw] sm:text-[12vw] md:text-[10vw] lg:text-[112px] font-normal tracking-[-0.04em] uppercase text-black leading-none"
+              style={{
+                fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
+              }}
+              text="ALL QUICKLYS"
+            />
+          </div>
+
+          <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 flex flex-col gap-24 sm:gap-32 md:gap-40">
         
         {/* BLOQUE 1: CULTURE CLASH (INFO A LA IZQUIERDA, 3 REELS A LA DERECHA) */}
         <div className="w-full flex flex-col lg:flex-row items-stretch justify-between gap-10 lg:gap-14 relative">
@@ -3696,137 +4286,207 @@ const AllQuicklysSection: React.FC = () => {
         </div>
 
       </div>
+        </>
+      )}
 
       {/* SECCIÓN DE FILTROS, ARTÍCULOS Y BOTÓN DE VER MÁS */}
-      <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 mt-20 sm:mt-28 md:mt-36">
-        {/* FILTRO ESTANDARIZADO EN MOBILE (SEGÚN FOTO DE REFERENCIA) */}
-        <div className="block sm:hidden w-full mb-10">
-          {!isMobileFilterOpen ? (
+      {isIpadVertical ? (
+        <div className="w-full px-[48px] mt-20">
+          {/* FILTROS EN IPAD VERTICAL */}
+          <div className="flex items-center gap-4 flex-wrap mb-11">
+            {(['Branding', 'Event', 'Social', 'Illustration'] as const).map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(prev => prev === cat ? 'All' : cat)}
+                  className={`px-[26px] py-[10px] rounded-full text-[14px] font-normal leading-none transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-black text-white border border-black'
+                      : 'bg-white text-black border border-black/10 hover:border-black/35 shadow-[0_1px_4px_rgba(0,0,0,0.03)]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* GRID DE ARTÍCULOS EN 3 COLUMNAS */}
+          <div className="grid grid-cols-3 gap-x-[22px] gap-y-[44px]">
+            {ALL_QUICKLYS_ARTICLES
+              .filter(art => selectedCategory === 'All' || art.category === selectedCategory)
+              .slice(0, visibleArticlesCount)
+              .map((article) => (
+                <article
+                  key={article.id}
+                  className="flex flex-col group cursor-pointer"
+                  onClick={() => setSelectedGridArticle(article)}
+                >
+                  <div className="w-full aspect-[4/5.2] bg-[#D9D9D9] relative overflow-hidden">
+                    <img
+                      src={article.imageUrl}
+                      alt={article.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover grayscale contrast-90 group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none pointer-events-none"
+                    />
+                  </div>
+                  <h4
+                    className="text-[15.5px] font-semibold font-[600] text-black tracking-[-0.02em] mt-3.5 leading-[1.24] group-hover:opacity-70 transition-opacity"
+                    style={{
+                      fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+                    }}
+                  >
+                    {article.title}
+                  </h4>
+                </article>
+              ))}
+          </div>
+
+          {/* BOTÓN VIEW MORE QUICKLYS + */}
+          <div className="flex justify-center mt-14 pt-2">
             <button
-              onClick={() => setIsMobileFilterOpen(true)}
-              className="w-full bg-white hover:bg-gray-50 border border-gray-200/90 rounded-full px-7 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center justify-between text-[0.95rem] font-medium text-black transition-all cursor-pointer"
+              onClick={() => setVisibleArticlesCount(prev => prev + 3)}
+              className="text-[15px] font-medium text-black underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer"
+              style={{
+                fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
+              }}
             >
-              <span>
-                {selectedCategory === 'All' ? 'All Articles (9)' : `${selectedCategory} (${selectedCategory === 'Branding' ? 3 : 2})`}
-              </span>
-              <ChevronDown className="w-4 h-4 text-black/70 transition-transform duration-200" />
+              View more quicklys +
             </button>
-          ) : (
-            <div className="w-full bg-white border border-gray-200/90 rounded-[26px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-all">
-              {/* Header / Cerrar */}
+          </div>
+        </div>
+      ) : (
+        <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 mt-20 sm:mt-28 md:mt-36">
+          {/* FILTRO ESTANDARIZADO EN MOBILE (SEGÚN FOTO DE REFERENCIA) */}
+          <div className="block sm:hidden w-full mb-10">
+            {!isMobileFilterOpen ? (
               <button
-                onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full px-7 py-4 flex items-center justify-between text-[0.95rem] font-medium text-black border-b border-gray-100 bg-white hover:bg-gray-50/70 transition-colors cursor-pointer"
+                onClick={() => setIsMobileFilterOpen(true)}
+                className="w-full bg-white hover:bg-gray-50 border border-gray-200/90 rounded-full px-7 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center justify-between text-[0.95rem] font-medium text-black transition-all cursor-pointer"
               >
                 <span>
                   {selectedCategory === 'All' ? 'All Articles (9)' : `${selectedCategory} (${selectedCategory === 'Branding' ? 3 : 2})`}
                 </span>
-                <ChevronDown className="w-4 h-4 text-black/70 rotate-180 transition-transform duration-200" />
+                <ChevronDown className="w-4 h-4 text-black/70 transition-transform duration-200" />
               </button>
-
-              {/* Opciones con hover/selección en negro y texto blanco */}
-              <div className="flex flex-col w-full">
-                {[
-                  { label: 'All Articles (9)', value: 'All' },
-                  { label: 'Branding (3)', value: 'Branding' },
-                  { label: 'Event (2)', value: 'Event' },
-                  { label: 'Social (2)', value: 'Social' },
-                  { label: 'Illustration (2)', value: 'Illustration' },
-                ].map((filter) => {
-                  const isSelected = selectedCategory === filter.value;
-                  return (
-                    <button
-                      key={filter.value}
-                      onClick={() => {
-                        setSelectedCategory(filter.value);
-                        setIsMobileFilterOpen(false);
-                      }}
-                      className={`w-full px-7 py-3.5 text-left text-[0.95rem] transition-colors duration-150 border-b border-gray-100 last:border-b-0 cursor-pointer flex items-center justify-between ${
-                        isSelected
-                          ? 'bg-[#222222] text-white font-medium'
-                          : 'bg-white text-black hover:bg-[#222222] hover:text-white active:bg-[#222222] active:text-white font-normal'
-                      }`}
-                    >
-                      <span>{filter.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* FILTROS EN DESKTOP (TAGS HORIZONTALES) */}
-        <div className="hidden sm:flex items-center gap-3 sm:gap-4 flex-wrap mb-10 sm:mb-14">
-          {(['Branding', 'Event', 'Social', 'Illustration'] as const).map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(prev => prev === cat ? 'All' : cat)}
-                className={`px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-normal transition-all cursor-pointer shadow-xs ${
-                  isActive 
-                    ? 'bg-black text-white border border-black' 
-                    : 'bg-white text-black border border-black/10 hover:border-black/40'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* GRID DE ARTÍCULOS (3 COLUMNAS) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-          {ALL_QUICKLYS_ARTICLES
-            .filter(art => selectedCategory === 'All' || art.category === selectedCategory)
-            .slice(0, visibleArticlesCount)
-            .map((article) => (
-              <article 
-                key={article.id} 
-                className="flex flex-col group cursor-none"
-                onMouseEnter={(e) => {
-                  if (cursorRef.current) {
-                    cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-                  }
-                  setActiveCursor({ visible: true, mode: 'read_now', direction: 'right' });
-                }}
-                onMouseLeave={() => setActiveCursor(prev => ({ ...prev, visible: false }))}
-                onClick={() => setSelectedGridArticle(article)}
-              >
-                <div className="w-full aspect-[4/5] bg-[#D9D9D9] relative overflow-hidden">
-                  <img
-                    src={article.imageUrl}
-                    alt={article.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover grayscale contrast-90 group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none pointer-events-none"
-                  />
-                </div>
-                <h4 
-                  className="text-base sm:text-lg md:text-[19px] font-bold text-black tracking-tight mt-4 leading-snug group-hover:opacity-70 transition-opacity"
-                  style={{
-                    fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
-                  }}
+            ) : (
+              <div className="w-full bg-white border border-gray-200/90 rounded-[26px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-all">
+                {/* Header / Cerrar */}
+                <button
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="w-full px-7 py-4 flex items-center justify-between text-[0.95rem] font-medium text-black border-b border-gray-100 bg-white hover:bg-gray-50/70 transition-colors cursor-pointer"
                 >
-                  {article.title}
-                </h4>
-              </article>
-            ))}
-        </div>
+                  <span>
+                    {selectedCategory === 'All' ? 'All Articles (9)' : `${selectedCategory} (${selectedCategory === 'Branding' ? 3 : 2})`}
+                  </span>
+                  <ChevronDown className="w-4 h-4 text-black/70 rotate-180 transition-transform duration-200" />
+                </button>
 
-        {/* BOTÓN VIEW MORE QUICKLYS + */}
-        <div className="flex justify-center mt-14 sm:mt-20 pt-4">
-          <button
-            onClick={() => setVisibleArticlesCount(prev => prev + 3)}
-            className="text-sm sm:text-base font-medium text-black underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer"
-            style={{
-              fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
-            }}
-          >
-            View more quicklys +
-          </button>
+                {/* Opciones con hover/selección en negro y texto blanco */}
+                <div className="flex flex-col w-full">
+                  {[
+                    { label: 'All Articles (9)', value: 'All' },
+                    { label: 'Branding (3)', value: 'Branding' },
+                    { label: 'Event (2)', value: 'Event' },
+                    { label: 'Social (2)', value: 'Social' },
+                    { label: 'Illustration (2)', value: 'Illustration' },
+                  ].map((filter) => {
+                    const isSelected = selectedCategory === filter.value;
+                    return (
+                      <button
+                        key={filter.value}
+                        onClick={() => {
+                          setSelectedCategory(filter.value);
+                          setIsMobileFilterOpen(false);
+                        }}
+                        className={`w-full px-7 py-3.5 text-left text-[0.95rem] transition-colors duration-150 border-b border-gray-100 last:border-b-0 cursor-pointer flex items-center justify-between ${
+                          isSelected
+                            ? 'bg-[#222222] text-white font-medium'
+                            : 'bg-white text-black hover:bg-[#222222] hover:text-white active:bg-[#222222] active:text-white font-normal'
+                        }`}
+                      >
+                        <span>{filter.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* FILTROS EN DESKTOP (TAGS HORIZONTALES) */}
+          <div className="hidden sm:flex items-center gap-3 sm:gap-4 flex-wrap mb-10 sm:mb-14">
+            {(['Branding', 'Event', 'Social', 'Illustration'] as const).map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(prev => prev === cat ? 'All' : cat)}
+                  className={`px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-normal transition-all cursor-pointer shadow-xs ${
+                    isActive 
+                      ? 'bg-black text-white border border-black' 
+                      : 'bg-white text-black border border-black/10 hover:border-black/40'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* GRID DE ARTÍCULOS (3 COLUMNAS) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            {ALL_QUICKLYS_ARTICLES
+              .filter(art => selectedCategory === 'All' || art.category === selectedCategory)
+              .slice(0, visibleArticlesCount)
+              .map((article) => (
+                <article 
+                  key={article.id} 
+                  className="flex flex-col group cursor-none"
+                  onMouseEnter={(e) => {
+                    if (cursorRef.current) {
+                      cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+                    }
+                    setActiveCursor({ visible: true, mode: 'read_now', direction: 'right' });
+                  }}
+                  onMouseLeave={() => setActiveCursor(prev => ({ ...prev, visible: false }))}
+                  onClick={() => setSelectedGridArticle(article)}
+                >
+                  <div className="w-full aspect-[4/5] bg-[#D9D9D9] relative overflow-hidden">
+                    <img
+                      src={article.imageUrl}
+                      alt={article.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover grayscale contrast-90 group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none pointer-events-none"
+                    />
+                  </div>
+                  <h4 
+                    className="text-base sm:text-lg md:text-[19px] font-bold text-black tracking-tight mt-4 leading-snug group-hover:opacity-70 transition-opacity"
+                    style={{
+                      fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
+                    }}
+                  >
+                    {article.title}
+                  </h4>
+                </article>
+              ))}
+          </div>
+
+          {/* BOTÓN VIEW MORE QUICKLYS + */}
+          <div className="flex justify-center mt-14 sm:mt-20 pt-4">
+            <button
+              onClick={() => setVisibleArticlesCount(prev => prev + 3)}
+              className="text-sm sm:text-base font-medium text-black underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer"
+              style={{
+                fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif'
+              }}
+            >
+              View more quicklys +
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* CURSOR PERSONALIZADO CIRCULAR: FLECHA PARA REELS / "READ NOW" PARA ARTÍCULOS */}
       <div
@@ -4078,6 +4738,7 @@ const HomeWorkCard: React.FC<HomeWorkCardProps> = ({
 export const App: React.FC = () => {
   const mainContainerRef = useRef<HTMLDivElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
+  const videoInnerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const finalPlaceholderRef = useRef<HTMLDivElement>(null);
   const infoBarRef = useRef<HTMLDivElement>(null);
@@ -4099,18 +4760,22 @@ export const App: React.FC = () => {
   const inspiredDockingRef = useRef<HTMLDivElement>(null);
   const [inspiredRevealed, setInspiredRevealed] = useState(false);
   const [hero1920Margin, setHero1920Margin] = useState<number | null>(null);
-  const [isTablet744, setIsTablet744] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 700 && window.innerWidth <= 767 : false
-  );
+  const [isIpadVertical, setIsIpadVertical] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return (w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w);
+  });
 
   useEffect(() => {
-    const check744 = () => {
+    const checkIpadVertical = () => {
       const w = window.innerWidth;
-      setIsTablet744(w >= 700 && w <= 767);
+      const h = window.innerHeight;
+      setIsIpadVertical((w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w));
     };
-    check744();
-    window.addEventListener('resize', check744);
-    return () => window.removeEventListener('resize', check744);
+    checkIpadVertical();
+    window.addEventListener('resize', checkIpadVertical);
+    return () => window.removeEventListener('resize', checkIpadVertical);
   }, []);
 
   // Alineación exclusiva para resolución 1920: alinea el bloque ALWAYS + personaje + WATCHING
@@ -4156,8 +4821,9 @@ export const App: React.FC = () => {
   useEffect(() => {
     const updateMobileWatchingAlignment = () => {
       const w = window.innerWidth;
-      const is744 = w >= 700 && w <= 767;
-      if (w < 1024 && !is744 && mobileWatchingRef.current && mobileApproachContainerRef.current) {
+      const h = window.innerHeight;
+      const isIpadVert = (w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w);
+      if (w < 1024 && !isIpadVert && mobileWatchingRef.current && mobileApproachContainerRef.current) {
         const watchingRect = mobileWatchingRef.current.getBoundingClientRect();
         const containerRect = mobileApproachContainerRef.current.getBoundingClientRect();
         const shift = Math.round(watchingRect.left - containerRect.left);
@@ -4360,8 +5026,9 @@ export const App: React.FC = () => {
 
     const calculateHeight = () => {
       const w = window.innerWidth;
-      const is744 = w >= 700 && w <= 767;
-      const isMobile = w < 1024 && !is744;
+      const h = window.innerHeight;
+      const isIpadVert = (w >= 700 && w <= 850) || (w >= 700 && w <= 1023 && h > w);
+      const isMobile = w < 1024 && !isIpadVert;
       if (isMobile) {
         let mHeight = 0;
         if (mobileTopRef.current) {
@@ -4415,7 +5082,7 @@ export const App: React.FC = () => {
         resizeObserver.disconnect();
       }
     };
-  }, [currentView, isTablet744]);
+  }, [currentView, isIpadVertical]);
 
   useEffect(() => {
     let animationFrameId: number;
@@ -4447,18 +5114,21 @@ export const App: React.FC = () => {
       const scrollProgress = Math.max(0, Math.min(currentScrollY.current / animationRange, 1));
 
       if (videoContainerRef.current) {
-        const is744 = windowWidth >= 700 && windowWidth <= 767;
-        const isTablet = windowWidth <= 1024 && !is744;
+        const isIpadVert = (windowWidth >= 700 && windowWidth <= 850) || (windowWidth >= 700 && windowWidth <= 1023 && windowHeight > windowWidth);
+        const isTablet = windowWidth <= 1024 && !isIpadVert;
 
         if (isTablet) {
-          // Solo en mobile/tablet (<700 o 768-1024) el video se mantiene en su recuadro y no hace ninguna animación
+          // Solo en mobile (<700) y tablet horizontal sin animación el video se mantiene estático
           if (mainContainerRef.current) mainContainerRef.current.style.backgroundColor = '#ffffff';
           if (navRef.current) navRef.current.style.color = '#000000';
           if (infoBarRef.current) infoBarRef.current.style.opacity = '0';
+          if (videoInnerRef.current) videoInnerRef.current.style.transform = '';
         } else {
           const distFromCenter = Math.abs(scrollProgress - 0.5);
           const progressToCenter = Math.max(0, 1 - (distFromCenter / 0.5));
-          const darkness = Math.min(1, Math.pow(progressToCenter, 1.4) * 1.7); 
+          const darkness = isIpadVert
+            ? Math.min(1, Math.pow(progressToCenter, 1.15) * 1.65)
+            : Math.min(1, Math.pow(progressToCenter, 1.4) * 1.7); 
           
           const bgVal = Math.round(255 - (255 * darkness)); 
           const textVal = Math.round(0 + (255 * darkness));
@@ -4473,19 +5143,21 @@ export const App: React.FC = () => {
             topEnd = rect.top; leftEnd = rect.left; widthEnd = rect.width; heightEnd = rect.height;
           }
 
-          let widthStart = is744 ? 460 : 500;
-          let heightStart = is744 ? 260 : 300;
-          let topStart = is744 ? windowHeight * 0.93 : windowHeight * 0.95;
+          let widthStart = isIpadVert ? Math.round(windowWidth * 0.62) : 500;
+          let heightStart = isIpadVert ? Math.round(widthStart * 0.5625) : 300;
+          let topStart = isIpadVert ? windowHeight : windowHeight * 0.95;
           let leftStart = (windowWidth - widthStart) / 2;
           let widthMid = windowWidth;
           let leftMid = 0;
-          let heightMid = is744 ? Math.round(windowWidth * 0.62) : 600;
-          let topMid = is744 ? Math.round((windowHeight - heightMid) / 2 - 40) : (windowHeight - 600) / 2 - 80;
+          let heightMid = isIpadVert ? Math.round(windowWidth * 0.5625) : 600;
+          let topMid = isIpadVert ? Math.round((windowHeight - heightMid) / 2 - 42) : (windowHeight - 600) / 2 - 80;
 
           let currentTop, currentLeft, currentWidth, currentHeight;
           if (scrollProgress <= 0.5) {
             const phase = scrollProgress * 2;
-            const ease = phase < 0.5 ? 2 * phase * phase : -1 + (4 - 2 * phase) * phase;
+            const ease = isIpadVert
+              ? (1 - Math.pow(1 - phase, 1.85))
+              : (phase < 0.5 ? 2 * phase * phase : -1 + (4 - 2 * phase) * phase);
             currentTop = topStart + (topMid - topStart) * ease;
             currentLeft = leftStart + (leftMid - leftStart) * ease;
             currentWidth = widthStart + (widthMid - widthStart) * ease;
@@ -4508,7 +5180,24 @@ export const App: React.FC = () => {
             videoContainerRef.current.style.clipPath = clipVal;
             (videoContainerRef.current.style as any).webkitClipPath = clipVal;
 
-            if (scrollProgress >= 1 && finalPlaceholderRef.current) {
+            if (videoInnerRef.current) {
+              if (isIpadVert) {
+                const wBase = windowWidth;
+                const hBase = windowWidth * 0.5625;
+                const boxCx = currentLeft + currentWidth / 2;
+                const boxCy = currentTop + currentHeight / 2;
+                const scale = Math.max(currentWidth / wBase, currentHeight / hBase);
+                const tx = boxCx - wBase / 2;
+                const ty = boxCy - hBase / 2;
+                videoInnerRef.current.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+              } else {
+                videoInnerRef.current.style.transform = '';
+              }
+            }
+
+            if (isIpadVert && scrollProgress <= 0.002) {
+              videoContainerRef.current.style.opacity = '0';
+            } else if (scrollProgress >= 1 && finalPlaceholderRef.current) {
               const rect = finalPlaceholderRef.current.getBoundingClientRect();
               if (rect.bottom < -100) {
                 videoContainerRef.current.style.opacity = '0';
@@ -4523,7 +5212,7 @@ export const App: React.FC = () => {
           if (infoBarRef.current && currentViewRef.current === 'home') {
               let opacity = Math.max(0, Math.min(1 - Math.abs(scrollProgress - 0.5) * 8, 1));
               infoBarRef.current.style.opacity = opacity.toString();
-              infoBarRef.current.style.top = `${topMid + heightMid + 32}px`;
+              infoBarRef.current.style.top = `${topMid + heightMid + (isIpadVert ? 26 : 32)}px`;
           }
         }
       }
@@ -4597,50 +5286,50 @@ export const App: React.FC = () => {
           setCurrentView={setCurrentView} 
         />
 
-        {viewMode === 'list' ? (
-          /* VISTA LIST: RULETA VERTICAL QUE SANGRA ARRIBA CON PREVIEW LATERAL */
+        {viewMode === 'list' && !isIpadVertical ? (
+          /* VISTA LIST DESKTOP: RULETA VERTICAL QUE SANGRA ARRIBA CON PREVIEW LATERAL */
           <ListRouletteView viewMode={viewMode} setViewMode={setViewMode} onOpenCaseStudy={setCurrentView} />
         ) : (
           <>
             {/* TIRA DE MARQUEE: "OUR WORK" EN MOBILE / "WORK" EN DESKTOP EN PESO LIGHT PASANDO DE IZQUIERDA A DERECHA CON EL SOL */}
-            <div className="w-full overflow-hidden pt-24 sm:pt-28 md:pt-32 pb-4 sm:pb-6 select-none bg-white border-y border-transparent">
+            <div className="work-744-marquee-wrap w-full overflow-hidden pt-24 sm:pt-28 md:pt-32 pb-4 sm:pb-6 select-none bg-white border-y border-transparent">
               <div 
                 className="flex w-max animate-marquee-right whitespace-nowrap will-change-transform" 
                 style={{ animationDuration: '32s' }}
               >
-                <div className="flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20">
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                <div className="work-744-marquee-track flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20">
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
                 </div>
-                <div className="flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20">
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                <div className="work-744-marquee-track flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20">
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
-                  <span className="text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
-                    <span className="inline sm:hidden">OUR WORK</span>
-                    <span className="hidden sm:inline">WORK</span>
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <span className="work-744-marquee-label text-[14vw] md:text-[13vw] font-light font-[300] uppercase tracking-tight leading-none text-black">
+                    <span className={isIpadVertical ? 'inline' : 'inline sm:hidden'}>OUR WORK</span>
+                    {!isIpadVertical && <span className="hidden sm:inline">WORK</span>}
                   </span>
-                  <DynamicIsotype className="w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
+                  <DynamicIsotype className="work-744-marquee-sun w-[8.5vw] h-[8.5vw] min-w-[50px] min-h-[50px] max-w-[125px] max-h-[125px] text-black" />
                 </div>
               </div>
             </div>
@@ -4649,13 +5338,13 @@ export const App: React.FC = () => {
             <EditorialStatementText />
 
             {/* PARTE DE LOS FILTROS */}
-            <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pb-14 sm:pb-16 flex flex-col sm:flex-row items-center sm:items-center justify-center sm:justify-between gap-6 relative z-30">
+            <div className="work-744-filters w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pb-14 sm:pb-16 flex flex-col sm:flex-row items-center sm:items-center justify-center sm:justify-between gap-6 relative z-30">
               {/* Filtro: En mobile ocupa casi todo el ancho de la pestaña (w-full dentro de px-6) con diseño estandarizado (hover/selección en negro con texto blanco) */}
               <div className="relative w-full sm:w-auto z-40">
                 {!isFilterOpen ? (
                   <button
                     onClick={() => setIsFilterOpen(true)}
-                    className="w-full sm:w-auto bg-white hover:bg-gray-50 border border-gray-200/90 rounded-full px-7 py-4 sm:py-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center justify-between sm:justify-start sm:gap-6 text-[0.95rem] font-medium text-black transition-all cursor-pointer"
+                    className="work-744-filter-btn w-full sm:w-auto bg-white hover:bg-gray-50 border border-gray-200/90 rounded-full px-7 py-4 sm:py-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center justify-between sm:justify-start sm:gap-6 text-[0.95rem] font-medium text-black transition-all cursor-pointer"
                   >
                     <span>{selectedCategory}</span>
                     <ChevronDown className="w-4 h-4 text-black/70 transition-transform duration-200" />
@@ -4705,7 +5394,7 @@ export const App: React.FC = () => {
               </div>
 
               {/* Derecha: Segmented control "Grid | Explore | List" (OCULTO EN MOBILE) */}
-              <div className="hidden sm:flex bg-white border border-gray-200/90 rounded-full p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1">
+              <div className="work-744-segmented hidden sm:flex bg-white border border-gray-200/90 rounded-full p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1">
                 {(['grid', 'explore', 'list'] as const).map((mode) => {
                   const isActive = viewMode === mode;
                   const label = mode === 'grid' ? 'Grid' : mode === 'explore' ? 'Explore' : 'List';
@@ -4729,6 +5418,14 @@ export const App: React.FC = () => {
             {/* CONTENIDO INFERIOR (PROYECTOS) */}
             {viewMode === 'explore' ? (
               <ExploreOrbitSpace selectedCategory={selectedCategory} onOpenCaseStudy={setCurrentView} projects={ALL_PROJECTS} />
+            ) : viewMode === 'list' && isIpadVertical ? (
+              <ListRouletteView
+                viewMode={viewMode}
+                setViewMode={setViewMode}
+                onOpenCaseStudy={setCurrentView}
+                isIpadVertical
+                selectedCategory={selectedCategory}
+              />
             ) : (
               <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pb-4 sm:pb-6 md:pb-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 w-full">
@@ -4857,8 +5554,8 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* GRILLA MASONRY DE REELS (4 COLUMNAS, FORMATO 9:16, MOVIMIENTO IRREGULAR ALTERNADO) */}
-          <QuicklysMasonryReels />
+          {/* GRILLA MASONRY DE REELS (4 COLUMNAS DESKTOP / 3 EN IPAD VERTICAL) */}
+          <QuicklysMasonryReels isIpadVertical={isIpadVertical} />
         </section>
 
         {/* FOOTER PEGADO DIRECTAMENTE A LA TERMINACIÓN DE QUICKLYS */}
@@ -4941,10 +5638,14 @@ export const App: React.FC = () => {
           </div>
 
           {/* TEXTO DESCRIPTIVO EDITORIAL DE QUICKLYS */}
-          <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-12 md:pb-16">
+          <div className={isIpadVertical ? 'w-full px-[46px] pt-7 pb-10' : 'w-full max-w-[1500px] mx-auto px-6 sm:px-10 md:px-16 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-12 md:pb-16'}>
             <MaskTextReveal
               as="p"
-              className="text-[32px] sm:text-[44px] md:text-[56px] lg:text-[66px] leading-[1.15] sm:leading-[1.12] md:leading-[1.1] font-normal tracking-[-0.03em] text-black !text-black normal-case"
+              className={
+                isIpadVertical
+                  ? 'text-[33.5px] leading-[39.5px] font-normal tracking-[-0.03em] text-black !text-black normal-case'
+                  : 'text-[32px] sm:text-[44px] md:text-[56px] lg:text-[66px] leading-[1.15] sm:leading-[1.12] md:leading-[1.1] font-normal tracking-[-0.03em] text-black !text-black normal-case'
+              }
               style={{
                 fontFamily: '"neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif',
               }}
@@ -4956,19 +5657,19 @@ export const App: React.FC = () => {
           <QuicklysArticlesSection />
 
           {/* SECCIÓN ALL QUICKLYS (REELS 9:16 CON RULETA INFINITA, FILTROS, ARTÍCULOS Y BOTÓN VIEW MORE QUICKLYS +) */}
-          <AllQuicklysSection />
+          <AllQuicklysSection isIpadVertical={isIpadVertical} />
 
-          {/* GRILLA MASONRY DE REELS (4 COLUMNAS, FORMATO 9:16, MOVIMIENTO IRREGULAR ALTERNADO) */}
+          {/* GRILLA MASONRY DE REELS (4 COLUMNAS DESKTOP / 3 EN IPAD VERTICAL) */}
           <section className="w-full bg-white relative block pt-0 sm:pt-2">
-            <QuicklysMasonryReels />
+            <QuicklysMasonryReels isIpadVertical={isIpadVertical} />
           </section>
 
           {/* DOBLE TIRA ANIMADA: CREATIVITY / CURIOSITY IS SEXY / ALWAYS */}
-          <QuicklysDoubleMarquee />
+          <QuicklysDoubleMarquee isIpadVertical={isIpadVertical} />
         </div>
 
         {/* FOOTER PEGADO DIRECTAMENTE AL CIERRE DE LA DOBLE TIRA */}
-        <Footer onNavigate={setCurrentView} />
+        <Footer onNavigate={setCurrentView} className={isIpadVertical ? 'mt-0' : undefined} />
       </div>
     );
   }
@@ -5117,18 +5818,23 @@ export const App: React.FC = () => {
         <TrustedByVisionariesSection />
 
         {/* SECCIÓN DE PILARES DE SERVICIOS: BRAND STRATEGY 01 & BRAND CULTURE 02 */}
-        <ServicesPillarsSection />
+        <ServicesPillarsSection isIpadVertical={isIpadVertical} />
 
         {/* SECCIÓN: SPACES WE WORK IN */}
-        <SpacesWeWorkInSection />
+        <SpacesWeWorkInSection isIpadVertical={isIpadVertical} />
 
         {/* PRAISE FROM CLIENTS */}
-        <div className="w-full max-w-[1250px] mx-auto px-6 mb-20 md:mb-32">
+        <div className={`w-full max-w-[1250px] mx-auto px-6 ${isIpadVertical ? 'mb-2' : 'mb-20 md:mb-32'}`}>
           <PraiseFromClientsSection />
         </div>
 
+        {/* CIERRE EDITORIAL EXCLUSIVO PARA IPAD VERTICAL EN SERVICES */}
+        {isIpadVertical && (
+          <ServicesIpadEditorialCloseSection onNavigate={setCurrentView} />
+        )}
+
         {/* FOOTER */}
-        <Footer onNavigate={setCurrentView} />
+        <Footer onNavigate={setCurrentView} className={isIpadVertical ? 'mt-4' : undefined} />
       </div>
     );
   }
@@ -5350,20 +6056,31 @@ export const App: React.FC = () => {
       {/* NAVEGACIÓN */}
       <MainNav currentView={currentView} setCurrentView={setCurrentView} isHome navRef={navRef} />
 
-      {/* VIDEO CLIP LAYER (MÁSCARA ANIMADA QUE REVELA EL VIDEO - DESKTOP Y 744x1133) */}
+      {/* VIDEO CLIP LAYER (MÁSCARA ANIMADA QUE REVELA EL VIDEO - DESKTOP E IPAD VERTICAL) */}
       <div 
         ref={videoContainerRef} 
-        className={`${isTablet744 ? 'block' : 'hidden lg:block'} home-744-video-layer fixed inset-0 w-full h-full bg-black z-10 shadow-2xl pointer-events-none overflow-hidden will-change-[clip-path]`} 
+        className={`${isIpadVertical ? 'block' : 'hidden lg:block'} home-744-video-layer fixed inset-0 w-full h-full bg-black z-10 shadow-2xl pointer-events-none overflow-hidden will-change-[clip-path]`} 
         style={{ 
           clipPath: 'inset(100vh 50% 0 50%)',
           WebkitClipPath: 'inset(100vh 50% 0 50%)',
           transform: 'translateZ(0)'
         }}
       >
-        <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center pointer-events-none">
+        <div
+          ref={videoInnerRef}
+          className={
+            isIpadVertical
+              ? 'absolute top-0 left-0 w-[100vw] h-[56.25vw] overflow-hidden pointer-events-none origin-center will-change-transform'
+              : 'absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center pointer-events-none'
+          }
+        >
           <iframe
             src="https://player.vimeo.com/video/1097936778?autoplay=1&loop=1&muted=1&background=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0"
-            className="w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.78vh] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0"
+            className={
+              isIpadVertical
+                ? 'w-full h-full pointer-events-none border-0 scale-[1.02]'
+                : 'w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.78vh] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0'
+            }
             allow="autoplay; fullscreen; picture-in-picture"
             title="Reel Henri Barrett Work"
           />
@@ -5376,13 +6093,13 @@ export const App: React.FC = () => {
         className="fixed w-full z-30 flex justify-center opacity-0 pointer-events-none px-4 sm:px-6 select-none"
         style={{ color: '#ffffff' }}
       >
-        <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-4 sm:gap-x-6 md:gap-x-10 lg:gap-x-12 xl:gap-x-14 gap-y-2 sm:gap-y-3 font-normal font-[400] tracking-[0.16em] sm:tracking-[0.20em] uppercase text-white leading-none">
+        <div className="home-744-infobar-row flex flex-wrap md:flex-nowrap items-center justify-center gap-x-4 sm:gap-x-6 md:gap-x-10 lg:gap-x-12 xl:gap-x-14 gap-y-2 sm:gap-y-3 font-normal font-[400] tracking-[0.16em] sm:tracking-[0.20em] uppercase text-white leading-none">
           {HOME_VIDEO_SERVICES.map((item, idx) => (
-            <div key={idx} className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3 lg:gap-3.5 shrink-0">
-              <span className="text-white font-normal font-[400] text-xs sm:text-sm md:text-[17px] lg:text-[19px] xl:text-[21px] tracking-[0.16em] sm:tracking-[0.20em] leading-none whitespace-nowrap">
+            <div key={idx} className="home-744-infobar-item flex items-center gap-1.5 sm:gap-2.5 md:gap-3 lg:gap-3.5 shrink-0">
+              <span className="home-744-infobar-label text-white font-normal font-[400] text-xs sm:text-sm md:text-[17px] lg:text-[19px] xl:text-[21px] tracking-[0.16em] sm:tracking-[0.20em] leading-none whitespace-nowrap">
                 {item.label}
               </span>
-              <span className="inline-flex items-center justify-center shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-[45px] md:h-[45px]">
+              <span className="home-744-infobar-icon inline-flex items-center justify-center shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-[45px] md:h-[45px]">
                 <img
                   src={item.icon}
                   alt={item.label}
@@ -5404,7 +6121,7 @@ export const App: React.FC = () => {
       <div ref={contentRef} className="fixed inset-0 w-full h-full pointer-events-none z-20 overflow-visible">
             
             {/* TABLET / MOBILE HERO, PURPOSE & ABOUT FLOW (SIN RECORRIDO INNECESARIO, FLUJO CONTINUO) */}
-            {!isTablet744 && (
+            {!isIpadVertical && (
             <div 
               ref={mobileTopRef}
               className="flex lg:hidden home-744-hide-mobile-top flex-col items-center w-full px-5 sm:px-8 md:px-12 pt-[90px] sm:pt-[105px] text-black text-center select-none absolute top-0 left-0 pb-16 sm:pb-24 pointer-events-auto"
@@ -5550,72 +6267,120 @@ export const App: React.FC = () => {
             </div>
             )}
 
-            {/* HERO - ALINEACIÓN IZQUIERDA (DESKTOP Y 744x1133) */}
-            <div ref={heroWrapperRef} className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} absolute top-[10vh] sm:top-[11vh] md:top-[12vh] hero-fhd-top hero-1366-wrapper hero-744-wrapper w-screen px-6 sm:px-10 md:px-20 justify-start text-black`}>
-                <div 
-                  className="flex flex-col items-start leading-[0.82] max-w-max md:ml-[calc(120px+2rem)] hero-fhd-align hero-1366-block hero-744-block"
-                  style={{
-                    marginLeft: hero1920Margin !== null ? `${hero1920Margin}px` : undefined,
-                  }}
+            {isIpadVertical ? (
+              /* HERO CENTRADO EN COLUMNA EXCLUSIVO PARA VISTA IPAD VERTICAL */
+              <div className="flex flex-col items-center justify-center w-screen h-[100vh] px-10 pt-10 text-black text-center select-none pointer-events-auto">
+                <div className="w-[245px] h-[200px] -mb-3 relative z-10 flex items-center justify-center pointer-events-auto">
+                  <HomeCharacterLottie cropToBounds className="w-full h-full" />
+                </div>
+
+                <div className="flex flex-col items-center uppercase tracking-[-0.04em] leading-[0.88] text-black">
+                  <div className="hero-mask-wrap hero-mask-wrap-always">
+                    <h1 className="text-[clamp(80px,13.4vw,116px)] font-normal uppercase leading-[0.88] tracking-[-0.04em] hero-word-animated hero-word-always">
+                      ALWAYS
+                    </h1>
+                  </div>
+                  <div className="hero-mask-wrap mt-0.5">
+                    <h1 className="text-[clamp(80px,13.4vw,116px)] font-normal uppercase leading-[0.88] tracking-[-0.04em] hero-word-animated hero-word-watching">
+                      WATCHING
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="mt-6 mb-5 flex justify-center">
+                  <img
+                    ref={approachIsologoRef}
+                    src="https://henribarrett.com/assets/site/svg/home/isologo_henribarrett.svg"
+                    alt="Henri Barrett Isologo"
+                    className="w-[66px] h-[66px] object-contain select-none pointer-events-none will-change-transform"
+                    style={{ transformOrigin: 'center center' }}
+                  />
+                </div>
+
+                <p className="text-[clamp(16px,2.3vw,19.5px)] font-light leading-[1.32] tracking-[-0.01em] text-black max-w-[660px] mb-5">
+                  Our approach isn't just about producing eye-catching designs, it's about
+                  <br />
+                  crafting resonant brand messages that echo across audiences.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('services')}
+                  className="text-[16px] font-normal tracking-[-0.01em] text-black border-b border-black pb-[2px] cursor-pointer hover:opacity-70 transition-opacity"
                 >
-                    <div className="flex items-center gap-1 sm:gap-2 md:gap-3 relative">
-                        <div className="hero-mask-wrap hero-mask-wrap-always">
-                          <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase hero-1366-title hero-744-title hero-word-animated hero-word-always">
-                            ALWAYS
+                  Here's how we can help
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* HERO - ALINEACIÓN IZQUIERDA (DESKTOP) */}
+                <div ref={heroWrapperRef} className="hidden lg:flex absolute top-[10vh] sm:top-[11vh] md:top-[12vh] hero-fhd-top hero-1366-wrapper hero-744-wrapper w-screen px-6 sm:px-10 md:px-20 justify-start text-black">
+                    <div 
+                      className="flex flex-col items-start leading-[0.82] max-w-max md:ml-[calc(120px+2rem)] hero-fhd-align hero-1366-block hero-744-block"
+                      style={{
+                        marginLeft: hero1920Margin !== null ? `${hero1920Margin}px` : undefined,
+                      }}
+                    >
+                        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 relative">
+                            <div className="hero-mask-wrap hero-mask-wrap-always">
+                              <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase hero-1366-title hero-744-title hero-word-animated hero-word-always">
+                                ALWAYS
+                              </h1>
+                            </div>
+                            <div className="w-[28vw] h-[28vw] min-w-[120px] min-h-[120px] sm:min-w-[160px] sm:min-h-[160px] md:min-w-[220px] md:min-h-[220px] max-w-[540px] max-h-[540px] -ml-[1.5vw] sm:-ml-[2vw] translate-y-[-1vw] flex items-center justify-center opacity-100 pointer-events-auto hero-1366-character hero-744-character">
+                                <HomeCharacterLottie className="w-full h-full" />
+                            </div>
+                        </div>
+                        <div className="hero-mask-wrap hero-1366-watching-wrap hero-744-watching-wrap -mt-[4vw] sm:-mt-[5vw] md:-mt-[5.5vw]">
+                          <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase leading-[0.78] hero-1366-watching hero-744-watching hero-word-animated hero-word-watching">
+                            WATCHING
                           </h1>
                         </div>
-                        <div className="w-[28vw] h-[28vw] min-w-[120px] min-h-[120px] sm:min-w-[160px] sm:min-h-[160px] md:min-w-[220px] md:min-h-[220px] max-w-[540px] max-h-[540px] -ml-[1.5vw] sm:-ml-[2vw] translate-y-[-1vw] flex items-center justify-center opacity-100 pointer-events-auto hero-1366-character hero-744-character">
-                            <HomeCharacterLottie className="w-full h-full" />
+                    </div>
+                </div>
+
+                {/* 3 COLUMNS - PROPÓSITO (DESKTOP) */}
+                <div className="hidden lg:flex absolute top-[78vh] sm:top-[80vh] md:top-[82vh] hero-1366-purpose hero-744-purpose w-screen px-10 md:px-20 justify-center text-black">
+                    <div className="hero-744-purpose-inner flex flex-col md:flex-row justify-between items-center w-full gap-8">
+                        <div className="hero-744-purpose-col-left flex justify-center md:justify-start min-w-[200px] pointer-events-auto">
+                            <button
+                              type="button"
+                              onClick={() => setCurrentView('services')}
+                              className="group flex flex-col items-center gap-4 cursor-pointer focus:outline-none"
+                            >
+                              <img
+                                src="https://henribarrett.com/assets/site/svg/home/icon_arrow_btm_header.svg"
+                                alt="Arrow Down"
+                                className="w-[36px] h-[56px] md:w-[42px] md:h-[65px] object-contain select-none pointer-events-none group-hover:translate-y-1.5 transition-transform duration-300 ease-out"
+                              />
+                              <span className="animated-underline group-hover-animated-underline text-[15px] md:text-[16px] font-normal tracking-[0.02em] text-black pb-0.5 whitespace-nowrap">
+                                Here's how we can help
+                              </span>
+                            </button>
+                        </div>
+                        <p className="approach-statement-text hero-744-purpose-text text-2xl md:text-[2vw] [@media(min-width:1750px)]:text-[1.8vw] min-[1750px]:text-[1.8vw] min-[1920px]:text-[1.8vw] text-center max-w-[none] font-light leading-[1.18] tracking-[0.025em] flex-1 px-4">
+                            <span ref={approachFirstLineRef} className="inline">
+                              Our approach isn't just about producing eye-catching designs, it's about crafting
+                            </span>{' '}
+                            <br className="hidden md:block" />
+                            <span>resonant brand messages that echo across audiences.</span>
+                        </p>
+                        <div className="hero-744-purpose-col-right flex justify-center md:justify-end min-w-[200px]">
+                            <img
+                              ref={approachIsologoRef}
+                              src="https://henribarrett.com/assets/site/svg/home/isologo_henribarrett.svg"
+                              alt="Henri Barrett Isologo"
+                              className="w-20 h-20 object-contain select-none pointer-events-none will-change-transform"
+                              style={{ transformOrigin: 'center center' }}
+                            />
                         </div>
                     </div>
-                    <div className="hero-mask-wrap hero-1366-watching-wrap hero-744-watching-wrap -mt-[4vw] sm:-mt-[5vw] md:-mt-[5.5vw]">
-                      <h1 className="text-[15.5vw] font-normal tracking-tighter uppercase leading-[0.78] hero-1366-watching hero-744-watching hero-word-animated hero-word-watching">
-                        WATCHING
-                      </h1>
-                    </div>
                 </div>
-            </div>
+              </>
+            )}
 
-            {/* 3 COLUMNS - PROPÓSITO (DESKTOP Y 744x1133) */}
-            <div className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} absolute top-[78vh] sm:top-[80vh] md:top-[82vh] hero-1366-purpose hero-744-purpose w-screen px-10 md:px-20 justify-center text-black`}>
-                <div className="hero-744-purpose-inner flex flex-col md:flex-row justify-between items-center w-full gap-8">
-                    <div className="hero-744-purpose-col-left flex justify-center md:justify-start min-w-[200px] pointer-events-auto">
-                        <button
-                          type="button"
-                          onClick={() => setCurrentView('services')}
-                          className="group flex flex-col items-center gap-4 cursor-pointer focus:outline-none"
-                        >
-                          <img
-                            src="https://henribarrett.com/assets/site/svg/home/icon_arrow_btm_header.svg"
-                            alt="Arrow Down"
-                            className="w-[36px] h-[56px] md:w-[42px] md:h-[65px] object-contain select-none pointer-events-none group-hover:translate-y-1.5 transition-transform duration-300 ease-out"
-                          />
-                          <span className="animated-underline group-hover-animated-underline text-[15px] md:text-[16px] font-normal tracking-[0.02em] text-black pb-0.5 whitespace-nowrap">
-                            Here's how we can help
-                          </span>
-                        </button>
-                    </div>
-                    <p className="approach-statement-text hero-744-purpose-text text-2xl md:text-[2vw] [@media(min-width:1750px)]:text-[1.8vw] min-[1750px]:text-[1.8vw] min-[1920px]:text-[1.8vw] text-center max-w-[none] font-light leading-[1.18] tracking-[0.025em] flex-1 px-4">
-                        <span ref={approachFirstLineRef} className="inline">
-                          Our approach isn't just about producing eye-catching designs, it's about crafting
-                        </span>{' '}
-                        <br className="hidden md:block" />
-                        <span>resonant brand messages that echo across audiences.</span>
-                    </p>
-                    <div className="hero-744-purpose-col-right flex justify-center md:justify-end min-w-[200px]">
-                        <img
-                          ref={approachIsologoRef}
-                          src="https://henribarrett.com/assets/site/svg/home/isologo_henribarrett.svg"
-                          alt="Henri Barrett Isologo"
-                          className="w-20 h-20 object-contain select-none pointer-events-none will-change-transform"
-                          style={{ transformOrigin: 'center center' }}
-                        />
-                    </div>
-                </div>
-            </div>
-
-            {/* DOCKING (DESKTOP Y 744x1133) */}
-            <div ref={inspiredDockingRef} className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} home-744-docking absolute top-[265vh] w-full justify-center px-4 text-black`}>
+            {/* DOCKING (DESKTOP E IPAD VERTICAL) */}
+            <div ref={inspiredDockingRef} className={`${isIpadVertical ? 'flex' : 'hidden lg:flex'} home-744-docking absolute top-[265vh] w-full justify-center px-4 text-black`}>
                 <div className="flex flex-col items-center justify-center w-full max-w-[2200px] text-center overflow-visible">
                     <div className="home-744-docking-row flex items-center justify-center gap-x-2 sm:gap-x-3.5 md:gap-x-8 lg:gap-x-12 leading-none mb-1 sm:mb-2 md:mb-6 lg:mb-14 whitespace-nowrap">
                         <div className="reveal-mask-container">
@@ -5659,8 +6424,8 @@ export const App: React.FC = () => {
                 </div>
             </div>
 
-            {/* ABOUT / ARCHITECTS (DESKTOP Y 744x1133) */}
-            <div className={`${isTablet744 ? 'flex' : 'hidden lg:flex'} home-744-about absolute lg:top-[320vh] w-full px-6 sm:px-10 md:px-16 pb-28 sm:pb-36 pointer-events-auto justify-center bg-white z-0 text-black shadow-[0_-50px_100px_rgba(255,255,255,1)]`}>
+            {/* ABOUT / ARCHITECTS (DESKTOP E IPAD VERTICAL) */}
+            <div className={`${isIpadVertical ? 'flex' : 'hidden lg:flex'} home-744-about absolute lg:top-[320vh] w-full px-6 sm:px-10 md:px-16 pb-28 sm:pb-36 pointer-events-auto justify-center bg-white z-0 text-black shadow-[0_-50px_100px_rgba(255,255,255,1)]`}>
                 <div className="w-full max-w-[1200px] flex flex-row gap-6 sm:gap-10 md:gap-16 pt-6 sm:pt-8 md:pt-14">
                     {/* COLUMNA IZQUIERDA: Think big with us. */}
                     <div className="w-[28%] sm:w-[30%] shrink-0 pt-8 sm:pt-10 md:pt-12 select-none">
@@ -5733,7 +6498,7 @@ export const App: React.FC = () => {
               ref={lastSectionRef} 
               className="home-744-last-section absolute w-full pointer-events-auto flex flex-col items-center bg-white text-black z-10 lg:top-[420vh]"
               style={{
-                top: !isTablet744 && typeof window !== 'undefined' && window.innerWidth < 1024
+                top: !isIpadVertical && typeof window !== 'undefined' && window.innerWidth < 1024
                   ? `${mobileTopHeight > 0 ? mobileTopHeight : 1550}px` 
                   : undefined,
               }}

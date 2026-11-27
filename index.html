@@ -533,13 +533,30 @@
         }
       }
 
-      /* Layout y animación de inicio exclusivos para tablet 744x1133 */
-      @media (min-width: 700px) and (max-width: 767px) {
+      /* Layout y animación de inicio exclusivos para vista iPad vertical (744x1133, 768x1024, 820x1180, 834x1194) */
+      @media (min-width: 700px) and (max-width: 850px),
+             (min-width: 700px) and (max-width: 1023px) and (orientation: portrait) {
         .home-744-hide-mobile-top {
           display: none !important;
         }
         .home-744-video-layer {
           display: block !important;
+        }
+        .home-744-infobar-row {
+          flex-wrap: nowrap !important;
+          gap: 14px !important;
+          justify-content: center !important;
+        }
+        .home-744-infobar-item {
+          gap: 6px !important;
+        }
+        .home-744-infobar-label {
+          font-size: 11px !important;
+          letter-spacing: 0.14em !important;
+        }
+        .home-744-infobar-icon {
+          width: 24px !important;
+          height: 24px !important;
         }
         .hero-744-wrapper {
           display: flex !important;
@@ -640,6 +657,90 @@
         }
         .home-744-last-section {
           top: 372vh !important;
+        }
+      }
+
+      /* Layout exclusivo para Work / Explore en vista iPad vertical (744x1133, 768x1024, 820x1180, 834x1194) */
+      @media (min-width: 700px) and (max-width: 850px),
+             (min-width: 700px) and (max-width: 1023px) and (orientation: portrait) {
+        .work-744-nav {
+          padding: 28px 46px !important;
+        }
+        .work-744-hide-isologo {
+          display: none !important;
+        }
+        .work-744-full-logo {
+          display: flex !important;
+        }
+        .work-744-nav-right {
+          gap: 24px !important;
+          font-size: 15px !important;
+        }
+        .work-744-underline {
+          border-bottom: 1px solid currentColor !important;
+          padding-bottom: 2px !important;
+        }
+        .work-744-marquee-wrap {
+          padding-top: 102px !important;
+          padding-bottom: 14px !important;
+        }
+        .work-744-marquee-track {
+          gap: 32px !important;
+          padding-right: 32px !important;
+        }
+        .work-744-marquee-label {
+          font-size: 68px !important;
+          line-height: 1 !important;
+          letter-spacing: -0.02em !important;
+          font-weight: 300 !important;
+        }
+        .work-744-marquee-sun {
+          width: 56px !important;
+          height: 56px !important;
+          min-width: 56px !important;
+          min-height: 56px !important;
+          max-width: 56px !important;
+          max-height: 56px !important;
+        }
+        .work-744-editorial {
+          padding: 28px 46px 42px 46px !important;
+        }
+        .work-744-editorial p {
+          font-size: 33.5px !important;
+          line-height: 39.5px !important;
+          letter-spacing: -0.03em !important;
+          max-width: 100% !important;
+        }
+        .work-744-filters {
+          padding: 0 46px 24px 46px !important;
+        }
+        .work-744-filter-btn {
+          min-width: 194px !important;
+          justify-content: space-between !important;
+          padding: 13px 22px !important;
+          font-size: 13px !important;
+        }
+        .work-744-segmented {
+          padding: 5px !important;
+          gap: 2px !important;
+        }
+        .work-744-segmented button {
+          padding: 8px 20px !important;
+          font-size: 12px !important;
+        }
+        #work-editorial-statement-bottom {
+          padding-top: 48px !important;
+          padding-bottom: 28px !important;
+        }
+        #work-editorial-statement-bottom > div {
+          padding-left: 46px !important;
+          padding-right: 46px !important;
+        }
+        #work-editorial-statement-bottom p {
+          font-size: 33.5px !important;
+          line-height: 39.5px !important;
+          letter-spacing: -0.03em !important;
+          max-width: 100% !important;
         }
       }
 

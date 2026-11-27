@@ -497,10 +497,10 @@ export const MainNav: React.FC<{
       <nav 
         ref={navRef} 
         style={blendMode ? { mixBlendMode: 'difference' } : undefined}
-        className={`${navClasses} px-5 sm:px-8 md:px-12 lg:px-16 flex items-center justify-between gap-4 select-none`}
+        className={`${navClasses} ${(currentView === 'work' || currentView === 'home') ? 'work-744-nav' : ''} px-5 sm:px-8 md:px-12 lg:px-16 flex items-center justify-between gap-4 select-none`}
       >
         <div className={`w-full ${isHome ? 'max-w-[1400px] mx-auto' : ''} flex justify-between items-center text-white gap-4 transition-all duration-300`}>
-          {/* LOGO EN MOBILE: Solo el pequeño isologo oficial de henribarrett.com */}
+          {/* LOGO EN MOBILE: Solo el pequeño isologo oficial de henribarrett.com (en Work y Home iPad vertical muestra isotipo + logotipo) */}
           <button 
             onClick={() => {
               setCurrentView('home');
@@ -510,13 +510,26 @@ export const MainNav: React.FC<{
             title="Henri Barrett - Home"
           >
             <MobileIsologo 
-              className="origin-center text-white w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]" 
+              className={`${(currentView === 'work' || currentView === 'home') ? 'work-744-hide-isologo' : ''} origin-center text-white w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]`} 
               style={{ 
                 transformOrigin: 'center center',
                 transform: `rotate(${rotation}deg)`,
                 transition: 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)'
               }} 
             />
+            {(currentView === 'work' || currentView === 'home') && (
+              <span className="hidden work-744-full-logo items-center gap-1.5">
+                <DynamicIsotype
+                  className="origin-center text-white w-[26px] h-[26px]"
+                  style={{
+                    transformOrigin: 'center center',
+                    transform: `rotate(${rotation}deg)`,
+                    transition: 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)'
+                  }}
+                />
+                <DynamicLogotype style={{ width: '132px' }} className="text-white" />
+              </span>
+            )}
           </button>
 
           {/* LOGO EN DESKTOP: Isotipo grande + Logotipo HENRI BARRETT */}
@@ -573,7 +586,7 @@ export const MainNav: React.FC<{
           </div>
 
           {/* DERECHA EN MOBILE (ACOMPAÑANDO TODA LA NAVEGACIÓN: "Menu" Y "Work with us") */}
-          <div className="flex lg:hidden items-center gap-5 sm:gap-7 text-[15px] sm:text-[16px] tracking-tight shrink-0 transition-all duration-300 pointer-events-auto select-none">
+          <div className={`flex lg:hidden ${(currentView === 'work' || currentView === 'home') ? 'work-744-nav-right' : ''} items-center gap-5 sm:gap-7 text-[15px] sm:text-[16px] tracking-tight shrink-0 transition-all duration-300 pointer-events-auto select-none`}>
             <button 
               onClick={() => setIsMenuOpen(true)}
               className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] focus:outline-none"
@@ -583,7 +596,7 @@ export const MainNav: React.FC<{
             </button>
             <button 
               onClick={() => setCurrentView('work-with-us')} 
-              className={`nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] focus:outline-none ${currentView === 'work-with-us' ? 'is-active' : ''}`}
+              className={`nav-animated-link ${(currentView === 'work' || currentView === 'home') ? 'work-744-underline' : ''} pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] focus:outline-none ${currentView === 'work-with-us' ? 'is-active' : ''}`}
               title="Work with us"
             >
               Work with us
