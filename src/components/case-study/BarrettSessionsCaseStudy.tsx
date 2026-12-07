@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { BarrettSessionsHeader } from './BarrettSessionsHeader';
 import { BarrettSessionsReadingView } from './BarrettSessionsReadingView';
 import { BarrettSessionsVisualView } from './BarrettSessionsVisualView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface BarrettSessionsCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -14,13 +15,16 @@ export interface BarrettSessionsCaseStudyProps {
 export const BarrettSessionsCaseStudy: React.FC<BarrettSessionsCaseStudyProps> = ({ onNavigate }) => {
   const [activeViewMode, setActiveViewMode] = useState<'reading' | 'visual'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#0f0f10] text-white selection:bg-white selection:text-black' 
         : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#ECECEE] text-black selection:bg-black selection:text-white')
@@ -96,8 +100,8 @@ export const BarrettSessionsCaseStudy: React.FC<BarrettSessionsCaseStudyProps> =
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/barrett_sessions_live.jpg"
-        currentProjectImageAlt="Barrett Sessions Live DJ Performance"
+        currentProjectImage="/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png"
+        currentProjectImageAlt="Barrett Sessions kinetic halftone live sound visual"
         marqueeWords={["RAPPI"]}
         nextProjectTitle="Rappi"
         nextProjectHeroImage="/images/rappi_outro_routine.jpg"

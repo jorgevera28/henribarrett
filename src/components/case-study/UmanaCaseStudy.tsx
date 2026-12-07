@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { UmanaHeader } from './UmanaHeader';
 import { UmanaReadingView } from './UmanaReadingView';
 import { UmanaVisualView } from './UmanaVisualView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface UmanaCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -14,13 +15,16 @@ export interface UmanaCaseStudyProps {
 export const UmanaCaseStudy: React.FC<UmanaCaseStudyProps> = ({ onNavigate }) => {
   const [activeViewMode, setActiveViewMode] = useState<'reading' | 'visual'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-black text-white selection:bg-white selection:text-black' 
         : 'bg-white text-black selection:bg-black selection:text-white'
@@ -93,11 +97,11 @@ export const UmanaCaseStudy: React.FC<UmanaCaseStudyProps> = ({ onNavigate }) =>
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
         theme={theme}
-        currentProjectImage="/images/umana_powder_cube.jpg"
+        currentProjectImage="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
         currentProjectImageAlt="Umana"
         marqueeWords={["BARRETT", "SESSIONS"]}
         nextProjectTitle="Barrett Sessions"
-        nextProjectHeroImage="/images/barrett_sessions_hero.jpg"
+        nextProjectHeroImage="/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png"
         onNextProjectClick={(continuity) => onNavigate('case-study-barrett-sessions', { skipLoader: true, continuity })}
       />
     </div>

@@ -14,12 +14,12 @@ export const PetcoVisualView: React.FC<PetcoVisualViewProps> = ({
 
   return (
     <div className={`w-full transition-colors duration-500 ${
-      isDark ? "bg-[#0a0a0a] text-[#F3F4F6]" : "bg-white text-[#111111]"
-    } pb-24`}>
+      isDark ? "bg-[#0a0a0a] text-[#F3F4F6]" : "bg-[#ECECEE] text-[#111111]"
+    } pb-20 sm:pb-28`}>
       
-      {/* 1. BLOQUE DE PROJECT OVERVIEW (01) - REPLICA EXACTA DE SG_showcase_bodyr_reading_view_petco.png */}
-      <section className="w-full px-6 sm:px-10 md:px-14 lg:px-20 pt-20 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-[1700px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] lg:grid-cols-[200px_1fr] xl:grid-cols-[240px_1fr] gap-8 md:gap-14 lg:gap-20">
+      {/* 1. BLOQUE DE PROJECT OVERVIEW (01) */}
+      <section className="w-full px-6 sm:px-10 md:px-14 lg:px-20 pt-24 sm:pt-32 pb-16 sm:pb-20 max-w-[1700px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] lg:grid-cols-[180px_1fr] gap-8 md:gap-14 lg:gap-20">
           
           {/* Columna Izquierda: (01) Project Overview */}
           <div className={`text-sm sm:text-[0.95rem] font-normal leading-[1.35] ${

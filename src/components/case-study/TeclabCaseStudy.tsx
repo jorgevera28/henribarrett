@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { TeclabHeader } from './TeclabHeader';
 import { TeclabVisualView } from './TeclabVisualView';
 import { TeclabReadingView } from './TeclabReadingView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface TeclabCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -14,13 +15,16 @@ export interface TeclabCaseStudyProps {
 export const TeclabCaseStudy: React.FC<TeclabCaseStudyProps> = ({ onNavigate }) => {
   const [activeViewMode, setActiveViewMode] = useState<'visual' | 'reading'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#000000] text-white selection:bg-[#BCF125] selection:text-black' 
         : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#f4f4f5] text-black selection:bg-black selection:text-white')
@@ -98,10 +102,10 @@ export const TeclabCaseStudy: React.FC<TeclabCaseStudyProps> = ({ onNavigate }) 
         onNavigate={onNavigate}
         currentProjectImage="/images/teclab_hero.jpg"
         currentProjectImageAlt="Teclab Construction Innovation"
-        marqueeWords={["HEINEKEN", "FEST"]}
-        nextProjectTitle="Heineken Fest"
-        nextProjectHeroImage="/images/heineken_fest_hero.jpg"
-        onNextProjectClick={(continuity) => onNavigate('case-study-heineken-fest', { skipLoader: true, continuity })}
+        marqueeWords={["CHICHA", "SU", "MARE"]}
+        nextProjectTitle="Chicha Su Mare"
+        nextProjectHeroImage="/images/chicha_header.png"
+        onNextProjectClick={(continuity) => onNavigate('case-study-chicha-su-mare', { skipLoader: true, continuity })}
       />
     </div>
   );

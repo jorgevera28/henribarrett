@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppView } from '../types';
+import { shouldUseWhiteForRect } from './navContrastDetector';
 
 export const MobileIsologo = ({ className = "w-[28px] h-[28px]", style }: { className?: string, style?: React.CSSProperties }) => {
   return (
@@ -438,15 +439,115 @@ export const MainNav: React.FC<{
   isHome = true, 
   navRef, 
   forceCompact = false,
-  blendMode = true 
 }) => {
+  const defaultWhite = currentView.startsWith('case-study-');
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [rotation, setRotation] = useState(0);
+  const [logoUseWhite, setLogoUseWhite] = useState<boolean>(defaultWhite);
+  const [centerUseWhite, setCenterUseWhite] = useState<boolean>(defaultWhite);
+  const [rightUseWhite, setRightUseWhite] = useState<boolean>(defaultWhite);
+
+  const internalNavRef = useRef<HTMLElement | null>(null);
+  const mobileLogoBtnRef = useRef<HTMLButtonElement | null>(null);
+  const desktopLogoBtnRef = useRef<HTMLButtonElement | null>(null);
+  const centerLinksRef = useRef<HTMLDivElement | null>(null);
+  const desktopRightRef = useRef<HTMLDivElement | null>(null);
+  const mobileRightRef = useRef<HTMLDivElement | null>(null);
+
   const lastScrollY = useRef(0);
   const accumulatedScroll = useRef(0);
 
   const isCompact = forceCompact || isScrolled;
+
+  const setCombinedNavRef = useCallback(
+    (node: HTMLElement | null) => {
+      internalNavRef.current = node;
+      if (navRef) {
+        (navRef as React.MutableRefObject<HTMLElement | null>).current = node;
+      }
+    },
+    [navRef]
+  );
+
+  const measureContrast = useCallback(() => {
+    const navEl = internalNavRef.current;
+    if (!navEl || typeof window === 'undefined') return;
+
+    const navRect = navEl.getBoundingClientRect();
+    const y = Math.max(8, Math.round(navRect.top + navRect.height * 0.5));
+    const vw = window.innerWidth;
+    const isDesktop = vw >= 1024;
+
+    const logoRect = isDesktop
+      ? desktopLogoBtnRef.current?.getBoundingClientRect()
+      : mobileLogoBtnRef.current?.getBoundingClientRect();
+    const centerRect = isDesktop && !isCompact
+      ? centerLinksRef.current?.getBoundingClientRect()
+      : null;
+    const rightRect = isDesktop
+      ? desktopRightRef.current?.getBoundingClientRect()
+      : mobileRightRef.current?.getBoundingClientRect();
+
+    const scheduleAsyncRetry = () => {
+      window.requestAnimationFrame(() => measureContrast());
+    };
+
+    const nextLogoWhite = shouldUseWhiteForRect(navEl, logoRect, y, vw * 0.1, scheduleAsyncRetry);
+    const nextRightWhite = shouldUseWhiteForRect(navEl, rightRect, y, vw * 0.88, scheduleAsyncRetry);
+    const nextCenterWhite =
+      centerRect && centerRect.width > 12
+        ? shouldUseWhiteForRect(navEl, centerRect, y, vw * 0.5, scheduleAsyncRetry)
+        : nextLogoWhite && nextRightWhite;
+
+    setLogoUseWhite((prev) => (prev === nextLogoWhite ? prev : nextLogoWhite));
+    setCenterUseWhite((prev) => (prev === nextCenterWhite ? prev : nextCenterWhite));
+    setRightUseWhite((prev) => (prev === nextRightWhite ? prev : nextRightWhite));
+  }, [isCompact]);
+
+  useLayoutEffect(() => {
+    measureContrast();
+  }, [currentView, isCompact, measureContrast]);
+
+  useEffect(() => {
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measureContrast();
+      });
+    };
+
+    const onTransitionOrLoad = () => scheduleMeasure();
+    const onInteraction = () => {
+      window.setTimeout(scheduleMeasure, 60);
+      window.setTimeout(scheduleMeasure, 320);
+    };
+
+    window.addEventListener('scroll', scheduleMeasure, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    window.addEventListener('transitionend', onTransitionOrLoad, true);
+    window.addEventListener('load', onTransitionOrLoad, true);
+    window.addEventListener('click', onInteraction, true);
+
+    const t1 = window.setTimeout(scheduleMeasure, 80);
+    const t2 = window.setTimeout(scheduleMeasure, 300);
+    const t3 = window.setTimeout(scheduleMeasure, 750);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+      window.removeEventListener('scroll', scheduleMeasure);
+      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('transitionend', onTransitionOrLoad, true);
+      window.removeEventListener('load', onTransitionOrLoad, true);
+      window.removeEventListener('click', onInteraction, true);
+    };
+  }, [currentView, measureContrast]);
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -475,15 +576,11 @@ export const MainNav: React.FC<{
     setRotation(0);
   }, [currentView]);
 
-  // Modo mix-blend-mode: difference (estilo Motto):
-  // La barra flota fija sobre la pantalla con fondo transparente.
-  // Al ser texto y trazos vectoriales en blanco (#ffffff) con mix-blend-mode: difference,
-  // sobre fondo blanco se invierten matemáticamente a negro (#000000),
-  // sobre fondo negro se mantienen en blanco (#ffffff),
-  // y sobre zonas mixtas (imágenes, letras gigantes, bordes) se dividen automáticamente por zonas píxel a píxel.
-  const navClasses = `fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent text-white ${
-    blendMode ? 'mix-blend-difference pointer-events-none' : 'pointer-events-auto'
-  } ${isCompact ? 'py-5 sm:py-6 md:py-7' : 'py-7 sm:py-8 md:py-10'}`;
+  // Contraste adaptativo puro Blanco/Negro (sin mix-blend-difference ni colores intermedios):
+  // Evalúa la luminancia de la superficie real bajo el logotipo y menú, alternando únicamente entre #000000 y #FFFFFF.
+  const navClasses = `fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent pointer-events-none ${
+    isCompact ? 'py-5 sm:py-6 md:py-7' : 'py-7 sm:py-8 md:py-10'
+  }`;
 
   return (
     <>
@@ -495,22 +592,24 @@ export const MainNav: React.FC<{
       />
 
       <nav 
-        ref={navRef} 
-        style={blendMode ? { mixBlendMode: 'difference' } : undefined}
+        ref={setCombinedNavRef} 
         className={`${navClasses} ${(currentView === 'work' || currentView === 'home') ? 'work-744-nav' : ''} px-5 sm:px-8 md:px-12 lg:px-16 flex items-center justify-between gap-4 select-none`}
       >
-        <div className={`w-full ${isHome ? 'max-w-[1400px] mx-auto' : ''} flex justify-between items-center text-white gap-4 transition-all duration-300`}>
+        <div className={`w-full ${isHome ? 'max-w-[1400px] mx-auto' : ''} flex justify-between items-center gap-4 transition-all duration-300`}>
           {/* LOGO EN MOBILE: Solo el pequeño isologo oficial de henribarrett.com (en Work y Home iPad vertical muestra isotipo + logotipo) */}
           <button 
+            ref={mobileLogoBtnRef}
             onClick={() => {
               setCurrentView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }} 
-            className="flex lg:hidden items-center text-left cursor-pointer focus:outline-none shrink-0 pointer-events-auto select-none" 
+            className={`flex lg:hidden items-center text-left cursor-pointer focus:outline-none shrink-0 pointer-events-auto select-none transition-colors duration-300 ${
+              logoUseWhite ? 'text-white' : 'text-black'
+            }`} 
             title="Henri Barrett - Home"
           >
             <MobileIsologo 
-              className={`${(currentView === 'work' || currentView === 'home') ? 'work-744-hide-isologo' : ''} origin-center text-white w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]`} 
+              className={`${(currentView === 'work' || currentView === 'home') ? 'work-744-hide-isologo' : ''} origin-center text-current w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]`} 
               style={{ 
                 transformOrigin: 'center center',
                 transform: `rotate(${rotation}deg)`,
@@ -518,29 +617,32 @@ export const MainNav: React.FC<{
               }} 
             />
             {(currentView === 'work' || currentView === 'home') && (
-              <span className="hidden work-744-full-logo items-center gap-1.5">
+              <span className="hidden work-744-full-logo items-center gap-1.5 text-current">
                 <DynamicIsotype
-                  className="origin-center text-white w-[26px] h-[26px]"
+                  className="origin-center text-current w-[26px] h-[26px]"
                   style={{
                     transformOrigin: 'center center',
                     transform: `rotate(${rotation}deg)`,
                     transition: 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)'
                   }}
                 />
-                <DynamicLogotype style={{ width: '132px' }} className="text-white" />
+                <DynamicLogotype style={{ width: '132px' }} className="text-current" />
               </span>
             )}
           </button>
 
           {/* LOGO EN DESKTOP: Isotipo grande + Logotipo HENRI BARRETT */}
           <button 
+            ref={desktopLogoBtnRef}
             onClick={() => setCurrentView('home')} 
-            className="hidden lg:flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer focus:outline-none shrink-0 pointer-events-auto group select-none" 
+            className={`hidden lg:flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer focus:outline-none shrink-0 pointer-events-auto group select-none transition-colors duration-300 ${
+              logoUseWhite ? 'text-white' : 'text-black'
+            }`} 
             title="Henri Barrett - Ir a inicio"
           >
             <div className="relative flex items-start">
               <DynamicIsotype 
-                className="origin-center text-white" 
+                className="origin-center text-current" 
                 style={{ 
                   width: isCompact ? '65px' : '59.3px', 
                   height: isCompact ? '65px' : '59.3px',
@@ -549,29 +651,39 @@ export const MainNav: React.FC<{
                   transition: 'width 0.3s ease, height 0.3s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)'
                 }} 
               />
-              {isCompact && <span className="absolute text-[10px] font-bold text-white" style={{ right: '5px', top: '5px' }}>®</span>}
+              {isCompact && <span className="absolute text-[10px] font-bold text-current" style={{ right: '5px', top: '5px' }}>®</span>}
             </div>
             
             <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isCompact ? 'max-w-0 opacity-0' : 'max-w-[250px] opacity-100'}`}>
-              <DynamicLogotype style={{ width: '205px' }} className="text-white" />
+              <DynamicLogotype style={{ width: '205px' }} className="text-current" />
             </div>
           </button>
           
           {/* ENLACES CENTRALES SOLO EN DESKTOP */}
-          <div className={`hidden lg:flex items-center gap-4 sm:gap-7 md:gap-9 lg:gap-11 font-normal font-[400] tracking-[0.03em] overflow-hidden transition-all duration-500 ease-in-out pointer-events-auto ${isCompact ? 'max-w-0 opacity-0 overflow-hidden' : 'max-w-[800px] opacity-100 text-[0.92rem] sm:text-[1rem] md:text-[1.12rem] py-1 overflow-x-auto no-scrollbar'}`}>
-            <button onClick={() => setCurrentView('about')} className={`nav-animated-link text-white cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'about' ? 'is-active font-medium font-[500]' : ''}`}>About us</button>
-            <button onClick={() => setCurrentView('work')} className={`nav-animated-link text-white cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'work' ? 'is-active font-medium font-[500]' : ''}`}>Work</button>
-            <button onClick={() => setCurrentView('services')} className={`nav-animated-link text-white cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'services' ? 'is-active font-medium font-[500]' : ''}`}>Services</button>
-            <button onClick={() => setCurrentView('quicklys')} className={`nav-animated-link text-white cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'quicklys' ? 'is-active font-medium font-[500]' : ''}`}>Quicklys</button>
-            <button onClick={() => setCurrentView('work-with-us')} className={`nav-animated-link text-white cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'work-with-us' ? 'is-active font-medium font-[500]' : ''}`}>Contact</button>
+          <div
+            ref={centerLinksRef}
+            className={`hidden lg:flex items-center gap-4 sm:gap-7 md:gap-9 lg:gap-11 font-normal font-[400] tracking-[0.03em] overflow-hidden transition-all duration-500 ease-in-out pointer-events-auto ${
+              centerUseWhite ? 'text-white' : 'text-black'
+            } ${isCompact ? 'max-w-0 opacity-0 overflow-hidden' : 'max-w-[800px] opacity-100 text-[0.92rem] sm:text-[1rem] md:text-[1.12rem] py-1 overflow-x-auto no-scrollbar'}`}
+          >
+            <button onClick={() => setCurrentView('about')} className={`nav-animated-link text-current cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'about' ? 'is-active font-medium font-[500]' : ''}`}>About us</button>
+            <button onClick={() => setCurrentView('work')} className={`nav-animated-link text-current cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'work' ? 'is-active font-medium font-[500]' : ''}`}>Work</button>
+            <button onClick={() => setCurrentView('services')} className={`nav-animated-link text-current cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'services' ? 'is-active font-medium font-[500]' : ''}`}>Services</button>
+            <button onClick={() => setCurrentView('quicklys')} className={`nav-animated-link text-current cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'quicklys' ? 'is-active font-medium font-[500]' : ''}`}>Quicklys</button>
+            <button onClick={() => setCurrentView('work-with-us')} className={`nav-animated-link text-current cursor-pointer whitespace-nowrap font-normal font-[400] pb-0.5 ${currentView === 'work-with-us' ? 'is-active font-medium font-[500]' : ''}`}>Contact</button>
           </div>
 
           {/* DERECHA EN DESKTOP */}
-          <div className="hidden lg:flex items-center gap-4 text-[0.95rem] sm:text-[1.05rem] md:text-[1.2rem] tracking-[0.03em] shrink-0 transition-all duration-300 pointer-events-auto">
+          <div
+            ref={desktopRightRef}
+            className={`hidden lg:flex items-center gap-4 text-[0.95rem] sm:text-[1.05rem] md:text-[1.2rem] tracking-[0.03em] shrink-0 transition-all duration-300 pointer-events-auto ${
+              rightUseWhite ? 'text-white' : 'text-black'
+            }`}
+          >
             {isCompact && (
               <button 
                 onClick={() => setIsMenuOpen(true)}
-                className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-normal font-[400]"
+                className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-normal font-[400]"
                 title="Abrir menú"
               >
                 Menu
@@ -579,24 +691,33 @@ export const MainNav: React.FC<{
             )}
             <button 
               onClick={() => setCurrentView('work-with-us')} 
-              className={`nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] border-b border-white/60 hover:border-white ${currentView === 'work-with-us' ? 'is-active border-white' : ''}`}
+              className={`nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-medium font-[500] border-b ${
+                rightUseWhite
+                  ? `border-white/60 hover:border-white ${currentView === 'work-with-us' ? 'is-active border-white' : ''}`
+                  : `border-black/60 hover:border-black ${currentView === 'work-with-us' ? 'is-active border-black' : ''}`
+              }`}
             >
               Work with us
             </button>
           </div>
 
           {/* DERECHA EN MOBILE (ACOMPAÑANDO TODA LA NAVEGACIÓN: "Menu" Y "Work with us") */}
-          <div className={`flex lg:hidden ${(currentView === 'work' || currentView === 'home') ? 'work-744-nav-right' : ''} items-center gap-5 sm:gap-7 text-[15px] sm:text-[16px] tracking-tight shrink-0 transition-all duration-300 pointer-events-auto select-none`}>
+          <div
+            ref={mobileRightRef}
+            className={`flex lg:hidden ${(currentView === 'work' || currentView === 'home') ? 'work-744-nav-right' : ''} items-center gap-5 sm:gap-7 text-[15px] sm:text-[16px] tracking-tight shrink-0 transition-all duration-300 pointer-events-auto select-none ${
+              rightUseWhite ? 'text-white' : 'text-black'
+            }`}
+          >
             <button 
               onClick={() => setIsMenuOpen(true)}
-              className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] focus:outline-none"
+              className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-medium font-[500] focus:outline-none"
               title="Abrir menú"
             >
               Menu
             </button>
             <button 
               onClick={() => setCurrentView('work-with-us')} 
-              className={`nav-animated-link ${(currentView === 'work' || currentView === 'home') ? 'work-744-underline' : ''} pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-white font-medium font-[500] focus:outline-none ${currentView === 'work-with-us' ? 'is-active' : ''}`}
+              className={`nav-animated-link ${(currentView === 'work' || currentView === 'home') ? 'work-744-underline' : ''} pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-medium font-[500] focus:outline-none ${currentView === 'work-with-us' ? 'is-active' : ''}`}
               title="Work with us"
             >
               Work with us

@@ -13,11 +13,11 @@ export const BarrettSessionsVisualView: React.FC<BarrettSessionsVisualViewProps>
 
   return (
     <div className={`w-full transition-colors duration-500 ${
-      isDark ? "bg-[#0c0c0d] text-[#F3F4F6]" : "bg-white text-[#111111]"
-    } pb-28 sm:pb-36`}>
+      isDark ? "bg-[#0c0c0d] text-[#F3F4F6]" : "bg-[#ECECEE] text-[#111111]"
+    } pb-20 sm:pb-28`}>
       
       {/* 1. MAIN EDITORIAL PROJECT OVERVIEW (01) */}
-      <section className="w-full px-6 sm:px-10 md:px-14 lg:px-20 pt-24 sm:pt-32 pb-20 max-w-[1700px] mx-auto">
+      <section className="w-full px-6 sm:px-10 md:px-14 lg:px-20 pt-24 sm:pt-32 pb-16 sm:pb-20 max-w-[1700px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] lg:grid-cols-[180px_1fr] gap-8 md:gap-14 lg:gap-20">
           
           {/* Left Column: (01) Project Overview */}
@@ -61,7 +61,17 @@ export const BarrettSessionsVisualView: React.FC<BarrettSessionsVisualViewProps>
               
               <div className={`flex items-center justify-between py-4 sm:py-5 border-b ${isDark ? 'border-white/20' : 'border-black/25'}`}>
                 <span className={isDark ? 'text-gray-400' : 'text-[#333]'}>Year</span>
-                <span className={`font-normal ${isDark ? 'text-white' : 'text-black'}`}>2023</span>
+                <span className={`font-normal ${isDark ? 'text-white' : 'text-black'}`}>2021</span>
+              </div>
+              
+              <div className={`flex items-center justify-between py-4 sm:py-5 border-b ${isDark ? 'border-white/20' : 'border-black/25'}`}>
+                <span className={isDark ? 'text-gray-400' : 'text-[#333]'}>Country</span>
+                <span className={`font-normal ${isDark ? 'text-white' : 'text-black'}`}>Perú</span>
+              </div>
+              
+              <div className={`flex items-center justify-between py-4 sm:py-5 border-b ${isDark ? 'border-white/20' : 'border-black/25'}`}>
+                <span className={isDark ? 'text-gray-400' : 'text-[#333]'}>Sources</span>
+                <span className={`font-normal ${isDark ? 'text-white' : 'text-black'}`}>Production, Event</span>
               </div>
               
             </div>
@@ -70,152 +80,154 @@ export const BarrettSessionsVisualView: React.FC<BarrettSessionsVisualViewProps>
         </div>
       </section>
 
-      {/* Container sin el padding top gigante para que empiece justo debajo del header */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 max-w-[1900px] mx-auto flex flex-col gap-2 sm:gap-3">
+      {/* VISUAL SHOWCASE MODULES */}
+      <div className="w-full px-3 sm:px-6 md:px-8 max-w-[1920px] mx-auto flex flex-col gap-3 sm:gap-4">
         
-        {/* ROW 1: Lucho + Fluid Blue */}
-        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_lucho_portrait.jpg" alt="Lucho Portrait" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+        {/* ROW 1: Halftone Glitch Coordinates Artwork */}
+        <section className="w-full overflow-hidden bg-black aspect-[1859/973]">
+          <img
+            src="/images/barrett_mod_01_glitch.webp"
+            alt="Barrett Sessions Motion Tracking Visual"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
+        </section>
+
+        {/* ROW 2: Red Poster + Sitting Person Holding Red Tote Bag */}
+        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-[#1a1a1a]">
+            <img
+              src="/images/barrett_mod_02a_poster.webp"
+              alt="Barrett Sessions Red Poster and Cables"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_fluid_blue.jpg" alt="Fluid Blue" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-neutral-300">
+            <img
+              src="/images/barrett_mod_02b_chair_tote.webp"
+              alt="Barrett Sessions Editorial Tote Bag"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
         </section>
 
-        {/* ROW 2: Blue Container with Phones */}
-        <section className="w-full bg-[#4665C5] py-16 sm:py-24 px-4 sm:px-8 flex items-center justify-center">
-           <div className="max-w-[1200px] w-full grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10">
-              {/* Phone 1 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#3B54A8] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#3B54A8] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-[#7FB1F5]">
-                    <img src="/images/barrett_fluid_blue.jpg" className="w-full h-full object-cover mix-blend-multiply opacity-80" alt="Phone Screen" />
-                 </div>
-              </div>
-              {/* Phone 2 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#3B54A8] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#3B54A8] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-white flex items-center justify-center">
-                    <img src="/images/barrett_blue_star.jpg" className="w-4/5 h-auto object-contain" alt="Phone Screen" />
-                 </div>
-              </div>
-              {/* Phone 3 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#3B54A8] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#3B54A8] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-black">
-                    <img src="/images/barrett_lucho_portrait.jpg" className="w-full h-full object-cover" alt="Phone Screen" />
-                 </div>
-              </div>
-           </div>
+        {/* ROW 3: Metallic Liquid 3D Barrett Emblem */}
+        <section className="w-full overflow-hidden bg-black aspect-[1859/1035]">
+          <img
+            src="/images/barrett_mod_03_chrome_oval.webp"
+            alt="Barrett Metallic Chrome 3D Emblem"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
         </section>
 
-        {/* ROW 3: Marquee */}
-        <section className={`w-full overflow-hidden py-3 sm:py-5 border-y ${isDark ? 'border-white/10' : 'border-black/10'} select-none bg-white text-black`}>
-          <div className="flex whitespace-nowrap animate-marquee-left text-sm sm:text-base md:text-xl font-medium uppercase tracking-widest">
-            <span className="mx-4">ove and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow »</span>
-            <span className="mx-4">ove and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow »</span>
-          </div>
+        {/* ROW 4: Crimson Halftone Studio & Live Session Collage */}
+        <section className="w-full overflow-hidden bg-black aspect-[1861/1062]">
+          <img
+            src="/images/barrett_mod_04_live_collage.webp"
+            alt="Barrett Sessions Live Experience Collage"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
         </section>
 
-        {/* ROW 4: 4 Colored Images (Seamless) */}
-        <section className="w-full grid grid-cols-2 md:grid-cols-4 gap-0">
-          <div className="w-full aspect-square overflow-hidden bg-neutral-200">
-            <img src="/images/barrett_blue_star.jpg" alt="Blue Star" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-          </div>
-          <div className="w-full aspect-square overflow-hidden bg-[#ED4036]">
-            <img src="/images/barrett_red_urchin.jpg" alt="Red Urchin" className="w-full h-full object-cover mix-blend-multiply" referrerPolicy="no-referrer" />
-          </div>
-          <div className="w-full aspect-square overflow-hidden bg-[#4665C5]">
-            <img src="/images/barrett_blue_splash.jpg" alt="Blue Splash" className="w-full h-full object-cover mix-blend-multiply" referrerPolicy="no-referrer" />
-          </div>
-          <div className="w-full aspect-square overflow-hidden bg-[#E75B5F]">
-            <img src="/images/barrett_red_velvet_blob.jpg" alt="Red Velvet Blob" className="w-full h-full object-cover mix-blend-multiply" referrerPolicy="no-referrer" />
-          </div>
+        {/* ROW 5: Red Technical Graphic Spec Sheet */}
+        <section className="w-full overflow-hidden bg-[#EE0000] aspect-[1861/1062]">
+          <img
+            src="/images/barrett_mod_05_red_spec.webp"
+            alt="Barrett Sessions Graphic System Specification"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
         </section>
 
-        {/* ROW 5: Text Section - Brand Experience */}
-        <section className={`w-full py-16 sm:py-24 px-4 sm:px-8 ${isDark ? 'bg-[#0c0c0d]' : 'bg-[#F9F9F9]'}`}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 max-w-[1200px] mx-auto">
-            <div className="lg:col-span-4 pt-1 sm:pt-2">
-              <div className={`text-[13px] sm:text-[14px] font-normal leading-[1.3] ${isDark ? 'text-white' : 'text-black'} select-none`}>
-                <p>(02)</p>
-                <p className="mt-5 sm:mt-6">Brand</p>
-                <p>Experience</p>
-              </div>
+        {/* ROW 6: Section (02) Brand Experience */}
+        <section className="w-full py-16 sm:py-24 lg:py-28 px-4 sm:px-10 md:px-14">
+          <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] lg:grid-cols-[38%_1fr] gap-8 md:gap-12 items-start max-w-[1680px] mx-auto">
+            <div className={`text-[13px] sm:text-[14px] font-normal leading-[1.35] ${isDark ? 'text-white/90' : 'text-black'} select-none`}>
+              <p>(02)</p>
+              <p className="mt-5 sm:mt-6">Brand<br />Experience</p>
             </div>
-            <div className="lg:col-span-8 flex flex-col max-w-[800px]">
-              <h2 className={`text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-[400] tracking-[-0.035em] leading-[1.12] ${isDark ? 'text-white' : 'text-black'}`}>
-                Elevating the guest experience
+            <div className="flex flex-col max-w-[760px]">
+              <h2 className={`text-[2rem] sm:text-[2.5rem] lg:text-[2.85rem] font-[400] tracking-[-0.03em] leading-[1.12] ${isDark ? 'text-white' : 'text-black'}`}>
+                Elevating the guest<br className="hidden sm:inline" /> experience
               </h2>
-              <p className={`mt-6 sm:mt-8 text-[0.95rem] sm:text-[1.0625rem] leading-[1.65] font-light ${isDark ? 'text-neutral-300' : 'text-[#1a1a1a]'}`}>
+              <p className={`mt-6 sm:mt-8 text-[0.95rem] sm:text-[1.0625rem] leading-[1.6] font-light ${isDark ? 'text-neutral-300' : 'text-[#222222]'}`}>
                 Embracing the spirit of creativity and camaraderie, our agency team has enthusiastically stepped into the spotlight to embody the characters depicted in our key visuals. With contagious energy and a shared passion for music, we've infused our sessions with our own unique dance moves, enhancing the sense of belonging and community within our platform. By dancing alongside the artists, we're not just spectators — we're active participants, contributing to the vibrant atmosphere and leaving our mark on the musical landscape. Join us as we dance our way to immortality, celebrating the joy of music and the power of unity.
               </p>
             </div>
           </div>
         </section>
 
-        {/* ROW 6: Ruqyay + Red Blob */}
-        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_ruqyay_portrait.jpg" alt="Ruqyay Portrait" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+        {/* ROW 7: Crimson Trio of Mobile Posters (Ruqyay Wayra) */}
+        <section className="w-full overflow-hidden bg-[#B22729] aspect-[1795/979]">
+          <img
+            src="/images/barrett_mod_06_ruqyay_phones.webp"
+            alt="Barrett Sessions Mobile Screens Ruqyay Wayra"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
+        </section>
+
+        {/* ROW 8: Ruqyay Portrait + Red Velvet 3D Blob */}
+        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-[#A2292E]">
+            <img
+              src="/images/barrett_mod_07a_ruqyay.webp"
+              alt="Ruqyay Portrait"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-[#E75B5F]">
-            <img src="/images/barrett_red_velvet_blob.jpg" alt="Red Velvet Blob" className="w-full h-full object-cover object-center mix-blend-multiply" referrerPolicy="no-referrer" />
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-[#E8523B]">
+            <img
+              src="/images/barrett_mod_07b_red_blob.webp"
+              alt="Barrett Red Velvet 3D Blob"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
         </section>
 
-        {/* ROW 7: Red Container with Phones */}
-        <section className="w-full bg-[#A2292E] py-16 sm:py-24 px-4 sm:px-8 flex items-center justify-center">
-           <div className="max-w-[1200px] w-full grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10">
-              {/* Phone 1 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#892226] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#892226] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-[#E75B5F]">
-                    <img src="/images/barrett_red_velvet_blob.jpg" className="w-full h-full object-cover mix-blend-multiply opacity-80" alt="Phone Screen" />
-                 </div>
-              </div>
-              {/* Phone 2 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#892226] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#892226] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-white flex items-center justify-center">
-                    <img src="/images/barrett_red_urchin.jpg" className="w-4/5 h-auto object-contain" alt="Phone Screen" />
-                 </div>
-              </div>
-              {/* Phone 3 */}
-              <div className="mx-auto w-full max-w-[300px] aspect-[9/18.5] bg-[#892226] rounded-[34px] sm:rounded-[40px] p-2.5 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border-[3px] border-[#892226] overflow-hidden relative flex flex-col">
-                 <div className="w-full h-full rounded-[26px] sm:rounded-[32px] overflow-hidden border border-black/10 relative bg-black">
-                    <img src="/images/barrett_ruqyay_portrait.jpg" className="w-full h-full object-cover" alt="Phone Screen" />
-                 </div>
-              </div>
-           </div>
-        </section>
-
-        {/* ROW 8: Marquee */}
-        <section className={`w-full overflow-hidden py-3 sm:py-5 border-y ${isDark ? 'border-white/10' : 'border-black/10'} select-none bg-white text-black`}>
-          <div className="flex whitespace-nowrap animate-marquee-left text-sm sm:text-base md:text-xl font-medium uppercase tracking-widest">
-            <span className="mx-4">ove and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow »</span>
-            <span className="mx-4">ove and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow »</span>
+        {/* ROW 9: Kinetic Marquee Strip */}
+        <section className={`w-full overflow-hidden py-3 sm:py-4 border-y ${
+          isDark ? 'border-white/25 bg-[#141416] text-white' : 'border-black/40 bg-[#F4F4F5] text-[#111111]'
+        } select-none`}>
+          <div className="flex whitespace-nowrap animate-marquee-left text-base sm:text-xl md:text-2xl font-normal tracking-[-0.01em]">
+            <span className="mx-3">Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈</span>
+            <span className="mx-3">Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈ Move and chill » Groove and shine ∞ Chill and flow » Music to share ≈</span>
           </div>
         </section>
 
-        {/* ROW 9: Laptop */}
-        <section className="w-full aspect-[16/9] sm:aspect-[1.5/1] md:aspect-[1.95/1] overflow-hidden bg-neutral-900 mt-4 sm:mt-8">
-          <img src="/images/barrett_laptop_studio.jpg" alt="Laptop Studio" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+        {/* ROW 10: MacBook Pro on Acoustic Pyramid Foam (TOLINCHILOVE) */}
+        <section className="w-full overflow-hidden bg-black aspect-[1859/1464]">
+          <img
+            src="/images/barrett_mod_08_macbook.webp"
+            alt="Barrett Sessions TOLINCHILOVE Laptop Showcase"
+            className="w-full h-full object-cover object-center block"
+            referrerPolicy="no-referrer"
+          />
         </section>
 
-        {/* ROW 10: Tote Bag + T-shirt */}
-        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3 mt-2 sm:mt-3">
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_tote_bag.jpg" alt="Tote Bag" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+        {/* ROW 11: Merchandise Pair — Hand Holding Red Tote + Relax and Flow T-Shirt */}
+        <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-4">
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-neutral-200">
+            <img
+              src="/images/barrett_rd_10_tote_bag.webp"
+              alt="Barrett Sessions Red Canvas Tote Bag"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
-          <div className="w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_tshirt_back.jpg" alt="T-Shirt Back" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
-          </div>
-        </section>
-
-        {/* ROW 11: Pasting Poster + Wall (Asymmetrical) */}
-        <section className="w-full flex flex-col md:flex-row gap-2 sm:gap-3 mt-2 sm:mt-3 mb-10">
-          <div className="w-full md:w-[35%] aspect-[3/4] sm:aspect-auto overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_poster_pasting.jpg" alt="Poster Pasting" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
-          </div>
-          <div className="w-full md:w-[65%] min-h-[400px] md:min-h-[600px] overflow-hidden bg-neutral-900">
-            <img src="/images/barrett_wildposting_wall.jpg" alt="Wildposting Wall" className="w-full h-full object-cover object-center" referrerPolicy="no-referrer" />
+          <div className="w-full aspect-[916/1282] overflow-hidden bg-neutral-900">
+            <img
+              src="/images/barrett_rd_11_tshirt_back.webp"
+              alt="Barrett Sessions Relax and Flow T-Shirt"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
         </section>
 

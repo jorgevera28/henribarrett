@@ -99,7 +99,10 @@ export const InViewVimeoVideo: React.FC<InViewVimeoVideoProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden shadow-sm ${aspectRatio} ${bgColor} ${className}`}
+      data-vimeo-container="true"
+      className={`relative w-full overflow-hidden ${aspectRatio} ${
+        isLoaded ? `${bgColor} shadow-sm` : 'bg-transparent'
+      } transition-colors duration-1000 ${className}`}
     >
       {/* High-fidelity poster placeholder while video mounts */}
       {poster && (
@@ -107,7 +110,7 @@ export const InViewVimeoVideo: React.FC<InViewVimeoVideoProps> = ({
           src={poster}
           alt={title}
           loading="lazy"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 pointer-events-none ${
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 pointer-events-none ${
             isLoaded ? 'opacity-0' : 'opacity-100'
           }`}
         />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChichaSuMareHeader } from './ChichaSuMareHeader';
 import { ChichaSuMareReadingView } from './ChichaSuMareReadingView';
 import { ChichaSuMareVisualView } from './ChichaSuMareVisualView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface ChichaSuMareCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -14,13 +15,16 @@ export interface ChichaSuMareCaseStudyProps {
 export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ onNavigate }) => {
   const [activeViewMode, setActiveViewMode] = useState<'reading' | 'visual'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#0f0f10] text-white selection:bg-white selection:text-black' 
         : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#f2f2f2] text-black selection:bg-black selection:text-white')
@@ -96,7 +100,7 @@ export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ on
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png"
+        currentProjectImage="/images/chicha_header.png"
         currentProjectImageAlt="Chicha Su Mare"
         marqueeWords={["YUMMY"]}
         nextProjectTitle="Yummy"

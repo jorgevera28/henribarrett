@@ -20,7 +20,7 @@ export const CaseStudyFooter: React.FC<CaseStudyFooterProps> = ({
   currentProjectImage = "/images/rappi_outro_routine.jpg",
   currentProjectImageAlt = "The Secret Routine Turbo - Fresh + Rappi",
   marqueeWords = ["BARRETT", "SESSIONS"],
-  nextProjectHeroImage = "/images/barrett_sessions_hero.jpg",
+  nextProjectHeroImage = "/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png",
   nextProjectTitle = "Barrett Sessions",
   onWorkTogetherClick,
   onNavigate,

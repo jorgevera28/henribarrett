@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { RappiHeader } from './RappiHeader';
 import { RappiReadingView } from './RappiReadingView';
 import { RappiVisualView } from './RappiVisualView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface RappiCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -15,13 +16,16 @@ export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) =>
   // El usuario solicita que coincida con la imagen enviada (Visual view activa por defecto y tema claro)
   const [activeViewMode, setActiveViewMode] = useState<'reading' | 'visual'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-black text-white selection:bg-[#FF553E] selection:text-white' 
         : 'bg-white text-black selection:bg-[#FF553E] selection:text-white'
@@ -91,17 +95,17 @@ export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) =>
         <RappiVisualView theme={theme} onNavigate={onNavigate} />
       )}
 
-      {/* SECCIÓN 3: FOOTER CALL TO ACTION Y TRANSICIÓN A BARRETT SESSIONS */}
+      {/* SECCIÓN 3: FOOTER CALL TO ACTION Y TRANSICIÓN A HEINEKEN FEST */}
       <CaseStudyFooter 
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
         currentProjectImage="/images/rappi_outro_routine.jpg"
         currentProjectImageAlt="The Secret Routine Turbo - Fresh + Rappi"
-        marqueeWords={["BARRETT", "SESSIONS"]}
-        nextProjectTitle="Barrett Sessions"
-        nextProjectHeroImage="/images/barrett_sessions_pedestal_sign.jpg"
-        onNextProjectClick={(continuity) => onNavigate('case-study-barrett-sessions', { skipLoader: true, continuity })}
+        marqueeWords={["HEINEKEN", "FEST"]}
+        nextProjectTitle="Heineken Fest"
+        nextProjectHeroImage="/images/heineken_fest_hero.jpg"
+        onNextProjectClick={(continuity) => onNavigate('case-study-heineken-fest', { skipLoader: true, continuity })}
       />
     </div>
   );

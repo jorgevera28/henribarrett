@@ -51,7 +51,7 @@ const IPAD_VERTICAL_ORBIT_ITEMS: IpadOrbitItem[] = [
   { id: 'ipad-heineken-ucl', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_ucl_ball.jpg', ring: 'outer', aspect: 0.96, sizeScale: 0.94 },
   { id: 'ipad-yummy-burger', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_guy_burger.jpg', ring: 'outer', aspect: 0.84, sizeScale: 1.0 },
   { id: 'ipad-rappi-flyer', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_holding_flyer.jpg', ring: 'outer', aspect: 1.22, sizeScale: 0.88 },
-  { id: 'ipad-barrett-pedestal', projectTitle: 'Barrett Session', category: 'Brand, Event', image: '/images/barrett_sessions_pedestal_sign.jpg', ring: 'outer', aspect: 1.1, sizeScale: 1.04, objectPosition: '72% center' },
+  { id: 'ipad-barrett-pedestal', projectTitle: 'Barrett Session', category: 'Brand, Event', image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png', ring: 'outer', aspect: 1.1, sizeScale: 1.04, objectPosition: '72% center' },
   { id: 'ipad-heineken-bottle', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_floating_bottle.jpg', ring: 'outer', aspect: 1.0, sizeScale: 0.96 },
   { id: 'ipad-tacama-table', projectTitle: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.jpg', ring: 'outer', aspect: 0.86, sizeScale: 0.98 },
   // Anillo interior (6 piezas para llenar el centro sin hueco y mantener el cluster compacto)

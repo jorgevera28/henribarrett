@@ -17,17 +17,18 @@ export const UmanaHeader: React.FC<UmanaHeaderProps> = ({
   theme = "dark",
 }) => {
   return (
-    <header className={`relative w-full h-screen min-h-[700px] max-h-[1200px] overflow-hidden ${theme === "dark" ? "bg-black text-white" : "bg-white text-black"} transition-colors duration-500 flex flex-col justify-between select-none`}>
-      {/* 1. FOTOGRAFÍA DE FONDO (TEXTURA OSCURA, MANOS SOSTENIENDO EL CUBO DE CONCRETO Y POLVO) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+    <header className="relative w-full h-screen min-h-[700px] max-h-[1200px] overflow-hidden bg-black text-white transition-colors duration-500 flex flex-col justify-between select-none">
+      {/* 1. FOTOGRAFÍA DE FONDO (BRAZOS SOSTENIENDO EL CUBO DE CONCRETO Y POLVO) */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-black">
         <img
-          src="/src/assets/images/umana_powder_cube_1788889215309.jpg"
+          src="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
           alt="Umana Architecture & Design Studio"
-          className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.05]"
+          className="w-full h-full object-cover object-center"
+          referrerPolicy="no-referrer"
         />
         {/* Sutil viñeta para asegurar contraste editorial perfecto con las tipografías */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75" />
-        <div className={`absolute inset-0 bg-radial-vignette opacity-40 ${theme === "dark" ? "" : "invert"} pointer-events-none`} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-radial-vignette opacity-35 pointer-events-none" />
       </div>
 
       {/* 3. TIRA DE MARQUEE GIGANTE "UMANA" CON EL ICONO DE DESTELLO ARQUITECTÓNICO */}

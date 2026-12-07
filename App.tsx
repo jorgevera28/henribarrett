@@ -81,7 +81,7 @@ const MORE_WORK_PROJECTS: InitialProject[] = [
     id: 103,
     name: 'BARRETT SESSION',
     category: 'BRAND, EVENT',
-    image: '/images/barrett_sessions_pedestal_sign.jpg',
+    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
     view: 'case-study-barrett-sessions'
   },
   {
@@ -169,7 +169,7 @@ const ALL_PROJECTS: { id: number; title: string; category: string; image: string
   { id: 107, title: 'Yummy Delivery', category: 'Brand', image: '/images/yummybyhenribarrett.png' },
   { id: 111, title: 'Chicha Su Mare', category: 'Brand, Event', image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png' },
   { id: 100, title: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.png' },
-  { id: 103, title: 'Barrett Session', category: 'Brand, Event', image: '/images/barrett_sessions_pedestal_sign.jpg' },
+  { id: 103, title: 'Barrett Session', category: 'Brand, Event', image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png' },
   { id: 104, title: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.jpg' },
   { id: 105, title: 'Heineken Fest', category: 'Event', image: '/images/heineken_fest_box.jpg' },
   { id: 106, title: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.jpg' },
@@ -2134,7 +2134,7 @@ const ROULETTE_PROJECTS: RouletteProject[] = [
     id: 'barrett',
     name: 'BARRETT',
     category: 'Brand, Event',
-    image: '/images/barrett_sessions_pedestal_sign.jpg',
+    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
     client: 'Barrett Sessions'
   },
   {
@@ -4012,7 +4012,7 @@ const HomeWorkCard: React.FC<HomeWorkCardProps> = ({
       onMouseEnter={onHoverStart}
       onMouseMove={onHoverMove}
       onMouseLeave={onHoverEnd}
-      className="relative z-10 w-full max-w-[1430px] aspect-[1430/770] min-[1500px]:w-[1430px] min-[1500px]:h-[770px] overflow-hidden group cursor-pointer select-none bg-[#0a0a0a]"
+      className="relative z-10 w-full max-w-[1430px] aspect-[1430/770] min-[1500px]:w-[1430px] min-[1500px]:h-[770px] overflow-hidden group cursor-pointer md:cursor-none select-none bg-[#0a0a0a]"
       style={{
         maxWidth: '1430px',
         aspectRatio: '1430 / 770',
@@ -4464,7 +4464,7 @@ export const App: React.FC = () => {
   const cursorArrowRef = useRef<HTMLDivElement>(null);
   const [isHoveringWork, setIsHoveringWork] = useState(false);
   const [isHoveringYummy, setIsHoveringYummy] = useState(false);
-  const [cursorType, setCursorType] = useState<'upRight' | 'right'>('right');
+  const [cursorType, setCursorType] = useState<'upRight' | 'right' | 'viewShowcase'>('right');
   const [isMouseDown, setIsMouseDown] = useState(false);
   const isHoveringWorkRef = useRef(false);
   const lastMousePosRef = useRef({ x: -200, y: -200 });
@@ -6109,8 +6109,7 @@ export const App: React.FC = () => {
                             <MaskTextReveal
                               as="p"
                               delay={0.15}
-                              className="text-[14.5px] sm:text-[16px] md:text-[17px] text-black leading-[1.48] sm:leading-[1.52] font-light font-[350] tracking-[0.02em]"
-                              style={{ letterSpacing: '0.02em' }}
+                              className="text-[14.5px] sm:text-[16px] md:text-[17px] text-black leading-[1.48] sm:leading-[1.52] font-light font-[350] tracking-[0.01em]"
                               text="At Henri Barrett, our essence is to simplify the complex. We understand that in the fast-paced world of business, our clients need agile, yet potent solutions. By leaning into our strengths in creativity, design, and a thirst for experimentation, we untangle the intricate knots of branding challenges."
                             />
                         </div>
@@ -6188,7 +6187,7 @@ export const App: React.FC = () => {
                                     if (cursorArrowRef.current) {
                                         cursorArrowRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
                                     }
-                                    setCursorType('right');
+                                    setCursorType('viewShowcase');
                                     setIsHoveringYummy(isChichaSuMare);
                                     setIsHoveringWork(true);
                                 }}
@@ -6257,14 +6256,17 @@ export const App: React.FC = () => {
                               setCurrentView('case-study-chicha-su-mare');
                             }
                           }}
-                          onImageHover={(e, isHovering) => {
+                          onImageHover={(e, isHovering, project) => {
                             if (isHovering) {
+                              const isChicha =
+                                project?.id === 'chicha-su-mare' ||
+                                (project?.title?.toLowerCase().includes('chicha') ?? false);
                               lastMousePosRef.current = { x: e.clientX, y: e.clientY };
                               if (cursorArrowRef.current) {
                                 cursorArrowRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
                               }
-                              setCursorType('right');
-                              setIsHoveringYummy(false);
+                              setCursorType('viewShowcase');
+                              setIsHoveringYummy(isChicha);
                               setIsHoveringWork(true);
                             } else {
                               setIsHoveringWork(false);
@@ -6328,7 +6330,15 @@ export const App: React.FC = () => {
               isHoveringWork ? (isMouseDown ? 'scale-90' : 'scale-100') : 'scale-40'
             }`}
           >
-            <MoveRight className="w-12 h-12 md:w-14 md:h-14 stroke-[2.5]" />
+            {cursorType === 'viewShowcase' ? (
+              <span className="text-[11px] md:text-[12px] font-medium tracking-[0.06em] leading-[1.2] text-center uppercase px-2 select-none">
+                VIEW
+                <br />
+                SHOWCASE
+              </span>
+            ) : (
+              <MoveRight className="w-12 h-12 md:w-14 md:h-14 stroke-[2.5]" />
+            )}
           </div>
         )}
       </div>

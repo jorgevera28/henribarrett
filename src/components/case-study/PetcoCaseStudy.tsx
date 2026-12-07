@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PetcoHeader } from './PetcoHeader';
 import { PetcoReadingView } from './PetcoReadingView';
 import { PetcoVisualView } from './PetcoVisualView';
@@ -6,6 +6,7 @@ import { CaseStudyFooter } from './CaseStudyFooter';
 import { Eye, Menu, Sun, Moon } from 'lucide-react';
 import { MainNav } from '../MainNav';
 import { AppView, NavigateOptions } from '../../types';
+import { useShowcaseImageFade } from './useShowcaseImageFade';
 
 export interface PetcoCaseStudyProps {
   onNavigate: (view: AppView, options?: NavigateOptions) => void;
@@ -14,13 +15,16 @@ export interface PetcoCaseStudyProps {
 export const PetcoCaseStudy: React.FC<PetcoCaseStudyProps> = ({ onNavigate }) => {
   const [activeViewMode, setActiveViewMode] = useState<'reading' | 'visual'>('visual');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useShowcaseImageFade(containerRef, activeViewMode);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeViewMode]);
 
   return (
-    <div className={`w-full min-h-screen relative transition-colors duration-500 ${
+    <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#0f0f10] text-white selection:bg-white selection:text-black' 
         : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#ECECEE] text-black selection:bg-black selection:text-white')
@@ -100,7 +104,7 @@ export const PetcoCaseStudy: React.FC<PetcoCaseStudyProps> = ({ onNavigate }) =>
         currentProjectImageAlt="Petco"
         marqueeWords={["UMANA"]}
         nextProjectTitle="Umana"
-        nextProjectHeroImage="/images/umana_powder_cube.jpg"
+        nextProjectHeroImage="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
         onNextProjectClick={(continuity) => onNavigate('case-study-umana', { skipLoader: true, continuity })}
       />
     </div>

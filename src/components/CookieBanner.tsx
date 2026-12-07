@@ -77,7 +77,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ isHome }) => {
 
           {/* RIGHT: Description & Action Buttons */}
           <div className="flex flex-col items-start gap-3.5 sm:gap-4 max-w-[590px]">
-            <p className="text-[12px] sm:text-[12.5px] md:text-[13px] text-black font-normal font-[400] leading-[1.42] tracking-normal">
+            <p className="text-[12px] sm:text-[12.5px] md:text-[13px] text-black font-normal font-[400] leading-[1.42] tracking-[0.01em]">
               We use tracking cookies so that our website can function. In order to improve and personalize your experience, we also use the options analytical monitoring, personalization and marketing. This way we can provide you with better content and offers. By accepting them, our cookies will track your profile on your device to improve your experience.
             </p>
             <div className="flex items-center gap-3">

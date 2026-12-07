@@ -18,7 +18,7 @@ const CASE_STUDIES: CaseStudyProject[] = [
     id: 'chicha-su-mare',
     title: 'Chicha Su Mare',
     description: 'Peruvian Chicha Culture',
-    image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png',
+    image: 'https://henribarrett.com/assets/site/images/showcases/chichasumare/chichasumare_thumb_gallery.png',
     categories: ['BRANDING', 'EVENT', 'CONTENT'],
   },
   {
@@ -55,7 +55,7 @@ const CASE_STUDIES: CaseStudyProject[] = [
     id: 'barrett-session',
     title: 'Barrett Session',
     description: 'Brand, Event',
-    image: '/images/barrett_sessions_pedestal_sign.jpg',
+    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
     categories: ['BRANDING', 'EVENT', 'CONTENT', 'DIGITAL'],
   },
   {
@@ -128,7 +128,7 @@ const getCategoryDisplayLabel = (categoryKey: string | null): string => {
 };
 
 interface ClientCaseStudiesSectionProps {
-  onImageHover?: (e: React.MouseEvent, isHovering: boolean) => void;
+  onImageHover?: (e: React.MouseEvent, isHovering: boolean, project?: CaseStudyProject) => void;
   onProjectClick?: (projectId: string | number) => void;
 }
 
@@ -308,9 +308,10 @@ export const ClientCaseStudiesSection: React.FC<ClientCaseStudiesSectionProps> =
             {/* Contenedor de thumbnail: cuadrado de color plomo base con fade-in suave de la imagen */}
             <div
               data-selected-work-image="true"
-              onMouseEnter={(e) => onImageHover?.(e, true)}
-              onMouseLeave={(e) => onImageHover?.(e, false)}
-              className="w-full max-w-[905px] aspect-[905/902] 2xl:w-[905px] 2xl:h-[902px] bg-[#E2E2E2] overflow-hidden relative shadow-none"
+              onMouseEnter={(e) => onImageHover?.(e, true, project)}
+              onMouseMove={(e) => onImageHover?.(e, true, project)}
+              onMouseLeave={(e) => onImageHover?.(e, false, project)}
+              className="w-full max-w-[905px] aspect-[905/902] 2xl:w-[905px] 2xl:h-[902px] bg-[#E2E2E2] overflow-hidden relative shadow-none md:cursor-none"
             >
               {project.video ? (
                 <WorkThumbnailVideo

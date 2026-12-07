@@ -611,7 +611,7 @@ export const PraiseFromClientsSection: React.FC<PraiseFromClientsSectionProps> =
 
               {/* TEXTO DEL TESTIMONIO (TIPO EDITORIAL ROMAN, SIN ITÁLICA, COLOR NEGRO) */}
               <div className="mt-8 sm:mt-10 md:mt-12 flex-1 flex flex-col justify-start">
-                <p className="text-[15px] sm:text-[16.5px] md:text-[17.5px] leading-[1.42] sm:leading-[1.46] font-normal font-[400] text-black tracking-[-0.01em]">
+                <p className="text-[19.5px] leading-[1.42] sm:leading-[1.46] font-normal font-[400] text-black tracking-[0.02em]">
                   {t.quote}
                 </p>
               </div>

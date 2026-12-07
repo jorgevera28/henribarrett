@@ -22,14 +22,10 @@ export const ChichaSuMareHeader: React.FC<ChichaSuMareHeaderProps> = ({
       {/* 1. FONDO EN PANTALLA COMPLETA CON EL ARTE DEL TIGRE Y GRADIENTE PSICODÉLICO CHICHA */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#7B42D6]">
         <img
-          src="/images/chicha_su_mare_tiger_clean.png"
+          src="/images/chicha_header.png"
           alt="Chicha Su Mare - Peruvian Chicha Tiger and Radiant Neon Gradient"
           className="w-full h-full object-cover object-center pointer-events-none"
           referrerPolicy="no-referrer"
-          onError={(e) => {
-            // Fallback directo al archivo subido por el usuario
-            (e.target as HTMLImageElement).src = "/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png";
-          }}
         />
         {/* Sutil viñeta para asegurar legibilidad cristalina del texto blanco sin restar vibrancia */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30 pointer-events-none" />

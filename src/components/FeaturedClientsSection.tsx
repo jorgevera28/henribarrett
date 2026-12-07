@@ -222,6 +222,7 @@ export const FeaturedClientsSection: React.FC = () => {
 
   const [mounted, setMounted] = useState(false);
   const [isHoveringCarousel, setIsHoveringCarousel] = useState(false);
+  const [cursorDirection, setCursorDirection] = useState<'left' | 'right'>('right');
   const [isPressed, setIsPressed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const carouselContainerRef = useRef<HTMLDivElement>(null);
@@ -267,6 +268,12 @@ export const FeaturedClientsSection: React.FC = () => {
     }
   }, [isSectionInView, initialRevealComplete]);
 
+  const getDirectionFromClientX = (clientX: number): 'left' | 'right' => {
+    const rect = carouselContainerRef.current?.getBoundingClientRect();
+    if (!rect) return 'right';
+    return clientX < rect.left + rect.width / 2 ? 'left' : 'right';
+  };
+
   useEffect(() => {
     if (!isHoveringCarousel) return;
 
@@ -276,6 +283,8 @@ export const FeaturedClientsSection: React.FC = () => {
           isPressed ? 0.92 : 1
         })`;
       }
+      const nextDir = getDirectionFromClientX(e.clientX);
+      setCursorDirection((prev) => (prev === nextDir ? prev : nextDir));
     };
 
     const handleWindowMouseUp = () => {
@@ -291,18 +300,15 @@ export const FeaturedClientsSection: React.FC = () => {
     };
   }, [isHoveringCarousel, isPressed]);
 
-  // En 744x1133 (tablet): exactamente 3 columnas visibles en pantalla (Red Bull, La Bicolor, Nike)
+  // En tablet y desktop: 3 columnas visibles rotando de 3 en 3
   const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
     const updateVisibleCount = () => {
       if (window.innerWidth < 640) {
         setVisibleCount(1.6);
-      } else if (window.innerWidth <= 1024) {
-        // 744x1133 iPad / Tablet: 3 columnas según la captura
-        setVisibleCount(3);
       } else {
-        setVisibleCount(4);
+        setVisibleCount(3);
       }
     };
     updateVisibleCount();
@@ -317,9 +323,15 @@ export const FeaturedClientsSection: React.FC = () => {
     return visibleCount;
   };
 
-  const handleNextStep = () => {
+  const handleCarouselClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const dir = getDirectionFromClientX(e.clientX);
+    const step = getStep();
     setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + getStep());
+    if (dir === 'left') {
+      setCurrentIndex((prev) => (prev - step < 0 ? prev + total - step : prev - step));
+    } else {
+      setCurrentIndex((prev) => (prev + step > total * 3 - visibleCount ? prev - total + step : prev + step));
+    }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -367,11 +379,12 @@ export const FeaturedClientsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* CONTENEDOR DEL CARRUSEL DE 3 COLUMNAS EN IPAD CON CURSOR BLANCO REDONDO */}
+        {/* CONTENEDOR DEL CARRUSEL DE 3 COLUMNAS CON CURSOR REDONDO */}
         <div
           ref={carouselContainerRef}
           onMouseEnter={(e) => {
             setIsHoveringCarousel(true);
+            setCursorDirection(getDirectionFromClientX(e.clientX));
             if (cursorRef.current) {
               cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%) scale(1)`;
             }
@@ -382,6 +395,8 @@ export const FeaturedClientsSection: React.FC = () => {
                 isPressed ? 0.92 : 1
               })`;
             }
+            const nextDir = getDirectionFromClientX(e.clientX);
+            setCursorDirection((prev) => (prev === nextDir ? prev : nextDir));
           }}
           onMouseLeave={() => {
             setIsHoveringCarousel(false);
@@ -391,7 +406,7 @@ export const FeaturedClientsSection: React.FC = () => {
           onMouseUp={() => setIsPressed(false)}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          onClick={handleNextStep}
+          onClick={handleCarouselClick}
           className="relative w-full overflow-hidden md:cursor-none select-none py-2"
         >
           {/* TRACK DESLIZANTE */}
@@ -406,11 +421,11 @@ export const FeaturedClientsSection: React.FC = () => {
             {tripledClients.map((client, idx) => (
               <div
                 key={`${client.id}-${idx}`}
-                className="shrink-0 px-3 sm:px-4 md:px-5 lg:px-6 flex flex-col justify-start"
+                className="shrink-0 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-14 flex flex-col justify-start"
                 style={{ width: `${100 / visibleCount}%` }}
               >
                 {/* LOGO DE LA MARCA CON FADE IN SUAVE */}
-                <div className="h-18 sm:h-24 md:h-28 flex items-center justify-start mb-5 sm:mb-8 md:mb-10">
+                <div className="h-18 sm:h-24 md:h-28 flex items-center justify-start mb-6 sm:mb-9 md:mb-11">
                   <div
                     className="w-full flex items-center justify-start transition-all will-change-[opacity,transform]"
                     style={{
@@ -419,7 +434,7 @@ export const FeaturedClientsSection: React.FC = () => {
                       transitionDuration: '1100ms',
                       transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                       transitionDelay: !initialRevealComplete && isSectionInView
-                        ? `${Math.min(idx % visibleCount, 3) * 130 + 80}ms`
+                        ? `${Math.min(idx % visibleCount, 2) * 130 + 80}ms`
                         : '0ms',
                     }}
                   >
@@ -438,7 +453,7 @@ export const FeaturedClientsSection: React.FC = () => {
                 </div>
 
                 {/* DESCRIPCIÓN */}
-                <p className="text-[15.5px] sm:text-[14px] md:text-[14.5px] text-black font-normal font-[350] leading-[1.36] sm:leading-[1.42] max-w-[34ch] sm:max-w-none">
+                <p className="text-[15.5px] sm:text-[14px] md:text-[14.5px] tracking-[0.02em] text-black font-normal font-[350] leading-[1.36] sm:leading-[1.42] max-w-[34ch] sm:max-w-[36ch]">
                   {client.description}
                 </p>
               </div>
@@ -461,7 +476,11 @@ export const FeaturedClientsSection: React.FC = () => {
             }}
           >
             <div className="w-20 h-20 sm:w-24 sm:h-24 bg-black text-white rounded-full shadow-[0_16px_50px_rgba(0,0,0,0.35)] flex items-center justify-center">
-              <ArrowRight className="w-8 h-8 sm:w-9 sm:h-9 stroke-[2.2]" />
+              <ArrowRight
+                className={`w-8 h-8 sm:w-9 sm:h-9 stroke-[2.2] transition-transform duration-200 ease-out ${
+                  cursorDirection === 'left' ? 'rotate-180' : 'rotate-0'
+                }`}
+              />
             </div>
           </div>,
           document.body
