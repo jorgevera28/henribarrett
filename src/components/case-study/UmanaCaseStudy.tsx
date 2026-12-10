@@ -97,11 +97,11 @@ export const UmanaCaseStudy: React.FC<UmanaCaseStudyProps> = ({ onNavigate }) =>
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
         theme={theme}
-        currentProjectImage="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
+        currentProjectImage="/images/opt_SG_Umana_header_4ddfa0c6.webp"
         currentProjectImageAlt="Umana"
         marqueeWords={["BARRETT", "SESSIONS"]}
         nextProjectTitle="Barrett Sessions"
-        nextProjectHeroImage="/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png"
+        nextProjectHeroImage="/images/opt_SG_Barrett_Sessions_47bb38c5.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-barrett-sessions', { skipLoader: true, continuity })}
       />
     </div>

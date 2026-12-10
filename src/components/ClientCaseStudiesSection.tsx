@@ -18,65 +18,65 @@ const CASE_STUDIES: CaseStudyProject[] = [
     id: 'chicha-su-mare',
     title: 'Chicha Su Mare',
     description: 'Peruvian Chicha Culture',
-    image: 'https://henribarrett.com/assets/site/images/showcases/chichasumare/chichasumare_thumb_gallery.png',
+    image: '/images/chichasumare_thumb_gallery.webp',
     categories: ['BRANDING', 'EVENT', 'CONTENT'],
   },
   {
     id: 'rappi',
     title: 'Rappi',
     description: 'Event Activation',
-    image: '/images/rappi_spinning_kit.jpg',
-    video: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    image: '/images/rappi_spinning_kit.webp',
+    video: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p',
     categories: ['EVENT', 'CAMPAINGS', 'TRADE'],
   },
   {
     id: 'yummy',
     title: 'Yummy',
     description: 'Super App & Delivery',
-    image: '/images/yummybyhenribarrett.png',
+    image: '/images/yummybyhenribarrett.webp',
     categories: ['BRANDING', 'CAMPAINGS', 'DIGITAL'],
   },
   {
     id: 'umana',
     title: 'Umana',
     description: 'Architecture & Design',
-    image: '/images/umanabyhenribarrett.png',
-    video: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    image: '/images/umanabyhenribarrett.webp',
+    video: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p',
     categories: ['BRANDING', 'TRADE', 'CONTENT'],
   },
   {
     id: 'teclab',
     title: 'Teclab',
     description: 'Brand & Industrial Identity',
-    image: '/images/teclabbyhenribarrett.png',
+    image: '/images/teclabbyhenribarrett.webp',
     categories: ['BRANDING', 'TRADE', 'CONTENT'],
   },
   {
     id: 'barrett-session',
     title: 'Barrett Session',
     description: 'Brand, Event',
-    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
+    image: '/images/opt_SG_Barrett_Sessions_47bb38c5.webp',
     categories: ['BRANDING', 'EVENT', 'CONTENT', 'DIGITAL'],
   },
   {
     id: 'petco',
     title: 'Petco',
     description: 'Rebrand',
-    image: '/images/petco_cannabidol_box.jpg',
+    image: '/images/petco_cannabidol_box.webp',
     categories: ['BRANDING', 'CAMPAINGS', 'DIGITAL'],
   },
   {
     id: 'heineken-fest',
     title: 'Heineken Fest',
     description: 'Event',
-    image: '/images/heineken_fest_box.jpg',
+    image: '/images/heineken_fest_box.webp',
     categories: ['EVENT', 'CAMPAINGS', 'TRADE'],
   },
   {
     id: 'pisco-tacama',
     title: 'Pisco Tacama',
     description: 'Rebrand',
-    image: '/images/pisco_tacama_table.jpg',
+    image: '/images/pisco_tacama_table.webp',
     categories: ['BRANDING', 'TRADE', 'CONTENT'],
   },
   {
@@ -295,11 +295,11 @@ export const ClientCaseStudiesSection: React.FC<ClientCaseStudiesSectionProps> =
         {displayedProjects.map((project, index) => (
           <motion.div 
             key={`${activeCategory ?? 'all'}-${project.id}-${index}`} 
-            initial={{ y: 45, opacity: 0 }}
+            initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
-              duration: 0.85,
-              delay: index * 0.065,
+              duration: 0.45,
+              delay: index * 0.03,
               ease: [0.19, 1, 0.22, 1],
             }}
             onClick={() => onProjectClick?.(project.id)}
@@ -325,11 +325,12 @@ export const ClientCaseStudiesSection: React.FC<ClientCaseStudiesSectionProps> =
                   key={`img-${activeCategory ?? 'all'}-${project.id}`}
                   src={project.image}
                   alt={project.title}
+                  decoding="async"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{
-                    duration: 0.75,
-                    delay: 0.18 + index * 0.06,
+                    duration: 0.35,
+                    delay: index * 0.03,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"

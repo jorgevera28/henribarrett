@@ -100,11 +100,11 @@ export const TeclabCaseStudy: React.FC<TeclabCaseStudyProps> = ({ onNavigate }) 
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/teclab_hero.jpg"
+        currentProjectImage="/images/opt_SG_Header_Teclab_694132b9.webp"
         currentProjectImageAlt="Teclab Construction Innovation"
         marqueeWords={["CHICHA", "SU", "MARE"]}
         nextProjectTitle="Chicha Su Mare"
-        nextProjectHeroImage="/images/chicha_header.png"
+        nextProjectHeroImage="/images/chicha_header.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-chicha-su-mare', { skipLoader: true, continuity })}
       />
     </div>

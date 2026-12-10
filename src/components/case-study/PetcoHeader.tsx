@@ -1,7 +1,6 @@
 import React from 'react';
 import { AppView } from '../../types';
 import { UmanaBurstIcon } from './UmanaBurstIcon';
-import petcoCorgiImg from '../../assets/images/petco_corgi_hero_1789688274091.jpg';
 
 export interface PetcoHeaderProps {
   theme?: "dark" | "light";
@@ -23,13 +22,12 @@ export const PetcoHeader: React.FC<PetcoHeaderProps> = ({
       {/* 1. FONDO EN PANTALLA COMPLETA DEL PERRO CON FONDO AZUL VIBRANTE */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#0060DF]">
         <img
-          src={petcoCorgiImg}
+          src="/images/petco_corgi_hero.webp"
           alt="Petco Corgi Dog"
           className="w-full h-full object-cover object-bottom pointer-events-none"
+          fetchPriority="high"
+          decoding="sync"
           referrerPolicy="no-referrer"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "/images/petco_corgi_hero.jpg";
-          }}
         />
         {/* Sutil viñeta para contraste editorial de los textos */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0060DF]/40 via-transparent to-[#0060DF]/25 pointer-events-none" />

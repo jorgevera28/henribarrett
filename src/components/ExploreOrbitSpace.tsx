@@ -44,23 +44,23 @@ interface IpadOrbitItem {
 
 const IPAD_VERTICAL_ORBIT_ITEMS: IpadOrbitItem[] = [
   // Anillo exterior (10 piezas)
-  { id: 'ipad-umana', projectTitle: 'Umana', category: 'Brand', image: '/images/umanabyhenribarrett.png', ring: 'outer', aspect: 0.92, sizeScale: 1.0 },
-  { id: 'ipad-teclab-box', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.png', ring: 'outer', aspect: 1.15, sizeScale: 1.02 },
-  { id: 'ipad-yummy-jacket', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_hero.jpg', ring: 'outer', aspect: 0.78, sizeScale: 1.04 },
-  { id: 'ipad-heineken-sketch', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_sketch_drafting.jpg', ring: 'outer', aspect: 1.0, sizeScale: 0.92 },
-  { id: 'ipad-heineken-ucl', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_ucl_ball.jpg', ring: 'outer', aspect: 0.96, sizeScale: 0.94 },
-  { id: 'ipad-yummy-burger', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_guy_burger.jpg', ring: 'outer', aspect: 0.84, sizeScale: 1.0 },
-  { id: 'ipad-rappi-flyer', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_holding_flyer.jpg', ring: 'outer', aspect: 1.22, sizeScale: 0.88 },
-  { id: 'ipad-barrett-pedestal', projectTitle: 'Barrett Session', category: 'Brand, Event', image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png', ring: 'outer', aspect: 1.1, sizeScale: 1.04, objectPosition: '72% center' },
-  { id: 'ipad-heineken-bottle', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_floating_bottle.jpg', ring: 'outer', aspect: 1.0, sizeScale: 0.96 },
-  { id: 'ipad-tacama-table', projectTitle: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.jpg', ring: 'outer', aspect: 0.86, sizeScale: 0.98 },
+  { id: 'ipad-umana', projectTitle: 'Umana', category: 'Brand', image: '/images/umanabyhenribarrett.webp', ring: 'outer', aspect: 0.92, sizeScale: 1.0 },
+  { id: 'ipad-teclab-box', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.webp', ring: 'outer', aspect: 1.15, sizeScale: 1.02 },
+  { id: 'ipad-yummy-jacket', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_hero.webp', ring: 'outer', aspect: 0.78, sizeScale: 1.04 },
+  { id: 'ipad-heineken-sketch', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_sketch_drafting.webp', ring: 'outer', aspect: 1.0, sizeScale: 0.92 },
+  { id: 'ipad-heineken-ucl', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_ucl_ball.webp', ring: 'outer', aspect: 0.96, sizeScale: 0.94 },
+  { id: 'ipad-yummy-burger', projectTitle: 'Yummy Delivery', category: 'Brand', image: '/images/yummy_guy_burger.webp', ring: 'outer', aspect: 0.84, sizeScale: 1.0 },
+  { id: 'ipad-rappi-flyer', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_holding_flyer.webp', ring: 'outer', aspect: 1.22, sizeScale: 0.88 },
+  { id: 'ipad-barrett-pedestal', projectTitle: 'Barrett Session', category: 'Brand, Event', image: '/images/opt_SG_Barrett_Sessions_47bb38c5.webp', ring: 'outer', aspect: 1.1, sizeScale: 1.04, objectPosition: '72% center' },
+  { id: 'ipad-heineken-bottle', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_floating_bottle.webp', ring: 'outer', aspect: 1.0, sizeScale: 0.96 },
+  { id: 'ipad-tacama-table', projectTitle: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.webp', ring: 'outer', aspect: 0.86, sizeScale: 0.98 },
   // Anillo interior (6 piezas para llenar el centro sin hueco y mantener el cluster compacto)
-  { id: 'ipad-petco-cbd', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
-  { id: 'ipad-petco-mobility', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_mobility_jar.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.98 },
-  { id: 'ipad-teclab-cards', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclab_business_cards.jpg', ring: 'inner', aspect: 0.92, sizeScale: 0.94 },
-  { id: 'ipad-chicha-tiger', projectTitle: 'Chicha Su Mare', category: 'Brand, Event', image: '/images/chicha_su_mare_tiger_clean.png', ring: 'inner', aspect: 1.06, sizeScale: 1.04, objectPosition: '88% 55%' },
-  { id: 'ipad-heineken-star', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_red_star_wall.jpg', ring: 'inner', aspect: 1.18, sizeScale: 0.88 },
-  { id: 'ipad-rappi-studio', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_3d_studio.jpg', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
+  { id: 'ipad-petco-cbd', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.webp', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
+  { id: 'ipad-petco-mobility', projectTitle: 'Petco', category: 'Brand', image: '/images/petco_mobility_jar.webp', ring: 'inner', aspect: 1.0, sizeScale: 0.98 },
+  { id: 'ipad-teclab-cards', projectTitle: 'Teclab', category: 'Brand', image: '/images/teclab_business_cards.webp', ring: 'inner', aspect: 0.92, sizeScale: 0.94 },
+  { id: 'ipad-chicha-tiger', projectTitle: 'Chicha Su Mare', category: 'Brand, Event', image: '/images/chicha_su_mare_tiger_clean.webp', ring: 'inner', aspect: 1.06, sizeScale: 1.04, objectPosition: '88% 55%' },
+  { id: 'ipad-heineken-star', projectTitle: 'Heineken Fest', category: 'Event', image: '/images/heineken_red_star_wall.webp', ring: 'inner', aspect: 1.18, sizeScale: 0.88 },
+  { id: 'ipad-rappi-studio', projectTitle: 'Rappi', category: 'Event', image: '/images/rappi_3d_studio.webp', ring: 'inner', aspect: 1.0, sizeScale: 0.92 },
 ];
 
 const IPAD_OUTER_ITEMS = IPAD_VERTICAL_ORBIT_ITEMS.filter((it) => it.ring === 'outer');
@@ -390,6 +390,7 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
                     src={item.image}
                     alt={item.projectTitle}
                     draggable={false}
+                    decoding="async"
                     style={{
                       objectPosition: item.objectPosition || 'center center',
                     }}
@@ -478,6 +479,7 @@ export const ExploreOrbitSpace: React.FC<ExploreOrbitSpaceProps> = ({
                     src={project.image}
                     alt={project.title}
                     draggable={false}
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none select-none"
                   />
                 )}

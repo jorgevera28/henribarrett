@@ -100,11 +100,11 @@ export const YummyCaseStudy: React.FC<YummyCaseStudyProps> = ({ onNavigate }) =>
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="https://henribarrett.com/assets/site/images/showcases/yummy/henribarrett_yummy_header.webp"
+        currentProjectImage="/images/yummy_header.webp"
         currentProjectImageAlt="Yummy"
         marqueeWords={["PETCO"]}
         nextProjectTitle="Petco"
-        nextProjectHeroImage="/images/petco_header.png"
+        nextProjectHeroImage="/images/petco_header.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-petco', { skipLoader: true, continuity })}
       />
     </div>

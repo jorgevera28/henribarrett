@@ -19,30 +19,16 @@ export const RappiHeader: React.FC<RappiHeaderProps> = ({
 }) => {
   return (
     <header className="relative w-full h-screen min-h-[720px] max-h-[1200px] overflow-hidden bg-[#FF553E] text-white flex flex-col justify-between select-none">
-      {/* 1. FONDO CON GRADIENTE CÁLIDO CORAL-ORANGE */}
-      <div 
-        className="absolute inset-0 z-0 pointer-events-none" 
-        style={{
-          background: 'radial-gradient(circle at 68% 45%, #FF6750 0%, #FF553E 55%, #F0442D 100%)',
-        }}
-      >
-        <div className="absolute inset-0 bg-radial-vignette opacity-20 pointer-events-none" />
-      </div>
-
-      {/* 2. COMPOSICIÓN FOTOGRÁFICA DEL KIT DE MERCHANDISING RAPPI (LATERAL DERECHO) */}
-      <div className="absolute right-0 top-0 bottom-0 w-full md:w-[64%] lg:w-[58%] pointer-events-none z-10 flex items-center justify-end overflow-hidden">
-        <div className="relative w-full h-full">
-          <img
-            src="/images/rappi_spinning_kit.jpg"
-            alt="Rappi Spinning Class Activation Kit"
-            className="w-full h-full object-cover object-center md:object-right filter contrast-[1.03] brightness-[1.01]"
-            referrerPolicy="no-referrer"
-          />
-          {/* Difuminado suave hacia el fondo coral a la izquierda y abajo */}
-          <div className="absolute inset-y-0 left-0 w-24 sm:w-40 md:w-56 bg-gradient-to-r from-[#FF553E] via-[#FF553E]/70 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FF553E] via-[#FF553E]/50 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FF553E]/40 to-transparent pointer-events-none" />
-        </div>
+      {/* 1. FONDO EN PANTALLA COMPLETA DEL ENCABEZADO RAPPI TURBO-FRESH */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#FF553E]">
+        <img
+          src="/assets/aistudio/SG_Header_Rappi_83f041fa.png"
+          alt="Rappi Turbo-Fresh 10min Activation Kit"
+          className="w-full h-full object-cover object-[80%_center] md:object-center pointer-events-none"
+          fetchPriority="high"
+          decoding="sync"
+          referrerPolicy="no-referrer"
+        />
       </div>
 
       {/* 4. MARQUEE GIGANTE SUPERIOR "RAPPI" CON DESTELLOS HENRI BARRETT */}

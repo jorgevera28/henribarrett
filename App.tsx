@@ -41,29 +41,29 @@ const INITIAL_PROJECTS: InitialProject[] = [
     id: 1, 
     name: 'CHICHA SU MARE', 
     category: 'BRAND, EVENT', 
-    image: 'https://henribarrett.com/assets/site/images/showcases/chichasumare/chichasumare_thumb.png',
+    image: '/images/chichasumare_thumb.webp',
     view: 'case-study-chicha-su-mare'
   },
   { 
     id: 2, 
     name: 'RAPPI', 
     category: 'EVENT', 
-    image: '/images/rappi_spinning_kit.jpg',
-    videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    image: '/images/rappi_spinning_kit.webp',
+    videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p',
     view: 'case-study-rappi'
   },
   { 
     id: 3, 
     name: 'YUMMY', 
     category: 'BRANDING', 
-    image: '/images/yummybyhenribarrett.png',
+    image: '/images/yummybyhenribarrett.webp',
     view: 'case-study-yummy'
   },
   { 
     id: 4, 
     name: 'TECLAB', 
     category: 'BRANDING', 
-    image: '/images/teclabbyhenribarrett.png',
+    image: '/images/teclabbyhenribarrett.webp',
     view: 'case-study-teclab'
   }
 ];
@@ -74,35 +74,35 @@ const MORE_WORK_PROJECTS: InitialProject[] = [
     id: 111,
     name: 'CHICHA SU MARE',
     category: 'BRAND, EVENT',
-    image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png',
+    image: '/images/opt_SG_ChicaSumare_header_b9cd59aa.webp',
     view: 'case-study-chicha-su-mare'
   },
   {
     id: 103,
     name: 'BARRETT SESSION',
     category: 'BRAND, EVENT',
-    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
+    image: '/images/opt_SG_Barrett_Sessions_47bb38c5.webp',
     view: 'case-study-barrett-sessions'
   },
   {
     id: 104,
     name: 'PETCO',
     category: 'BRANDING',
-    image: '/images/petco_cannabidol_box.jpg',
+    image: '/images/petco_cannabidol_box.webp',
     view: 'case-study-petco'
   },
   {
     id: 105,
     name: 'HEINEKEN FEST',
     category: 'EVENT',
-    image: '/images/heineken_fest_box.jpg',
+    image: '/images/heineken_fest_box.webp',
     view: 'case-study-heineken-fest'
   },
   {
     id: 106,
     name: 'PISCO TACAMA',
     category: 'REBRAND',
-    image: '/images/pisco_tacama_table.jpg'
+    image: '/images/pisco_tacama_table.webp'
   },
   {
     id: 108,
@@ -164,15 +164,15 @@ const HOME_VIDEO_SERVICES: HomeVideoServiceItem[] = [
 ];
 
 const ALL_PROJECTS: { id: number; title: string; category: string; image: string; videoUrl?: string }[] = [
-  { id: 101, title: 'Umana', category: 'Brand', image: '/images/umanabyhenribarrett.png', videoUrl: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k' },
-  { id: 102, title: 'Rappi', category: 'Event', image: '/images/rappi_spinning_kit.jpg', videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k' },
-  { id: 107, title: 'Yummy Delivery', category: 'Brand', image: '/images/yummybyhenribarrett.png' },
-  { id: 111, title: 'Chicha Su Mare', category: 'Brand, Event', image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png' },
-  { id: 100, title: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.png' },
-  { id: 103, title: 'Barrett Session', category: 'Brand, Event', image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png' },
-  { id: 104, title: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.jpg' },
-  { id: 105, title: 'Heineken Fest', category: 'Event', image: '/images/heineken_fest_box.jpg' },
-  { id: 106, title: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.jpg' },
+  { id: 101, title: 'Umana', category: 'Brand', image: '/images/umanabyhenribarrett.webp', videoUrl: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p' },
+  { id: 102, title: 'Rappi', category: 'Event', image: '/images/rappi_spinning_kit.webp', videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p' },
+  { id: 107, title: 'Yummy Delivery', category: 'Brand', image: '/images/yummybyhenribarrett.webp' },
+  { id: 111, title: 'Chicha Su Mare', category: 'Brand, Event', image: '/images/opt_SG_ChicaSumare_header_b9cd59aa.webp' },
+  { id: 100, title: 'Teclab', category: 'Brand', image: '/images/teclabbyhenribarrett.webp' },
+  { id: 103, title: 'Barrett Session', category: 'Brand, Event', image: '/images/opt_SG_Barrett_Sessions_47bb38c5.webp' },
+  { id: 104, title: 'Petco', category: 'Brand', image: '/images/petco_cannabidol_box.webp' },
+  { id: 105, title: 'Heineken Fest', category: 'Event', image: '/images/opt_Thumbail_Heineken_Fest_d4f1083f.webp' },
+  { id: 106, title: 'Pisco Tacama', category: 'Rebrand', image: '/images/pisco_tacama_table.webp' },
   { id: 108, title: 'Nike Forward', category: 'Campaign', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop' },
   { id: 109, title: 'Spotify Greenroom', category: 'Digital', image: 'https://images.unsplash.com/photo-1614680376593-902f749f7ffc?q=80&w=1200&auto=format&fit=crop' },
   { id: 110, title: 'Interbank Hub', category: 'Campaign', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop' }
@@ -2104,65 +2104,65 @@ const ROULETTE_PROJECTS: RouletteProject[] = [
     id: 'yummy',
     name: 'YUMMY',
     category: 'Brand',
-    image: '/images/yummybyhenribarrett.png',
+    image: '/images/yummybyhenribarrett.webp',
     client: 'Yummy Delivery'
   },
   {
     id: 'heineken',
     name: 'HEINEKEN',
     category: 'Event',
-    image: '/images/heineken_fest_box.jpg',
+    image: '/images/opt_Thumbail_Heineken_Fest_d4f1083f.webp',
     client: 'Heineken Fest'
   },
   {
     id: 'umana',
     name: 'UMANA',
     category: 'Brand',
-    image: '/images/umanabyhenribarrett.png',
-    videoUrl: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    image: '/images/umanabyhenribarrett.webp',
+    videoUrl: 'https://player.vimeo.com/video/1045858904?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p',
     client: 'Umana Beauty'
   },
   {
     id: 'rappi',
     name: 'RAPPI',
     category: 'Event',
-    image: '/images/rappi_spinning_kit.jpg',
-    videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=4k',
+    image: '/images/rappi_spinning_kit.webp',
+    videoUrl: 'https://player.vimeo.com/video/1229618296?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&playsinline=1&quality=1080p',
     client: 'Rappi Fest'
   },
   {
     id: 'barrett',
     name: 'BARRETT',
     category: 'Brand, Event',
-    image: '/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png',
+    image: '/images/opt_SG_Barrett_Sessions_47bb38c5.webp',
     client: 'Barrett Sessions'
   },
   {
     id: 'petco',
     name: 'PETCO',
     category: 'Brand',
-    image: '/images/petco_cannabidol_box.jpg',
+    image: '/images/petco_cannabidol_box.webp',
     client: 'Petco Botanicals'
   },
   {
     id: 'chicha-su-mare',
     name: 'CHICHA SU MARE',
     category: 'Brand, Event',
-    image: '/assets/aistudio/SG_ChicaSumare_header_b9cd59aa.png',
+    image: '/images/opt_SG_ChicaSumare_header_b9cd59aa.webp',
     client: 'Chicha Su Mare Fest'
   },
   {
     id: 'teclab',
     name: 'TECLAB',
     category: 'Brand',
-    image: '/images/teclabbyhenribarrett.png',
+    image: '/images/teclabbyhenribarrett.webp',
     client: 'Teclab Packaging'
   },
   {
     id: 'tacama',
     name: 'TACAMA',
     category: 'Rebrand',
-    image: '/images/pisco_tacama_table.jpg',
+    image: '/images/pisco_tacama_table.webp',
     client: 'Pisco Tacama'
   },
   {
@@ -2714,7 +2714,7 @@ const QUICKLYS_ARTICLES: QuicklysArticle[] = [
     category: 'Brand',
     categoryBg: 'bg-[#FF1A1A]',
     title: 'Can artificial intelligence make visionary brands?',
-    image: '/images/article_brand_ai_1788899307839.jpg',
+    image: '/images/article_brand_ai_1788899307839.webp',
     readTime: '4 min read',
     date: 'Sep 2026',
     content: [
@@ -2728,7 +2728,7 @@ const QUICKLYS_ARTICLES: QuicklysArticle[] = [
     category: 'Event',
     categoryBg: 'bg-[#902BF5]',
     title: 'Can artificial intelligence make visionary brands?',
-    image: '/images/article_event_ai_1788899317429.jpg',
+    image: '/images/article_event_ai_1788899317429.webp',
     readTime: '6 min read',
     date: 'Aug 2026',
     content: [
@@ -4959,6 +4959,7 @@ export const App: React.FC = () => {
                           <img
                             src={work.image}
                             alt={work.title}
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 pointer-events-none"
                           />
                         )}
@@ -5055,8 +5056,8 @@ export const App: React.FC = () => {
                   preload="auto"
                   className="w-72 md:w-96 max-w-none h-auto object-contain filter drop-shadow-[0_16px_32px_rgba(0,0,0,0.4)] pointer-events-none select-none"
                 >
-                  <source src="https://henribarrett.com/assets/site/images/home/work_section/ladaaward.webm" type="video/webm" />
                   <source src="/images/ladaaward.webm" type="video/webm" />
+                  <source src="https://henribarrett.com/assets/site/images/home/work_section/ladaaward.webm" type="video/webm" />
                 </video>
               </div>
             </div>
@@ -6319,8 +6320,8 @@ export const App: React.FC = () => {
                 preload="auto"
                 className="w-72 md:w-96 max-w-none h-auto object-contain filter drop-shadow-[0_16px_32px_rgba(0,0,0,0.4)] pointer-events-none select-none"
               >
-                <source src="https://henribarrett.com/assets/site/images/home/work_section/ladaaward.webm" type="video/webm" />
                 <source src="/images/ladaaward.webm" type="video/webm" />
+                <source src="https://henribarrett.com/assets/site/images/home/work_section/ladaaward.webm" type="video/webm" />
               </video>
             </div>
           </div>

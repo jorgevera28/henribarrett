@@ -22,13 +22,12 @@ export const HeinekenFestHeader: React.FC<HeinekenFestHeaderProps> = ({
       {/* 1. FONDO EN PANTALLA COMPLETA DEL ESTADIO DE CÉSPED Y CAJA HEINEKEN FEST */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#1B4D20]">
         <img
-          src="/images/heineken_fest_hero.jpg"
+          src="/images/opt_SG_Header_Heineken_Fest_f8718cec.webp"
           alt="Heineken Fest Stadium Lawn with Custom Influencer Box"
           className="w-full h-full object-cover object-center pointer-events-none"
+          fetchPriority="high"
+          decoding="sync"
           referrerPolicy="no-referrer"
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.opacity = "0.95";
-          }}
         />
         {/* Sutil gradiente para asegurar contraste editorial óptimo del texto y la navegación */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none" />

@@ -13,12 +13,11 @@ export const HeinekenFestVisualView: React.FC<HeinekenFestVisualViewProps> = ({
 
   return (
     <div className={`w-full transition-colors duration-500 ${
-      isDark ? "bg-[#0a0a0a] text-[#F3F4F6]" : "bg-[#f5f5f5] text-[#111111]"
+      isDark ? "bg-[#0a0a0a] text-[#F3F4F6]" : "bg-[#f2f2f2] text-[#111111]"
     } pb-16 sm:pb-24`}>
       
       {/* =========================================================================
           1. MAIN EDITORIAL PROJECT OVERVIEW (01)
-          Exact match from SG_showcase_body_overview_project.png
           ========================================================================= */}
       <section className="w-full px-6 sm:px-10 md:px-14 lg:px-20 pt-16 sm:pt-24 md:pt-32 pb-16 sm:pb-24 max-w-[1700px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] lg:grid-cols-[200px_1fr] xl:grid-cols-[240px_1fr] gap-8 md:gap-14 lg:gap-20">
@@ -100,80 +99,76 @@ export const HeinekenFestVisualView: React.FC<HeinekenFestVisualViewProps> = ({
       </section>
 
       {/* =========================================================================
-          2. SHOWCASE GRID MODULES (Exact replication of SG_showcase_grid_modules_visual_view (1).png)
+          2. SHOWCASE GRID MODULES (Exact replication of SG_showcase_grid_modules_visual_view)
           ========================================================================= */}
-      <div className="w-full flex flex-col gap-4 sm:gap-6 px-4 sm:px-8 md:px-12 lg:px-16 max-w-[1800px] mx-auto">
+      <div className="w-full flex flex-col gap-3 sm:gap-5 px-3 sm:px-6 md:px-7 max-w-[1920px] mx-auto">
         
-        {/* MODULE 1: 2-Column Grid (Open Influencer Kit Box + Floating Heineken Bottle 3D) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full">
-          <div className="w-full overflow-hidden shadow-sm aspect-[3/4] bg-[#EBECEE]">
+        {/* MODULE 1: 2-Column Grid (Influencer Kit + Floating Heineken Bottle 3D Swirl) */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 w-full">
+          <div className="w-full overflow-hidden aspect-[920/1286] bg-[#EBECEE]">
             <img 
-              src="/images/heineken_open_kit.jpg" 
+              src="/images/heineken_rd_01_open_kit.webp" 
               alt="Heineken Fest open influencer packaging kit with stadium diorama and VIP pass"
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
               referrerPolicy="no-referrer"
             />
           </div>
-          <div className="w-full overflow-hidden shadow-sm aspect-[3/4] bg-[#008234]">
+          <div className="w-full overflow-hidden aspect-[920/1286] bg-[#00822B]">
             <img 
-              src="/images/heineken_floating_bottle.jpg" 
-              alt="Floating Heineken bottle with glowing green neon stadium swirl ribbon"
+              src="/images/heineken_mod_01b_floating_bottle.webp" 
+              alt="Floating Heineken bottle with glowing green 3D spiral ribbon"
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
               referrerPolicy="no-referrer"
             />
           </div>
         </section>
 
-        {/* MODULE 2: Full-Width Architectural Technical Blueprint Sketch */}
-        <section className="w-full overflow-hidden shadow-sm bg-[#E9E5DD]">
+        {/* MODULE 2: Full-Width Architectural Venue Blueprint Sketch */}
+        <section className="w-full overflow-hidden aspect-[1863/1039] bg-[#E9E5DD]">
           <img 
-            src="/images/heineken_sketch_drafting.jpg" 
-            alt="Designer hands drafting stadium venue layout and stages with blue and red pens"
-            className="w-full h-auto object-cover max-h-[90vh] transition-transform duration-700 hover:scale-[1.01]"
-            loading="lazy"
+            src="/images/heineken_mod_02_sketch_drafting.webp" 
+            alt="Designer hands sketching stadium venue layout and stages on technical grid plan"
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
             referrerPolicy="no-referrer"
           />
         </section>
 
         {/* MODULE 3: Full-Width Giant Red Star on Green Shipping Container Wall */}
-        <section className="w-full overflow-hidden shadow-sm bg-[#008234]">
+        <section className="w-full overflow-hidden aspect-[1863/1321] bg-[#00822B]">
           <img 
-            src="/images/heineken_red_star_wall.jpg" 
+            src="/images/heineken_mod_03_red_star_wall.webp" 
             alt="Heineken giant red star installation on green corrugated steel container"
-            className="w-full h-auto object-cover max-h-[90vh] transition-transform duration-700 hover:scale-[1.01]"
-            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
             referrerPolicy="no-referrer"
           />
         </section>
 
         {/* MODULE 4: Editorial Narrative Section (02 Brand Experience) */}
-        <section className="w-full px-2 sm:px-4 md:px-6 py-16 sm:py-24 max-w-[1700px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] lg:grid-cols-[200px_1fr] xl:grid-cols-[240px_1fr] gap-8 md:gap-14 lg:gap-20">
+        <section className="w-full px-3 sm:px-8 md:px-12 lg:px-16 py-20 sm:py-28 md:py-32 max-w-[1760px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.38fr] gap-10 md:gap-12 lg:gap-16">
             
             {/* Columna Izquierda: (02) Brand Experience */}
             <div className={`text-sm sm:text-[0.95rem] font-normal leading-[1.35] ${
               isDark ? 'text-white/85' : 'text-black/90'
             } select-none`}>
               <span>(02)</span>
-              <div className="mt-8 sm:mt-10">
+              <div className="mt-10 sm:mt-14">
                 Brand<br />
                 Experience
               </div>
             </div>
             
             {/* Columna Derecha: Título y Párrafos */}
-            <div className="flex flex-col">
-              <h2 className={`text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[4rem] font-[400] md:font-[350] tracking-[-0.03em] leading-[1.1] ${
+            <div className="flex flex-col max-w-[740px]">
+              <h2 className={`text-[2.1rem] sm:text-[2.85rem] md:text-[3.35rem] lg:text-[3.9rem] font-[400] md:font-[350] tracking-[-0.03em] leading-[1.08] ${
                 isDark ? 'text-white' : 'text-black'
-              } max-w-[1200px]`}>
+              }`}>
                 Elevating the guest experience
               </h2>
 
-              <div className={`flex flex-col gap-6 sm:gap-7 text-[1.05rem] sm:text-[1.15rem] md:text-[1.2rem] ${
+              <div className={`flex flex-col gap-6 sm:gap-7 text-[1rem] sm:text-[1.08rem] md:text-[1.15rem] ${
                 isDark ? 'text-gray-300' : 'text-[#222222]'
-              } font-light leading-[1.65] max-w-[960px] mt-10 sm:mt-12`}>
+              } font-light leading-[1.6] mt-10 sm:mt-12`}>
                 <p>
                   We aimed to enhance the guest experience by creating customed influencer kits for special guests and brand friends. Our kits were designed to reflect the event's stadium theme, with a packaging design that showcased a bottle of Heineken as the central element and illustrations of the fans unique characteristics on the stands. These illustrations were later animated to use as part of the event visuals. In addition to the visually appealing packaging, the kits included a super premium VIP pass made in engraved aluminium, an invitation card and brand merchandise.
                 </p>
@@ -187,78 +182,71 @@ export const HeinekenFestVisualView: React.FC<HeinekenFestVisualViewProps> = ({
         </section>
 
         {/* MODULE 5: 2-Column Grid of Fan Illustrations (Hala Madrid & Liverpool FC) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full">
-          <div className="w-full overflow-hidden shadow-sm aspect-square bg-[#E0E6ED]">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 w-full">
+          <div className="w-full overflow-hidden aspect-[920/776] bg-[#001F5B]">
             <img 
-              src="/images/heineken_fans_madrid.jpg" 
+              src="/images/heineken_fans_madrid.webp" 
               alt="Hala Madrid fans celebrating banner illustration"
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
               referrerPolicy="no-referrer"
             />
           </div>
-          <div className="w-full overflow-hidden shadow-sm aspect-square bg-[#FFEAEA]">
+          <div className="w-full overflow-hidden aspect-[920/776] bg-[#C8102E]">
             <img 
-              src="/images/heineken_fans_liverpool.jpg" 
+              src="/images/heineken_fans_liverpool.webp" 
               alt="Liverpool FC fans celebrating banner illustration"
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
               referrerPolicy="no-referrer"
             />
           </div>
         </section>
 
-        {/* MODULE 6: Full-Width UEFA Champions League Ball & Cold Heineken Can */}
-        <section className="w-full overflow-hidden shadow-sm bg-[#004A20]">
+        {/* MODULE 6: Full-Width UEFA Champions League Ball & Heineken Bottle */}
+        <section className="w-full overflow-hidden aspect-[1851/1039] bg-[#004A20]">
           <img 
-            src="/images/heineken_ucl_ball.jpg" 
-            alt="Official UEFA Champions League match ball on pedestal and Heineken can"
-            className="w-full h-auto object-cover max-h-[90vh] transition-transform duration-700 hover:scale-[1.01]"
-            loading="lazy"
+            src="/images/heineken_mod_06_ucl_ball.webp" 
+            alt="Official UEFA Champions League match ball on green pedestal beside Heineken bottle"
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
             referrerPolicy="no-referrer"
           />
         </section>
 
         {/* MODULE 7: Full-Width 3D Stadium Entrance Player Tunnel Perspective */}
-        <section className="w-full overflow-hidden shadow-sm bg-[#000e1f]">
+        <section className="w-full overflow-hidden aspect-[1863/1039] bg-[#000e1f]">
           <img 
-            src="/images/heineken_tunnel_perspective.jpg" 
-            alt="Futuristic stadium player tunnel with curved LED screens of cheering football fans"
-            className="w-full h-auto object-cover max-h-[90vh] transition-transform duration-700 hover:scale-[1.01]"
-            loading="lazy"
+            src="/images/heineken_mod_07_tunnel_perspective.webp" 
+            alt="Stadium player entrance tunnel with curved LED screens of Liverpool FC and Real Madrid fans"
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
             referrerPolicy="no-referrer"
           />
         </section>
 
-        {/* MODULE 8: 2-Column Grid of Classical Statue Busts */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full">
-          <div className="w-full overflow-hidden shadow-sm aspect-square bg-[#101416]">
+        {/* MODULE 8: 2-Column Grid of Sculpted Player Busts */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 w-full">
+          <div className="w-full overflow-hidden aspect-[920/778] bg-[#101416]">
             <img 
-              src="/images/heineken_statue_madrid.jpg" 
-              alt="Classical sculpted marble statue bust of triumphant football player"
+              src="/images/heineken_mod_08a_statue_madrid.webp" 
+              alt="Sculpted marble-textured bust of football legend in white jersey"
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
               referrerPolicy="no-referrer"
             />
           </div>
-          <div className="w-full overflow-hidden shadow-sm aspect-square bg-[#161210]">
+          <div className="w-full overflow-hidden aspect-[920/778] bg-[#161210]">
             <img 
-              src="/images/heineken_statue_liverpool.jpg" 
-              alt="Classical sculpted bronze statue bust of football player in celebration and prayer"
+              src="/images/heineken_mod_08b_statue_liverpool.webp" 
+              alt="Sculpted bust of football player celebrating in red jersey"
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
-              loading="lazy"
               referrerPolicy="no-referrer"
             />
           </div>
         </section>
 
         {/* MODULE 9: Full-Width Outdoor Heineken Fest Stage & Event Grounds */}
-        <section className="w-full overflow-hidden shadow-sm bg-[#EBECEE]">
+        <section className="w-full overflow-hidden aspect-[1863/1039] bg-[#EBECEE]">
           <img 
-            src="/images/heineken_festival_stage.jpg" 
-            alt="Outdoor festival event in Peru with truss structures and Heineken Fest branding"
-            className="w-full h-auto object-cover max-h-[90vh] transition-transform duration-700 hover:scale-[1.01]"
-            loading="lazy"
+            src="/images/heineken_mod_09_festival_stage.webp" 
+            alt="Outdoor Heineken Fest stage in Peru with Champions League banners and lawn seating"
+            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.01]"
             referrerPolicy="no-referrer"
           />
         </section>

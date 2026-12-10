@@ -100,11 +100,11 @@ export const BarrettSessionsCaseStudy: React.FC<BarrettSessionsCaseStudyProps> =
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png"
+        currentProjectImage="/images/opt_SG_Barrett_Sessions_47bb38c5.webp"
         currentProjectImageAlt="Barrett Sessions kinetic halftone live sound visual"
         marqueeWords={["RAPPI"]}
         nextProjectTitle="Rappi"
-        nextProjectHeroImage="/images/rappi_outro_routine.jpg"
+        nextProjectHeroImage="/assets/aistudio/SG_Header_Rappi_83f041fa.png"
         onNextProjectClick={(continuity) => onNavigate('case-study-rappi', { skipLoader: true, continuity })}
       />
     </div>

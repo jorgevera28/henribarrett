@@ -100,11 +100,11 @@ export const PetcoCaseStudy: React.FC<PetcoCaseStudyProps> = ({ onNavigate }) =>
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/petco_header.png"
+        currentProjectImage="/images/petco_header.webp"
         currentProjectImageAlt="Petco"
         marqueeWords={["UMANA"]}
         nextProjectTitle="Umana"
-        nextProjectHeroImage="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
+        nextProjectHeroImage="/images/opt_SG_Umana_header_4ddfa0c6.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-umana', { skipLoader: true, continuity })}
       />
     </div>

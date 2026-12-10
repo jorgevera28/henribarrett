@@ -24,6 +24,9 @@
     <!-- ASSET HOST PRECONNECT -->
     <link rel="preconnect" href="https://henribarrett.com" crossorigin />
     <link rel="dns-prefetch" href="https://henribarrett.com" />
+    <link rel="preconnect" href="https://player.vimeo.com" crossorigin />
+    <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     
     <!-- ADOBE FONTS (TYPEKIT) -->
     <link rel="stylesheet" href="https://use.typekit.net/hdy5eik.css">
@@ -113,16 +116,16 @@
 
       .showcase-img-wrap-transition {
         transition-property: opacity !important;
-        transition-duration: 1.45s !important;
-        transition-timing-function: cubic-bezier(0.37, 0, 0.2, 1) !important;
+        transition-duration: 0.48s !important;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
         transition-delay: var(--showcase-fade-delay, 0ms) !important;
         will-change: opacity;
       }
 
       .showcase-img-fade-transition {
         transition-property: opacity, transform !important;
-        transition-duration: 1.45s, 0.75s !important;
-        transition-timing-function: cubic-bezier(0.37, 0, 0.2, 1), cubic-bezier(0.16, 1, 0.3, 1) !important;
+        transition-duration: 0.48s, 0.65s !important;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.16, 1, 0.3, 1) !important;
         transition-delay: var(--showcase-fade-delay, 0ms), 0ms !important;
         will-change: opacity;
       }

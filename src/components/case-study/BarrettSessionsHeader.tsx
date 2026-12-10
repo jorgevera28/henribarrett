@@ -22,9 +22,11 @@ export const BarrettSessionsHeader: React.FC<BarrettSessionsHeaderProps> = ({
       {/* 1. FULL WIDTH BACKGROUND IMAGE */}
       <div className="absolute inset-0 z-0 pointer-events-none bg-black">
         <img
-          src="/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png"
+          src="/images/opt_SG_Barrett_Sessions_47bb38c5.webp"
           alt="Barrett Sessions kinetic halftone live sound visual"
           className="w-full h-full object-cover object-center"
+          fetchPriority="high"
+          decoding="sync"
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/65 pointer-events-none" />

@@ -28,7 +28,7 @@ export const WorkThumbnailVideo: React.FC<WorkThumbnailVideoProps> = ({
   poster,
   title = 'Work showcase thumbnail',
   containerAspectRatio = 'square',
-  quality = '4k',
+  quality = '1080p',
   className = '',
   iframeClassName = '',
 }) => {
@@ -188,13 +188,13 @@ export const WorkThumbnailVideo: React.FC<WorkThumbnailVideoProps> = ({
       ref={containerRef}
       className={`w-full h-full relative overflow-hidden pointer-events-none bg-black ${className}`}
     >
-      {/* High-fidelity poster placeholder rendered while lazy loading */}
+      {/* High-fidelity poster placeholder rendered immediately while iframe loads */}
       {poster && (
         <img
           src={poster}
           alt={title}
-          loading="lazy"
-          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700 ${
+          decoding="async"
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
             isLoaded ? 'opacity-0' : 'opacity-100'
           }`}
         />

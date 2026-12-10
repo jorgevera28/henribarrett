@@ -22,9 +22,11 @@ export const TeclabHeader: React.FC<TeclabHeaderProps> = ({
       {/* 1. FONDO EN PANTALLA COMPLETA DEL CASO TECLAB (CONCRETO, DUCTO INDUSTRIAL VERDE LIMA Y PACKAGING TÉCNICO) */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#141517]">
         <img
-          src="/images/teclab_hero.jpg"
+          src="/images/opt_SG_Header_Teclab_694132b9.webp"
           alt="Teclab Construction and Industrial Packaging Hero"
           className="w-full h-full object-cover object-center pointer-events-none"
+          fetchPriority="high"
+          decoding="sync"
           referrerPolicy="no-referrer"
           onError={(e) => {
             (e.target as HTMLImageElement).style.opacity = "0.95";

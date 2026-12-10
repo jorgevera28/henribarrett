@@ -27,7 +27,7 @@ export const HeinekenFestCaseStudy: React.FC<HeinekenFestCaseStudyProps> = ({ on
     <div ref={containerRef} className={`w-full min-h-screen relative transition-colors duration-500 ${
       theme === 'dark' 
         ? 'bg-[#0f0f10] text-white selection:bg-white selection:text-black' 
-        : (activeViewMode === 'reading' ? 'bg-white text-black selection:bg-black selection:text-white' : 'bg-[#ECECEE] text-black selection:bg-black selection:text-white')
+        : 'bg-[#f2f2f2] text-black selection:bg-black selection:text-white'
     }`}>
       
       {/* NAVEGACIÓN GLOBAL (REPLICA EXACTA DEL MENÚ DEL HOME CON TEXTO BLANCO SOBRE LA PORTADA) */}
@@ -100,11 +100,11 @@ export const HeinekenFestCaseStudy: React.FC<HeinekenFestCaseStudyProps> = ({ on
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/heineken_fest_hero.jpg"
+        currentProjectImage="/images/opt_SG_Header_Heineken_Fest_f8718cec.webp"
         currentProjectImageAlt="Heineken Fest"
         marqueeWords={["TECLAB", "YUMMY", "RAPPI"]}
         nextProjectTitle="Teclab"
-        nextProjectHeroImage="/images/teclab_hero.jpg"
+        nextProjectHeroImage="/images/opt_SG_Header_Teclab_694132b9.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-teclab', { skipLoader: true, continuity })}
       />
     </div>

@@ -21,9 +21,11 @@ export const UmanaHeader: React.FC<UmanaHeaderProps> = ({
       {/* 1. FOTOGRAFÍA DE FONDO (BRAZOS SOSTENIENDO EL CUBO DE CONCRETO Y POLVO) */}
       <div className="absolute inset-0 z-0 pointer-events-none bg-black">
         <img
-          src="/assets/aistudio/SG_Umana_header_4ddfa0c6.png"
+          src="/images/opt_SG_Umana_header_4ddfa0c6.webp"
           alt="Umana Architecture & Design Studio"
           className="w-full h-full object-cover object-center"
+          fetchPriority="high"
+          decoding="sync"
           referrerPolicy="no-referrer"
         />
         {/* Sutil viñeta para asegurar contraste editorial perfecto con las tipografías */}

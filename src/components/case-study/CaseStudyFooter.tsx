@@ -17,10 +17,10 @@ export interface CaseStudyFooterProps {
 
 export const CaseStudyFooter: React.FC<CaseStudyFooterProps> = ({
   title = "ARE YOU READY\nTO RALLY AROUND\nYOUR BIG IDEA?",
-  currentProjectImage = "/images/rappi_outro_routine.jpg",
+  currentProjectImage = "/images/rappi_outro_routine.webp",
   currentProjectImageAlt = "The Secret Routine Turbo - Fresh + Rappi",
   marqueeWords = ["BARRETT", "SESSIONS"],
-  nextProjectHeroImage = "/assets/aistudio/SG_Barrett_Sessions_47bb38c5.png",
+  nextProjectHeroImage = "/images/opt_SG_Barrett_Sessions_47bb38c5.webp",
   nextProjectTitle = "Barrett Sessions",
   onWorkTogetherClick,
   onNavigate,

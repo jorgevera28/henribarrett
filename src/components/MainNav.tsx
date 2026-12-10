@@ -691,11 +691,7 @@ export const MainNav: React.FC<{
             )}
             <button 
               onClick={() => setCurrentView('work-with-us')} 
-              className={`nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-medium font-[500] border-b ${
-                rightUseWhite
-                  ? `border-white/60 hover:border-white ${currentView === 'work-with-us' ? 'is-active border-white' : ''}`
-                  : `border-black/60 hover:border-black ${currentView === 'work-with-us' ? 'is-active border-black' : ''}`
-              }`}
+              className="nav-animated-link pb-0.5 shrink-0 whitespace-nowrap cursor-pointer text-current font-medium font-[500]"
             >
               Work with us
             </button>

@@ -94,7 +94,7 @@ export function useShowcaseImageFade(
         targetEl.classList.remove(transitionClass);
         targetEl.style.removeProperty('--showcase-fade-delay');
         img.dataset.showcaseFadeState = 'done';
-      }, 1550 + delayMs);
+      }, 580 + delayMs);
 
       cleanupTimers.add(timer);
     };
@@ -137,13 +137,13 @@ export function useShowcaseImageFade(
         }
 
         batchToReveal.forEach((img, idx) => {
-          const delayMs = batchToReveal.length > 1 ? Math.min(idx * 120, 360) : 0;
+          const delayMs = batchToReveal.length > 1 ? Math.min(idx * 45, 135) : 0;
           tryReveal(img, delayMs);
         });
       },
       {
         root: null,
-        rootMargin: '180px 0px -24px 0px',
+        rootMargin: '500px 0px 100px 0px',
         threshold: 0,
       }
     );

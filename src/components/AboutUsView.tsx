@@ -21,37 +21,37 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 'giancarlo',
     name: 'Giancarlo Morales',
     role: 'Ceo & Founder',
-    image: '/images/about/team_giancarlo_1789053527727.jpg'
+    image: '/images/about/team_giancarlo_1789053527727.webp'
   },
   {
     id: 'oswaldo',
     name: 'Oswaldo Pescador',
     role: 'Lead Designer',
-    image: '/images/about/team_oswaldo_1789053547301.jpg'
+    image: '/images/about/team_oswaldo_1789053547301.webp'
   },
   {
     id: 'andrea',
     name: 'Andrea Lozada',
     role: 'Manager Account',
-    image: '/images/about/team_andrea_1789053561670.jpg'
+    image: '/images/about/team_andrea_1789053561670.webp'
   },
   {
     id: 'luis',
     name: 'Luis Tateishi',
     role: 'Creative Director',
-    image: '/images/about/team_luis_1789053578220.jpg'
+    image: '/images/about/team_luis_1789053578220.webp'
   },
   {
     id: 'sofia',
     name: 'Sofia Alarco',
     role: 'Brand Strategist',
-    image: '/images/about/team_andrea_1789053561670.jpg'
+    image: '/images/about/team_andrea_1789053561670.webp'
   },
   {
     id: 'mateo',
     name: 'Mateo Rivera',
     role: 'Motion Art Director',
-    image: '/images/about/team_oswaldo_1789053547301.jpg'
+    image: '/images/about/team_oswaldo_1789053547301.webp'
   }
 ];
 
@@ -70,8 +70,8 @@ const POWER_HUB_SLIDES: PowerHubSlide[] = [
     id: 'slide-1',
     title: 'THE CREATIVE LAB',
     category: 'BRANDING',
-    image1: '/images/about/hb_power_hub_space_1789053613826.jpg',
-    image2: '/images/about/hb_discipline_space_1789053596795.jpg',
+    image1: '/images/about/hb_power_hub_space_1789053613826.webp',
+    image2: '/images/about/hb_discipline_space_1789053596795.webp',
     caption1: 'Strategic Ideation & Architecture Hub',
     caption2: 'Materiality & Prototyping Workshop'
   },
@@ -79,8 +79,8 @@ const POWER_HUB_SLIDES: PowerHubSlide[] = [
     id: 'slide-2',
     title: 'THE SESSIONS HUB',
     category: 'CULTURE',
-    image1: '/images/about/hb_discipline_space_1789053596795.jpg',
-    image2: '/images/about/hb_power_hub_space_1789053613826.jpg',
+    image1: '/images/about/hb_discipline_space_1789053596795.webp',
+    image2: '/images/about/hb_power_hub_space_1789053613826.webp',
     caption1: 'Henri Barrett Sound & Light Pavilion',
     caption2: 'Kinetic Motion Design Station'
   },
@@ -88,8 +88,8 @@ const POWER_HUB_SLIDES: PowerHubSlide[] = [
     id: 'slide-3',
     title: 'COLLABORATIVE MATRIX',
     category: 'STRATEGY',
-    image1: '/images/article_brand_ai_1788899307839.jpg',
-    image2: '/images/heineken_fest_box_1789000030629.jpg',
+    image1: '/images/article_brand_ai_1788899307839.webp',
+    image2: '/images/heineken_fest_box.webp',
     caption1: 'Cross-functional Strategy War Room',
     caption2: 'Editorial & Packaging Showcase'
   },
@@ -97,8 +97,8 @@ const POWER_HUB_SLIDES: PowerHubSlide[] = [
     id: 'slide-4',
     title: 'PRODUCTION ENGINE',
     category: 'DIGITAL',
-    image1: '/images/pisco_tacama_table_1789000042775.jpg',
-    image2: '/images/petco_cannabidol_box_1789000066953.jpg',
+    image1: '/images/pisco_tacama_table.webp',
+    image2: '/images/petco_cannabidol_box.webp',
     caption1: 'Visual Storytelling & Direction',
     caption2: 'Physical Craftsmanship Benchmark'
   },
@@ -106,8 +106,8 @@ const POWER_HUB_SLIDES: PowerHubSlide[] = [
     id: 'slide-5',
     title: 'GLOBAL REACH',
     category: 'INNOVATION',
-    image1: '/images/reel_culture_clash_1788900687511.jpg',
-    image2: '/images/reel_nike_running_1788900698753.jpg',
+    image1: '/images/reel_culture_clash_1788900687511.webp',
+    image2: '/images/reel_nike_running_1788900698753.webp',
     caption1: 'Global Campaign Execution',
     caption2: 'Subcultural Resonance Archive'
   }
@@ -562,6 +562,8 @@ Lima, Perú · Global Studio
                 <img
                   src={member.image}
                   alt={member.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale contrast-105 group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               </div>
@@ -632,8 +634,10 @@ Lima, Perú · Global Studio
           <div className="lg:col-span-7">
             <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-[#E2E2E2] shadow-sm">
               <img
-                src="/images/about/hb_discipline_space_1789053596795.jpg"
+                src="/images/about/hb_discipline_space_1789053596795.webp"
                 alt="Henri Barrett Studio & Discipline Architecture"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover hover:scale-102 transition-transform duration-700 ease-out"
               />
             </div>
@@ -669,6 +673,8 @@ Lima, Perú · Global Studio
             <img
               src={currentPowerSlide.image1}
               alt={currentPowerSlide.caption1}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
             />
             <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-xs text-white px-3 py-1 rounded text-xs font-mono font-light font-[300]">
@@ -681,6 +687,8 @@ Lima, Perú · Global Studio
             <img
               src={currentPowerSlide.image2}
               alt={currentPowerSlide.caption2}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
             />
             <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-xs text-white px-3 py-1 rounded text-xs font-mono font-light font-[300]">
@@ -782,8 +790,10 @@ Lima, Perú · Global Studio
         {/* Pop Art Illustration: Open mouth with candies, frog, dynamic ribbons */}
         <div className="w-full max-w-4xl mx-auto relative z-0 flex justify-center mt-[-20px] sm:mt-[-40px]">
           <img
-            src="/images/about/random_igniters_art_1789053502298.jpg"
+            src="/images/about/random_igniters_art_1789053502298.webp"
             alt="Random Igniters Pop Artwork"
+            loading="lazy"
+            decoding="async"
             className="w-full max-w-3xl h-auto object-contain rounded-t-3xl -mb-1"
           />
         </div>

@@ -100,11 +100,11 @@ export const RappiCaseStudy: React.FC<RappiCaseStudyProps> = ({ onNavigate }) =>
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/rappi_outro_routine.jpg"
+        currentProjectImage="/assets/aistudio/SG_Footer_Rappi_98a733f9.png"
         currentProjectImageAlt="The Secret Routine Turbo - Fresh + Rappi"
         marqueeWords={["HEINEKEN", "FEST"]}
         nextProjectTitle="Heineken Fest"
-        nextProjectHeroImage="/images/heineken_fest_hero.jpg"
+        nextProjectHeroImage="/images/opt_SG_Header_Heineken_Fest_f8718cec.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-heineken-fest', { skipLoader: true, continuity })}
       />
     </div>

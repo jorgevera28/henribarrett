@@ -100,11 +100,11 @@ export const ChichaSuMareCaseStudy: React.FC<ChichaSuMareCaseStudyProps> = ({ on
         theme={theme}
         onWorkTogetherClick={() => onNavigate('work-with-us')} 
         onNavigate={onNavigate}
-        currentProjectImage="/images/chicha_header.png"
+        currentProjectImage="/images/chicha_header.webp"
         currentProjectImageAlt="Chicha Su Mare"
         marqueeWords={["YUMMY"]}
         nextProjectTitle="Yummy"
-        nextProjectHeroImage="https://henribarrett.com/assets/site/images/showcases/yummy/henribarrett_yummy_header.webp"
+        nextProjectHeroImage="/images/yummy_header.webp"
         onNextProjectClick={(continuity) => onNavigate('case-study-yummy', { skipLoader: true, continuity })}
       />
     </div>
